@@ -22,14 +22,17 @@ and be at a particular Y-position at a given time:
 Although we could represent the stroke as a vector of (Time,Y) pairs,
 it is actually more compact if we compute the differences (V=dY) and
 represent the stroke as a vector of (Time,V) pairs. Indeed, we can go further
-and represent the stroke as a vector of (Time, dV) pairs.
+and represent the stroke as a vector of (Time, dV) pairs. 
+A Delta-V Stroke is therefore just a vector of (Time,dV) pairs.
 
-The advantage of using (Tie,dV) pairs is storage. Memory on an Arduino
-is at a premium. If we can store a stroke using *int8_t* as opposed to
-*int16_t*, we can store a longer vector in the Arduino RAM memory.
-Using more points, we can traverse a stroke of arbitrary complexity and
-acceleration with high precision without needing to wait for communications
-from the host computer.
+Memory on an Arduino is at a premium. An Atmega2560 only has 8KiB of SRAM.
+Using (Time,dV) pairs gives us a way to maximize storage use. 
+Specifically, we can store an int8_t (Time,dV) stroke with twice as many points as an 
+int16_t (Time,Y) stroke in the same amount of SRAM.
+Using more points, we can approximate complex curves with great accuracy.
+Lastly, we can coordinate the motion of 4-axes for the entire stroke using 
+smooth acceleration and high precision independently of the host computer,
+since the DeltaV stroke is a single FireStep command.
 
 ### See Also
 * [[JSON-Query-by-Example]]

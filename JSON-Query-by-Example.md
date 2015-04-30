@@ -3,7 +3,7 @@ complete JSON string with no embedded line breaks. FireStep JSON commands are
 __query by example__, and each JSON response will match the
 structure of the corresponding JSON request.
 
-### Example: show system information
+### Example: Show system information
 A FireStep request consists of a single line of JSON. Attributes with empty string values
 are query placeholders:
 
@@ -26,7 +26,7 @@ Attribute	| 	Updateable?	| Value
 	tc	| --	| thread clock ticks (@64microseconds)
 	v	| --	| version
 
-### Example: show system version and free ram
+### Example: Show system version and free ram
 We can be selective about the information we want:
 
 ```JSON
@@ -39,7 +39,7 @@ FireStep will only update query placeholders, so our response will look like:
 {"sys":{"v":1.0,"fr":1000}}
 ```
 
-### Example: show system version 
+### Example: Show system version 
 For even greater brevity, FireStep accepts compound attributes.
 We can combine a primary attribute (e.g., "sys") with a
 secondary attribute (e.g., "v") to request a single value
@@ -55,7 +55,7 @@ The FireStep response will use the compound attribute:
 {"s":0,"r":{"sysv":1.0}}
 ```
 
-### Example: Set Limit Switch Mode
+### Example: Set limit switch mode
 You can update one or more values in a request, 
 and even include query placeholders:
 

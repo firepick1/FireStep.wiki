@@ -68,4 +68,4 @@ The response will have the same structure as the request:
 {"s":0,"r":{"sysli":true, "sysv":1.0}}
 ```
 Many FireStep values are updateable. Some, such as the
-system version are not updateable.
+system version, cannot be changed.

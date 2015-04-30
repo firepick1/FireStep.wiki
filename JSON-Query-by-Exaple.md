@@ -1,5 +1,3 @@
-### JSON Query By Example
-
 FireStep/Arduino accepts serial command lines. Each command line must be a syntactically
 complete JSON string with no embedded line breaks. FireStep JSON commands are
 __query by example__, and each JSON response will match the
@@ -51,8 +49,7 @@ using a compound attribute (e.g., "sysv"):
 {"sysv":""}
 ```
 
-The FireStep response will have the same structure and also
-include the compound attribute:
+The FireStep response will use the compound attribute:
 
 ```JSON
 {"s":0,"r":{"sysv":1.0}}

@@ -77,7 +77,7 @@ the current axis position.
 	c	| :pencil2:	| 0	| c-axis step position
 
 ### `dvs`: Delta-Velocity Stroke
-The [Delta V Stroke] coordinates motion along a path
+The [[Delta V Stroke]] coordinates motion along a path
 of 4 axes determined by the motor-axis mappings.
 
  Attribute	| 	:pencil2:	| Default	| Description

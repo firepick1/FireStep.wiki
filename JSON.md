@@ -6,18 +6,15 @@ to support __query by example__. In other words, the JSON response will match th
 structure of the JSON request.
 
 #### Example: show system information
-
-FireStep	| 	JSON
-:---	| :---
- request | {"sys":""}
- response | {"s":0,"r":{"sys":{"b":"7cc07fa08132","fr":1000,"li":false,"tc":12345,"v":1.0}}}",
+FireStep request:
 
 ```JSON
 {"sys":""}
 ```
 
+FireStep response:
 ```JSON
-{"s":0,"r":{"sys":{"b":"7cc07fa08132","fr":1000,"li":false,"tc":12345,"v":1.0}}}",
+{"s":0,"r":{"sys":{"b":"7cc07fa08132","fr":1000,"li":false,"tc":12345,"v":1.0}}}
 ```
 
 The JSON response has the following attributes:

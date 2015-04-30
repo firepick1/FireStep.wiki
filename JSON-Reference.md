@@ -27,8 +27,9 @@ Attribute	| 	Updateable?	| Description
 
 ### Motor Attributes
 FireStep can coordinate the movement of up to 4 motors simultaneously.
-Each motor is mappable to one of six axes. Mapping two motors to the
-same axis is undefined. 
+Each motor is mappable to one of six axes. The mapping can be changed
+at any time, allowing you to control up to six axes. However,
+do not map two motors to the same axis.
 
  Attribute	| Updateable?	| Description
  :---:	| :---:	| :---
@@ -36,9 +37,9 @@ same axis is undefined.
 
 The initial motor mapping is:
 
- Motor	| Value
- :---:	| :---:
- 1am	| 0
- 2am	| 1
- 3am	| 2
- 4am	| 3
+ Motor	| Value	| Description
+ :---:	| :---:	| :---
+ 1am	| 0 | X-axis
+ 2am	| 1 | Y-axis
+ 3am	| 2 | Z-axis
+ 4am	| 3 | A-axis

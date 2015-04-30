@@ -21,7 +21,7 @@ Attribute	| 	Updateable?	| Description
 :---"	| :---:	| :---
 	b	| --	| build git commit hash (short version)
 	fr	| --	| free ram in bytes
-	li	| Yes	| invert limit (false:HIGH, true:LOW)
+	li	| :white_check_mark:	| invert limit (false:HIGH, true:LOW)
 	tc	| --	| thread clock ticks (@64microseconds)
 	v	| --	| version
 
@@ -33,7 +33,7 @@ do not map two motors to the same axis.
 
  Attribute	| Updateable?	| Description
  :---:	| :---:	| :---
- am	| Yes	| axis map (0:X, 1:Y, 2:Z, 3:a, 4:b, 5:c)
+ am	| :white_check_mark:	| axis map (0:X, 1:Y, 2:Z, 3:a, 4:b, 5:c)
 
 The initial motor mapping is:
 

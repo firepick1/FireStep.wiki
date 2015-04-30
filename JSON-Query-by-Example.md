@@ -54,3 +54,16 @@ The FireStep response will use the compound attribute:
 ```JSON
 {"s":0,"r":{"sysv":1.0}}
 ```
+
+### Example: Set Limit Switch Mode
+You can update one or more values in a request, 
+and even include query placeholders:
+
+```JSON
+{"sysli":true, "sysv":""}
+```
+The response will have the same structure as the request:
+
+```JSON
+{"s":0,"r":{"sysli":true, "sysv":1.0}}
+```

@@ -1,3 +1,6 @@
 Welcome to the FireStep wiki!
 
-* [[JSON]]
+FireStep is an Arduino library for FirePick Delta.
+It requires an Atmega2560 or better.
+
+* [[JSON Query by Example]]

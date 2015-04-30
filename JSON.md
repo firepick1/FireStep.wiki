@@ -12,20 +12,9 @@ A FireStep request consists of a single line of JSON:
 {"sys":""}
 ```
 
-A FireStep response is also a single line of JSON. When formatted, you might see something like this:
+A FireStep response is also a single line of JSON:
 ```JSON
-{
-	"s":0,
-	"r": {
-		"sys":{
-			"b":"7cc07fa08132",
-			"fr":1000,
-			"li":false,
-			"tc":12345,
-			"v":1.0
-		}
-	}
-}
+{"s":0,"r":{"sys":{"b":"7cc07fa08132","fr":1000,"li":false,"tc":12345,"v":1.0}}}
 ```
 
 This JSON response has the following attributes:

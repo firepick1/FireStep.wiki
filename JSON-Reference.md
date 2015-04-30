@@ -77,21 +77,23 @@ the current axis position.
 	c	| :pencil2:	| 0	| c-axis step position
 
 ### `dvs`: Delta-Velocity Stroke
-The delta-velocity stroke coordinates motion along a 4-axis path
-specified by a series of acceleration increments over equal time intervals.
-Each acceleration increment describes how much to change the current step velocity.
-As an example, suppose we wish to traverse the following path along the x-axis:
+The [Delta V Stroke] coordinates motion along a path
+of 4 axes determined by the motor-axis mappings.
 
- Ticks	| X	| V=dX	| dV	| Description
- :---:	| :---:	| :---:	| :---: | :---:
- 1	| 0	| 0	| 0	| start position
- 2	| 1	| 1	| 1	| accelerating
- 3	| 4	| 3	| 2	| accelerating
- 4	| 8	| 4	| 1	| accelerating
- 5	| 12	| 4	| 0	| cruising
- 6	| 15	| 3	| -1	| decelerating
- 7	| 16	| 1	| -2	| decelerating
- 8	| 17	| 0	| -1	| decelerating
+ Attribute	| 	:pencil2:	| Default	| Description
+ :---:	| :---:	| :---:	| :---
+	sc	| :pencil2:	| 1	| delta velocity scale
+	us	| :pencil2:	| required	| planned traversal microseconds
+	dp	| :pencil2:	| required	| total step displacement (JSON array of 1-4 elements)
+	s1	| :pencil2:	| required	| JSON array of incremental velocity deltas (motor 1)
+	s2	| :pencil2:	| (no motion)	| JSON array of incremental velocity deltas (motor 2)
+	s3	| :pencil2:	| (no motion)	| JSON array of incremental velocity deltas (motor 3)
+	s4	| :pencil2:	| (no motion)	| JSON array of incremental velocity deltas (motor 4)
+
+NOTES:
+* When specified, all s1-s4 JSON arrays must be exactly the same length.
+* The total step displacement provides exact positioning when scale > 1
+* The JSON response has the same structure except that the s1-s4 attributes are replaced by the total step displacement
 
 ### See Also
 * [[JSON-Query-by-Example]]

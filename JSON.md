@@ -12,13 +12,13 @@ FireStep	| 	JSON
  request | {"sys":""}
  response | {"s":0,"r":{"sys":{"b":"7cc07fa08132","fr":1000,"li":false,"tc":12345,"v":1.0}}}",
 
-...JSON
+```JSON
 {"sys":""}
-...
+```
 
-...JSON
+```JSON
 {"s":0,"r":{"sys":{"b":"7cc07fa08132","fr":1000,"li":false,"tc":12345,"v":1.0}}}",
-...
+```
 
 The JSON response has the following attributes:
 

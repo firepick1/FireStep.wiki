@@ -8,7 +8,12 @@ structure of the JSON request.
 #### Example: show system information
 JSON queries
 
-FireStep	| JSON	
+ request | {"sys":""}
+ response | {"s":0,"r":{"sys":{"b":"7cc07fa08132","fr":1000,"li":false,"tc":12345,"v":1.0}}}",
+
+Attribute	| 	Value
 :---	| :---
- &larr;request | {"sys":""}
- &rarr;response | {"sys":""}
+	s	| command [status code](https://github.com/firepick1/FireStep/blob/master/src/Status.h)
+	r	| response
+	e	| 
+

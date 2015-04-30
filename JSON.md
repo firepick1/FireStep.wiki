@@ -6,14 +6,22 @@ to support __query by example__. In other words, the JSON response will match th
 structure of the JSON request.
 
 #### Example: show system information
-JSON queries
 
+FireStep	| 	JSON
+:---	| :---
  request | {"sys":""}
  response | {"s":0,"r":{"sys":{"b":"7cc07fa08132","fr":1000,"li":false,"tc":12345,"v":1.0}}}",
+
+The JSON response has the following attributes:
 
 Attribute	| 	Value
 :---	| :---
 	s	| command [status code](https://github.com/firepick1/FireStep/blob/master/src/Status.h)
 	r	| response
-	e	| 
+	e	| (not shown) error text
+	b	| build git commit hash (short version)
+	fr	| free ram in bytes
+	li	| invert limit (false:HIGH, true:LOW)
+	tc	| thread clock ticks (@64microseconds)
+	v	| version
 

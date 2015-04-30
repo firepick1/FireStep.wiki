@@ -6,13 +6,13 @@ to support __query by example__. In other words, the JSON response will match th
 structure of the JSON request.
 
 #### Example: show system information
-FireStep request:
+A FireStep request consists of a single line of JSON:
 
 ```JSON
 {"sys":""}
 ```
 
-FireStep responses are also a single line of JSON. When formatted, you might see something like this:
+A FireStep response is also a single line of JSON. When formatted, you might see something like this:
 ```JSON
 {
 	"s":0,
@@ -28,13 +28,12 @@ FireStep responses are also a single line of JSON. When formatted, you might see
 }
 ```
 
-The JSON response has the following attributes:
+This JSON response has the following attributes:
 
 Attribute	| 	Value
 :---	| :---
 	s	| command [status code](https://github.com/firepick1/FireStep/blob/master/src/Status.h)
-	r	| response
-	e	| (not shown) error text
+	r	| response matching request structure
 	b	| build git commit hash (short version)
 	fr	| free ram in bytes
 	li	| invert limit (false:HIGH, true:LOW)

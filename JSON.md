@@ -6,7 +6,8 @@ __query by example__, and each JSON response will match the
 structure of the corresponding JSON request.
 
 ### Example: show system information
-A FireStep request consists of a single line of JSON:
+A FireStep request consists of a single line of JSON. Attributes with empty string values
+are query placeholders:
 
 ```JSON
 {"sys":""}
@@ -16,8 +17,6 @@ A FireStep response is also a single line of JSON:
 ```JSON
 {"s":0,"r":{"sys":{"b":"7cc07fa08132","fr":1000,"li":false,"tc":12345,"v":1.0}}}
 ```
-
-This JSON response has the following attributes:
 
 Attribute	| 	Value
 :---	| :---
@@ -29,15 +28,32 @@ Attribute	| 	Value
 	tc	| thread clock ticks (@64microseconds)
 	v	| version
 
-### Example: show system version
-To illustrate "query by example", we can combine a top-level attribute (e.g., "sys") with a
-secondary attribute (e.g., "v") as a compound attribute for brevity:
+### Example: show system version and free ram
+We can be selective about the information we want:
+
+```JSON
+{"sys":{"v":"","fr":""}}
+```
+
+FireStep will only update query placeholders, so our response will look like:
+
+```JSON
+{"sys":{"v":1.0,"fr":1000}}
+```
+
+### Example: show system version 
+For even greater brevity, FireStep accepts compound attributes.
+We can combine a primary attribute (e.g., "sys") with a
+secondary attribute (e.g., "v") to request a single value
+using a compound attribute (e.g., "sysv"):
 
 ```JSON
 {"sysv":""}
 ```
 
-FireStep responds with the "v" attribute of the "sys" object:
+The FireStep response will have the same structure and also
+include the compound attribute:
+
 ```JSON
 {"s":0,"r":{"sysv":1.0}}
 ```

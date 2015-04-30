@@ -17,8 +17,8 @@ FireStep JSON commands have the following primary attributes:
 
 ### `sys`: System Attributes
 
-Attribute	| 	Updateable?	| Description
-:---"	| :---:	| :---
+ Attribute	| 	Updateable?	| Description
+ :---:	| :---:	| :---
 	b	| --	| build git commit hash (short version)
 	fr	| --	| free ram in bytes
 	li	| :white_check_mark:	| invert limit (false:HIGH, true:LOW)

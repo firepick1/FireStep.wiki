@@ -55,7 +55,7 @@ Axis defaults are given for each of the six axes (i.e., X,Y,Z,A,B,C):
 	mi	| :pencil2:	| 16	| microsteps 
 	pd	| :pencil2:	| 22,3,12,15,15,15	| direction pin
 	pe	| :pencil2:	| 14,14,14,1,0,19	| enable pin
-	--pm--	| :pencil2:	| TBD	| power management (1:on)
+	pm	| :pencil2:	| TBD	| power management (1:on)
 	pn	| :pencil2:	| 21,2,11,NOPIN,NOPIN,NOPIN	| minimum limit pin
 	ps	| :pencil2:	| 23,4,13,20,20,20	| step pin
 	sa	| :pencil2:	| 1.8	| step angle

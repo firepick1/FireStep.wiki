@@ -16,15 +16,15 @@ A FireStep response is also a single line of JSON:
 {"s":0,"r":{"sys":{"b":"7cc07fa08132","fr":1000,"li":false,"tc":12345,"v":1.0}}}
 ```
 
-Attribute	| 	Value
-:---	| :---
-	s	| command [status code](https://github.com/firepick1/FireStep/blob/master/src/Status.h)
-	r	| response matching request structure
-	b	| build git commit hash (short version)
-	fr	| free ram in bytes
-	li	| invert limit (false:HIGH, true:LOW)
-	tc	| thread clock ticks (@64microseconds)
-	v	| version
+Attribute	| 	R/W	| Value
+:---	| :---:	| :---
+	s	| R	| command [status code](https://github.com/firepick1/FireStep/blob/master/src/Status.h)
+	r	| R	| response matching request structure
+	b	| R	| build git commit hash (short version)
+	fr	| R	| free ram in bytes
+	li	| RW	| invert limit (false:HIGH, true:LOW)
+	tc	| R	| thread clock ticks (@64microseconds)
+	v	| R	| version
 
 ### Example: show system version and free ram
 We can be selective about the information we want:
@@ -67,3 +67,5 @@ The response will have the same structure as the request:
 ```JSON
 {"s":0,"r":{"sysli":true, "sysv":1.0}}
 ```
+Many FireStep values are updateable. Some, such as the
+system version are not updateable.

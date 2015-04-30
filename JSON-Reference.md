@@ -83,7 +83,7 @@ Each acceleration increment describes how much to change the current step veloci
 As an example, suppose we wish to traverse the following path along the x-axis:
 
  Ticks	| X	| V=dX	| dV	| Description
- :---:	| :---:	| :---: | :---:
+ :---:	| :---:	| :---:	| :---: | :---:
  1	| 0	| 0	| 0	| start position
  2	| 1	| 1	| 1	| accelerating
  3	| 4	| 3	| 2	| accelerating

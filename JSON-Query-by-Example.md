@@ -16,13 +16,13 @@ A FireStep response is also a single line of JSON:
 {"s":0,"r":{"sys":{"b":"7cc07fa08132","fr":1000,"li":false,"tc":12345,"v":1.0}}}
 ```
 
-Attribute	| 	Updateable?	| Value
+Attribute	| 	:pencil2:	| Value
 :---	| :---:	| :---
 	s	| --	| command [status code](https://github.com/firepick1/FireStep/blob/master/src/Status.h)
 	r	| --	| response matching request structure
 	b	| --	| build git commit hash (short version)
 	fr	| --	| free ram in bytes
-	li	| Yes	| invert limit (false:HIGH, true:LOW)
+	li	| :pencil2:	| invert limit (false:HIGH, true:LOW)
 	tc	| --	| thread clock ticks (@64microseconds)
 	v	| --	| version
 

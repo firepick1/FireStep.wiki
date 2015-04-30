@@ -30,7 +30,7 @@ Using (Time,dV) pairs gives us a way to maximize storage use.
 Specifically, we can store an int8_t (Time,dV) stroke with twice as many points as an 
 int16_t (Time,Y) stroke in the same amount of SRAM.
 Using more points, we can approximate complex curves with great accuracy.
-Lastly, we can coordinate the motion of 4-axes for the entire stroke using 
+Lastly, we can coordinate the motion of 4-axes along the entire stroke using 
 smooth acceleration and high precision independently of the host computer,
 since the DeltaV stroke is a single FireStep command.
 

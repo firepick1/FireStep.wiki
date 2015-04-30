@@ -1,3 +1,4 @@
+### Primary Attributes
 FireStep JSON commands have the following primary attributes:
 
  Attribute	| Description
@@ -14,12 +15,30 @@ FireStep JSON commands have the following primary attributes:
  b	| B-axis
  c	| C-axis
 
-### `sys`: System Information
+### `sys`: System Attributes
 
-Attribute	| 	Updateable?	| Value
-:---	| :---:	| :---
+Attribute	| 	Updateable?	| Description
+:---"	| :---:	| :---
 	b	| --	| build git commit hash (short version)
 	fr	| --	| free ram in bytes
 	li	| Yes	| invert limit (false:HIGH, true:LOW)
 	tc	| --	| thread clock ticks (@64microseconds)
 	v	| --	| version
+
+### Motor Attributes
+FireStep can coordinate the movement of up to 4 motors simultaneously.
+Each motor is mappable to one of six axes. Mapping two motors to the
+same axis is undefined. 
+
+ Attribute	| Updateable?	| Description
+ :---:	| :---:	| :---
+ am	| Yes	| axis map (0:X, 1:Y, 2:Z, 3:a, 4:b, 5:c)
+
+The initial motor mapping is:
+
+ Motor	| Value
+ :---:	| :---:
+ 1am	| 0
+ 2am	| 1
+ 3am	| 2
+ 4am	| 3

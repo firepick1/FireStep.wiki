@@ -10,5 +10,5 @@ JSON queries
 
 FireStep	| JSON	
 :---	| :---
- request | {"sys":""}
- response | {"sys":""}
+ &larr;request | {"sys":""}
+ &rarr;response | {"sys":""}

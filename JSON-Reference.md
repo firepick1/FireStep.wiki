@@ -76,6 +76,23 @@ the current axis position.
 	b	| :pencil2:	| 0	| b-axis step position
 	c	| :pencil2:	| 0	| c-axis step position
 
+### `dvs`: Delta-Velocity Stroke
+The delta-velocity stroke coordinates motion along a 4-axis path
+specified by a series of acceleration increments over equal time intervals.
+Each acceleration increment describes how much to change the current step velocity.
+As an example, suppose we wish to traverse the following path along the x-axis:
+
+ Ticks	| X	| V=dX	| dV	| Description
+ :---:	| :---:	| :---: | :---:
+ 1	| 0	| 0	| 0	| start position
+ 2	| 1	| 1	| 1	| accelerating
+ 3	| 4	| 3	| 2	| accelerating
+ 4	| 8	| 4	| 1	| accelerating
+ 5	| 12	| 4	| 0	| cruising
+ 6	| 15	| 3	| -1	| decelerating
+ 7	| 16	| 1	| -2	| decelerating
+ 8	| 17	| 0	| -1	| decelerating
+
 ### See Also
 * [[JSON-Query-by-Example]]
 * [[JSON-Reference]]

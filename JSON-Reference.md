@@ -19,11 +19,11 @@ FireStep JSON commands have the following primary attributes:
 
  Attribute	| 	:pencil:	| Description
  :---:	| :---:	| :---
-	b	| --	| build git commit hash (short version)
-	fr	| --	| free ram in bytes
+	b	| :lock:	| build git commit hash (short version)
+	fr	| :lock:	| free ram in bytes
 	li	| :pencil:	| invert limit (false:HIGH, true:LOW)
-	tc	| --	| thread clock ticks (@64microseconds)
-	v	| --	| version
+	tc	| :lock:	| thread clock ticks (@64microseconds)
+	v	| :lock:	| version
 
 ### Motor Attributes
 FireStep can coordinate the movement of up to 4 motors simultaneously.

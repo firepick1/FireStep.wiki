@@ -69,3 +69,7 @@ The response will have the same structure as the request:
 ```
 Many FireStep values are updateable. Some, such as the
 system version, cannot be changed.
+
+### See Also
+* [[JSON-Query-by-Example]]
+* [[JSON-Reference]]

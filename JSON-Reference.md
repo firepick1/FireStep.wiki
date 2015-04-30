@@ -4,6 +4,7 @@ FireStep JSON commands have the following primary attributes:
  Attribute	| Description
  :---:	| :---
  sys	| System Information
+ spo	| Step Position
  1	| Motor 1
  2	| Motor 2
  3	| Motor 3
@@ -62,3 +63,15 @@ Axis defaults are given for each of the six axes (i.e., X,Y,Z,A,B,C):
 	tm	| :pencil2:	| 10000	| step travel maximum (int16_t)
 	tn	| :pencil2:	| 0	| step travel minimum (int16_t)
 
+### `spo`: Step Position
+Step position is the number of pulses required to get to 
+the current axis position.
+
+ Attribute	| 	:pencil2:	| Default	| Description
+ :---:	| :---:	| :---:	| :---
+	x	| :pencil2:	| 0	| x-axis step position
+	y	| :pencil2:	| 0	| y-axis step position
+	z	| :pencil2:	| 0	| z-axis step position
+	a	| :pencil2:	| 0	| a-axis step position
+	b	| :pencil2:	| 0	| b-axis step position
+	c	| :pencil2:	| 0	| c-axis step position

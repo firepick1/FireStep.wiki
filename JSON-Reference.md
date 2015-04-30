@@ -17,11 +17,11 @@ FireStep JSON commands have the following primary attributes:
 
 ### `sys`: System Attributes
 
- Attribute	| 	Updateable?	| Description
+ Attribute	| 	:pencil:	| Description
  :---:	| :---:	| :---
 	b	| --	| build git commit hash (short version)
 	fr	| --	| free ram in bytes
-	li	| :white_check_mark:	| invert limit (false:HIGH, true:LOW)
+	li	| :pencil:	| invert limit (false:HIGH, true:LOW)
 	tc	| --	| thread clock ticks (@64microseconds)
 	v	| --	| version
 
@@ -31,9 +31,9 @@ Each motor is mappable to one of six axes. The mapping can be changed
 at any time, allowing you to control up to six axes. However,
 do not map two motors to the same axis.
 
- Attribute	| Updateable?	| Description
+ Attribute	| :pencil:	| Description
  :---:	| :---:	| :---
- am	| :white_check_mark:	| axis map (0:X, 1:Y, 2:Z, 3:a, 4:b, 5:c)
+ am	| :pencil:	| axis map (0:X, 1:Y, 2:Z, 3:a, 4:b, 5:c)
 
 The initial motor mapping is:
 

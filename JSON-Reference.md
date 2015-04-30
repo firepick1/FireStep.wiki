@@ -44,10 +44,10 @@ The initial motor mapping is:
  3am	| :pencil2:	| 2 | Z-axis
  4am	| :pencil2:	| 3 | A-axis
 
- ### Axis Attributes
+### Axis Attributes
 
-  Attribute	| 	:pencil2:	| Default	| Description
-  :---:	| :---:	| :---
+ Attribute	| 	:pencil2:	| Default	| Description
+ :---:	| :---:	| :---:	| :---
 	am	| :pencil2:	| 1	| axis mode (0:disable, 1:standard); affected by pinEnable; 
 	in	| :pencil2:	| false	| invert step direction
 	ln	| :pencil2:	| false	| at minimum limit switch; affected by pinMin

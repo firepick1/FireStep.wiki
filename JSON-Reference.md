@@ -20,7 +20,6 @@ FireStep JSON commands have the following primary attributes:
 
  Attribute	| 	:pencil2:	| Description
  :---:	| :---:	| :---
-	b	| --	| build git commit hash (short version)
 	fr	| --	| free ram in bytes
 	li	| :pencil2:	| invert limit (false:HIGH, true:LOW)
 	tc	| --	| thread clock ticks (@64microseconds)

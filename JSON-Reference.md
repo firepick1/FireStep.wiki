@@ -20,12 +20,21 @@ FireStep JSON commands have the following primary attributes:
 
  Attribute	| 	:pencil2:	| Description
  :---:	| :---:	| :---
-	ds	| :pencil2:	| [display status](Display)
-	dl	| :pencil2:	| [display level](Display) level (0:off, 127:default, 255:brightest)
 	fr	| --	| free ram in bytes
 	li	| :pencil2:	| invert limit (false:HIGH, true:LOW)
 	tc	| --	| thread clock ticks (@64microseconds)
 	v	| --	| version
+
+### `dpy`: Display Attributes
+FireStep has a customizable and [configurable display](Display).
+
+ Attribute	| 	:pencil2:	| Description
+ :---:	| :---:	| :---
+	cb	| :pencil2:	| [camera blue level](Display) [0,255] 0 => display intensity
+	cg	| :pencil2:	| [camera green level](Display) [0,255] 0 => display intensity
+	cr	| :pencil2:	| [camera red level](Display) [0,255] 0 => display intensity
+	ds	| :pencil2:	| [displayed status](Display)
+	dl	| :pencil2:	| [display level](Display) level (0:off, 127:default, 255:brightest)
 
 ### Motor Attributes
 FireStep can coordinate the movement of up to 4 motors simultaneously.

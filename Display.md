@@ -3,11 +3,11 @@ All FireStep display drivers support the following display attributes:
 
  Attribute	| 	:pencil2:	| Description
  :---:	| :---:	| :---
-	cb	| :pencil2:	| [camera blue level](Display) [0,255] 0 => display intensity
-	cg	| :pencil2:	| [camera green level](Display) [0,255] 0 => display intensity
-	cr	| :pencil2:	| [camera red level](Display) [0,255] 0 => display intensity
-	ds	| :pencil2:	| [displayed status](Display)
-	dl	| :pencil2:	| [display level](Display) level (0:off, 127:default, 255:brightest)
+	cb	| :pencil2:	| camera blue level [0,255] 0 => display intensity
+	cg	| :pencil2:	| camera green level [0,255] 0 => display intensity
+	cr	| :pencil2:	| camera red level [0,255] 0 => display intensity
+	ds	| :pencil2:	| displayed status
+	dl	| :pencil2:	| display level level (0:off, 127:default, 255:brightest)
 
 ### Display State
 FireStep supports a simple semantic display for a limited number of 
@@ -57,11 +57,11 @@ Camera lighting is normally white at display intensity.
 You can also specify specific camera lighting by setting
 non-zero values for the following display attributes.
 
- Attribute	| 	:pencil2:	| Description
- :---:	| :---:	| :---
-	cb	| :pencil2:	| [camera blue level](Display) [0,255] 0 => display intensity
-	cg	| :pencil2:	| [camera green level](Display) [0,255] 0 => display intensity
-	cr	| :pencil2:	| [camera red level](Display) [0,255] 0 => display intensity
+ Example	| Attribute	| 	:pencil2:	| Description
+ :---	| :---:	| :---:	| :---
+	{"dpycb":10}	| cb	| :pencil2:	| camera blue level [0,255] 0 => display intensity
+	{"dpycg":20}	| cg	| :pencil2:	| camera green level [0,255] 0 => display intensity
+	{"dpycr":30}	| cr	| :pencil2:	| camera red level [0,255] 0 => display intensity
 
 ### Custom Displays
 FireStep is pre-configured with a 

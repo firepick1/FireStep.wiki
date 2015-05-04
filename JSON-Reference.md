@@ -20,6 +20,8 @@ FireStep JSON commands have the following primary attributes:
 
  Attribute	| 	:pencil2:	| Description
  :---:	| :---:	| :---
+	ds	| :pencil2:	| [display status](Display)
+	dl	| :pencil2:	| [display level](Display) level (0:off, 127:default, 255:brightest)
 	fr	| --	| free ram in bytes
 	li	| :pencil2:	| invert limit (false:HIGH, true:LOW)
 	tc	| --	| thread clock ticks (@64microseconds)

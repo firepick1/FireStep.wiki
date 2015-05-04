@@ -1,5 +1,6 @@
 ### Display Attributes
-All FireStep display drivers support the following display attributes:
+All FireStep display drivers support the "dpy" primary attribute group
+with the following display attributes:
 
  Attribute	| 	:pencil2:	| Description
  :---:	| :---:	| :---

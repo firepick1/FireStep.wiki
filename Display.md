@@ -14,11 +14,16 @@ the "sys" group:
  DISPLAY_BUSY_MOVING	| 31	| FireStep is busy and moving
 
 The FireStep display updates automatically to reflect internal system state.
-However, you can temporarily override the FireStep idle display
+As a result, you may never see certain display states (e.g., DISPLAY_WAIT_EOL)
+during normal operation.
+
+#### External Display State
+You can temporarily override the FireStep idle display
 to reflect external system status by sending one of the following commands:
 
  JSON | Description
  :---	| :---
+ {"sysds":10}	| Revert to internal display tracking
  {"sysds":12}	| Display camera lighting
  {"sysds":20}	| Request operator intervention
  {"sysds":21}	| Error. Awaiting instructions

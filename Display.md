@@ -21,7 +21,7 @@ following commands to replace the normal DISPLAY_WAIT_IDLE indication
 with one of the following:
 
  JSON | Description
- :---	| :---:	| :---
+ :---	| :---
  {"sysds":12}	| Display for camera 
  {"sysds":13}	| Display as if busy 
  {"sysds":20}	| Awaiting operator intervention
@@ -38,4 +38,8 @@ Example: change the display level to 93.
 
 `{"sysdl":93}`
 
-
+### Custom Displays
+By default, FireStep uses a
+[NeoPixel display driver](https://github.com/firepick1/FireStep/blob/master/FireStep/NeoPixel.cpp).
+You can replace the NeoPixel display driver with your own custom driver that implements the
+[Display class interface](https://github.com/firepick1/FireStep/blob/master/FireStep/Display.h).

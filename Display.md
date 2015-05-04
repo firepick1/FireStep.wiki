@@ -39,7 +39,9 @@ Example: change the display level to 93.
 `{"sysdl":93}`
 
 ### Custom Displays
-By default, FireStep uses a
+FireStep is pre-configured with a 
 [NeoPixel display driver](https://github.com/firepick1/FireStep/blob/master/FireStep/NeoPixel.cpp).
 You can replace the NeoPixel display driver with your own custom driver that implements the
 [Display class interface](https://github.com/firepick1/FireStep/blob/master/FireStep/Display.h).
+Most custom display drivers will only need to override `setup()` and `show()`.
+

@@ -14,7 +14,7 @@ the "sys" group:
  DISPLAY_BUSY	| 30	| FireStep is busy but not moving
  DISPLAY_BUSY_MOVING	| 31	| FireStep is busy and moving
 
-FireStep display state normally indicates FireStep internal system state.
+FireStep display state normally just indicates FireStep internal system state.
 However, it is also possible to have FireStep change its display
 to reflect external system status. The external system can send the
 following commands to replace the normal DISPLAY_WAIT_IDLE indication

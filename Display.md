@@ -57,11 +57,11 @@ Camera lighting is normally white at display intensity.
 You can also specify specific camera lighting by setting
 non-zero values for the following display attributes.
 
- Example	| Attribute	| 	:pencil2:	| Description
- :---	| :---:	| :---:	| :---
-	{"dpycb":10}	| cb	| :pencil2:	| camera blue level [0,255] 0 => display intensity
-	{"dpy":{"cg":20}}	| cg	| :pencil2:	| camera green level [0,255] 0 => display intensity
-	{"dpycr":0}	| cr	| :pencil2:	| camera red level [0,255] 0 => display intensity
+ Example	| Attribute	| Description
+ :---	| :---:	| :---
+	{"dpycb":10}	| cb	| camera blue level [0,255] 0 => display intensity
+	{"dpy":{"cg":20}}	| cg	| camera green level [0,255] 0 => display intensity
+	{"dpycr":0}	| cr	| camera red level [0,255] 0 => display intensity
 
 ### Custom Displays
 FireStep is pre-configured with a 

@@ -62,13 +62,15 @@ Axis defaults are given for each of the six axes (i.e., X,Y,Z,A,B,C):
  :---:	| :---:	| :---:	| :---
 	am	| :pencil2:	| 1	| axis mode (0:disable, 1:standard); affected by pinEnable; 
 	in	| :pencil2:	| false	| invert step direction
+	lm	| :pencil2:	| false	| at maximum limit switch; affected by pinMax
 	ln	| :pencil2:	| false	| at minimum limit switch; affected by pinMin
 	mi	| :pencil2:	| 16	| microsteps 
 	pd	| :pencil2:	| 22,3,12,15,15,15	| direction pin
 	pe	| :pencil2:	| 14,14,14,1,0,19	| enable pin
-	pm	| :pencil2:	| TBD	| power management (1:on)
-	pn	| :pencil2:	| 21,2,11,NOPIN,NOPIN,NOPIN	| minimum limit pin
+	pm	| :pencil2:	| NOPIN	| maximum limit pin
+	pn	| :pencil2:	| NOPIN	| minimum limit pin
 	ps	| :pencil2:	| 23,4,13,20,20,20	| step pin
+	pw	| :pencil2:	| TBD	| power management (1:on)
 	sa	| :pencil2:	| 1.8	| step angle
 	tm	| :pencil2:	| 10000	| step travel maximum (int16_t)
 	tn	| :pencil2:	| 0	| step travel minimum (int16_t)

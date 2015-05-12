@@ -62,6 +62,9 @@ Axis defaults are given for each of the six axes (i.e., X,Y,Z,A,B,C):
  :---:	| :---:	| :---:	| :---
 	dh	| :pencil2:	| false	| step direction (true:HIGH, false:LOW)
 	en	| :pencil2:	| true	| enable/disable stepper
+	ho	| :pencil2:	| 0	| homing microstep pulse coordinate
+	is	| :pencil2:	| 80	| idle snooze enable-off power-save delay (microseconds)
+	lb	| :pencil2:	| 16	| latch backoff from limit switch (microstep pulse count)
 	lm	| :pencil2:	| false	| at maximum limit switch; affected by pinMax
 	ln	| :pencil2:	| false	| at minimum limit switch; affected by pinMin
 	mi	| :pencil2:	| 16	| microsteps 
@@ -71,11 +74,11 @@ Axis defaults are given for each of the six axes (i.e., X,Y,Z,A,B,C):
 	pn	| :pencil2:	| NOPIN	| minimum limit pin
 	po	| :pencil2:	| 0	| stepper position (microstep pulse count)
 	ps	| :pencil2:	| (pins.h)	| step pin
-	pw	| :pencil2:	| 1	| power management (1:on)
 	sa	| :pencil2:	| 1.8	| step angle
+	sd	| :pencil2:	| 80	| search pulse delay (microseconds)
 	tm	| :pencil2:	| 10000	| step travel maximum (int16_t)
 	tn	| :pencil2:	| 0	| step travel minimum (int16_t)
-	ud	| :pencil2:	| 0	| pulse microsecond delay (suggest >80 if microsteps=1)
+	ud	| :pencil2:	| 0	| minimum pulse microsecond delay (suggest >80 if microsteps=1)
 
 ### `spo`: Step Position
 Step position is the number of pulses required to get to 

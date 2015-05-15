@@ -267,14 +267,15 @@ of 4 axes determined by the motor-axis mappings.
 	2	| :pencil2:	| (optional)	| motor 2 JSON array of velocity deltas
 	3	| :pencil2:	| (optional	| motor 3 JSON array of velocity deltas
 	4	| :pencil2:	| (optional)	| motor 4 JSON array of velocity deltas
-	x	| :pencil2:	| (see note)	| JSON array of velocity deltas
-	y	| :pencil2:	| (see note)	| JSON array of velocity deltas
-	z	| :pencil2:	| (see note)	| JSON array of velocity deltas
-	a	| :pencil2:	| (see note)	| JSON array of velocity deltas
-	b	| :pencil2:	| (see note)	| JSON array of velocity deltas
-	c	| :pencil2:	| (see note)	| JSON array of velocity deltas
+	x	| :pencil2:	| :warning:	| JSON array of velocity deltas
+	y	| :pencil2:	| :warning:	| JSON array of velocity deltas
+	z	| :pencil2:	| :warning:	| JSON array of velocity deltas
+	a	| :pencil2:	| :warning:	| JSON array of velocity deltas
+	b	| :pencil2:	| :warning:	| JSON array of velocity deltas
+	c	| :pencil2:	| :warning:	| JSON array of velocity deltas
 
-NOTES:
+:warning:
+
 * When multiple axes are specified, they must have equal-length velocity vectors
 * Specific axes (e.g., "x") can be used in place of motor specifications provided that they are mapped to motors
 * The JSON response has the same structure except that the motor/axis attributes are replaced by the total step displacement

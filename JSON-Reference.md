@@ -73,6 +73,16 @@ This design frees the MCU from the need for complex path planning
 and serial input buffering, allowing it to focus on its
 primary job of sending stepper pulses quickly and steadily.
 
+### GCODE
+For the reasons given above, FireStep does not implement GCODE. 
+The memory required for GCODE motion planning and buffering conflicts
+with FireStep's primary goal of supporting smooth, complex paths
+using a single stroke.
+FireStep uses memory for path storage and relies on a
+host computer for path calculation and optimization.
+Future embedded processors with enhanced CPUs may well allow
+GCODE support in FireStep, but not at this time.
+
 ### Primary Attributes
 Each FireStep JSON request has a two-level hierarchy of primary and
 secondary attribute groups. The top-level primary attributes are:
@@ -314,7 +324,8 @@ NOTES:
 * Homing ignores axis minimum travel limits
 * Increase axis `sd` attribute to slow down search speed
 
-Example: home all enabled motors simultaneously:
+Example: home all enabled motors simultaneously and
+return their home coordinates:
 
 ```JSON
 {"ho":""}
@@ -330,7 +341,8 @@ Example: home x-axis and set home coordinate to 10:
 FireStep supports simple direct motion via the `mov`
 request, which can be used for positioning to a specified
 coordinate. The `mov` request is not designed for
-continuous complex path traversal.
+continuous complex path traversal. However, it can
+be used to specify a single move easily.
 
  Attribute	| 	:pencil2:	| Default	| Description
  :---:	| :---:	| :---:	| :---
@@ -345,13 +357,6 @@ continuous complex path traversal.
 	b	| :pencil2:	| 0	| B-axis position
 	c	| :pencil2:	| 0	| C-axis position
 
-### GCODE
-FireStep does not support GCODE directly. The memory
-required for GCODE motion planning and buffering conflicts
-with FireStep's primary goal of supporting smooth paths
-having many control points (~10-100) and involving up to four steppers.
-FireStep uses memory for path storage and relies on a
-host computer for path calculation and optimization.
 
 ### See Also
 * [[JSON-Query-by-Example]]

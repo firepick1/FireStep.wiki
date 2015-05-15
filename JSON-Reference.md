@@ -129,6 +129,12 @@ The initial motor mapping is:
  3ma	| :pencil2:	| 2:Z-axis
  4ma	| :pencil2:	| 3:A-axis
 
+ For example, we can map the fourth motor to the B axis:
+
+ ```JSON
+ {"4ma":4}
+ ```
+
 ### Axis:`x,y,z,a,b,c` Axis Connfiguration
 FireStep can drive up to six stepper axes (i.e., X,Y,Z,A,B,C).
 Each axis supports the following configuration parameters;

@@ -21,14 +21,15 @@ geometry of delta machines.
 
 FireStep is designed for use with FirePick Delta,
 which has a delta real-world coordinate system. For delta
-machines, THREE steppers are usually required for movement
+machines, THREE steppers are normally required for movement
 along a Cartesian real-world axis. We have noticed
 that existing Cartesian stepper drivers don't really handle
 delta coordinate conversion or movement quickly or smoothly. 
 Cartesian drivers typically perform delta coordinate conversion
 point by point in their motion planners. This piecemeal
-approach requires many commands to handle complex paths smoothly.
-This complexity suggests that a different approach
+approach can work, but it burdens the embedded MCU and
+requires many commands to handle complex paths smoothly.
+This verbose complexity suggests that a different approach
 should be considered for delta machines.
 
 FireStep abandons the point-by-point approach and 
@@ -36,7 +37,8 @@ focuses on paths for specifying movement.
 FireStep is stroke-based, not point-based, and
 relies on a host computer for path
 planning and delta conversion. Path calculation is
-CPU intensive and not really suited for embedded MCUs.
+CPU intensive and not really suited for 
+current embedded MCUs.
 FireStep movement requests therefore specify strokes 
 in raw stepper coordinates, not real-world coordinates.
 

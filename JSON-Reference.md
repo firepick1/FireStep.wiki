@@ -230,6 +230,12 @@ This test repeats indefinitely until cancelled or interrupted.
 	r3	| :pencil2:	| Optional	| motor 3 revolutions per cycle
 	r4	| :pencil2:	| Optional	| motor 4 revolutions per cycle
 
+Example:
+
+```JSON
+{"tstrv":[1,-1]}
+```
+
 ##### `tstsp:`[p1,p2,p3,p4] Send microstep pulses
 Send specified number of pulses to given motors. This can help diagnose
 pulse delay issues.

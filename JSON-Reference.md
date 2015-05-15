@@ -212,11 +212,11 @@ FireStep provides a set of requests that can be used for such hardware testing a
 ##### `tstrv:`[r1,r2,r3,r4] Move steppers by one revolution
 Use the `tstrv` request to repeatedly move stepper(s) by one or more revolutions.
 This lets you inspect the effect of configuring various axis parameters
-(e.g., "en", "ln", "lm", "dh", "mi", "sa", "ud"). 
+(e.g., "en", "dh", "mi", "sa", "ud"). 
 Internal axis motor positions will not change during the test, and travel 
 min/max limits will therefore not interrupt motion.
 However, the test will be interrupted by limit switches. 
-Specifying a positive revolutions provides feedback about stepper 
+Specifying a positive number of revolutions provides feedback about stepper 
 physical movement for increasing step position.
 Specifiying negative revolutions causes FireStep to
 alternate direction on each revolution, which can provide
@@ -225,10 +225,10 @@ This test repeats indefinitely until cancelled or interrupted.
 
  Parameter	| :pencil2:	| Required	| Description
  :---:	| :---:	| :---:	| :---
-	r1	| :pencil2:	| Required	| motor 1 revolutions per cycle (negative flips back and forth)
-	r2	| :pencil2:	| Optional	| motor 2 revolutions per cycle (negative flips back and forth)
-	r3	| :pencil2:	| Optional	| motor 3 revolutions per cycle (negative flips back and forth)
-	r4	| :pencil2:	| Optional	| motor 4 revolutions per cycle (negative flips back and forth)
+	r1	| :pencil2:	| Required	| motor 1 revolutions per cycle 
+	r2	| :pencil2:	| Optional	| motor 2 revolutions per cycle
+	r3	| :pencil2:	| Optional	| motor 3 revolutions per cycle
+	r4	| :pencil2:	| Optional	| motor 4 revolutions per cycle
 
 ##### `tstsp:`[p1,p2,p3,p4] Send microstep pulses
 Send specified number of pulses to given motors. This can help diagnose

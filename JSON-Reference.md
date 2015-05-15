@@ -263,16 +263,16 @@ of 4 axes determined by the motor-axis mappings.
 	sc	| :pencil2:	| 1	| delta velocity scale
 	us	| :pencil2:	| required	| planned traversal microseconds
 	dp	| :pencil2:	| optional	| final relative microstep displacement (JSON array of 1-4 elements). Useful for exact final positioning if scale > 1
-	1	| :pencil2:	| required	| motor 1 JSON array of incremental velocity deltas
-	2	| :pencil2:	| (optional)	| motor 2 JSON array of incremental velocity deltas
-	3	| :pencil2:	| (optional	| motor 3 JSON array of incremental velocity deltas
-	4	| :pencil2:	| (optional)	| motor 4 JSON array of incremental velocity deltas
-	x	| :pencil2:	| (see note)	| JSON array of incremental velocity deltas
-	y	| :pencil2:	| (see note)	| JSON array of incremental velocity deltas
-	z	| :pencil2:	| (see note)	| JSON array of incremental velocity deltas
-	a	| :pencil2:	| (see note)	| JSON array of incremental velocity deltas
-	b	| :pencil2:	| (see note)	| JSON array of incremental velocity deltas
-	c	| :pencil2:	| (see note)	| JSON array of incremental velocity deltas
+	1	| :pencil2:	| required	| motor 1 JSON array of velocity deltas
+	2	| :pencil2:	| (optional)	| motor 2 JSON array of velocity deltas
+	3	| :pencil2:	| (optional	| motor 3 JSON array of velocity deltas
+	4	| :pencil2:	| (optional)	| motor 4 JSON array of velocity deltas
+	x	| :pencil2:	| (see note)	| JSON array of velocity deltas
+	y	| :pencil2:	| (see note)	| JSON array of velocity deltas
+	z	| :pencil2:	| (see note)	| JSON array of velocity deltas
+	a	| :pencil2:	| (see note)	| JSON array of velocity deltas
+	b	| :pencil2:	| (see note)	| JSON array of velocity deltas
+	c	| :pencil2:	| (see note)	| JSON array of velocity deltas
 
 NOTES:
 * When multiple axes are specified, they must have equal-length velocity vectors

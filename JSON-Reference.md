@@ -63,7 +63,7 @@ before sending the following request.
 Since empty request are ignored, this means that a
 request can be cancelled at any time by sending a line feed.
 
-FireStep is much less `chatty` than other stepper drivers, which
+FireStep is much less "chatty" than other stepper drivers, which
 require a multitude of tiny requests (e.g., G0X1)
 to laboriously specify movement.
 In contrast, FireStep supports

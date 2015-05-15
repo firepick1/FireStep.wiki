@@ -59,7 +59,7 @@ For example, the `sys` attribute can be used to show system configuration:
 
 `{'sys':''}`
 
-### Axis: `1,2,3,4` Motor Mapping
+### Axis:`1,2,3,4` Motor Mapping
 FireStep can coordinate the movement of up to 4 virtual motors simultaneously.
 Each motor is mappable to one of six axes. The mapping can be changed
 at any time, allowing you to control all six axes. However,
@@ -78,7 +78,7 @@ The initial motor mapping is:
  3am	| :pencil2:	| 2:Z-axis
  4am	| :pencil2:	| 3:A-axis
 
-### Axis: `x,y,z,a,b,c` Axis Connfiguration
+### Axis:`x,y,z,a,b,c` Axis Connfiguration
 FireStep can drive up to six stepper axes (i.e., X,Y,Z,A,B,C).
 Each axis supports the following configuration parameters;
 
@@ -104,7 +104,7 @@ Each axis supports the following configuration parameters;
 	tn	| :pencil2:	| 0	| step travel minimum (int16_t)
 	ud	| :pencil2:	| 0	| minimum pulse microsecond delay (suggest >80 if microsteps=1)
 
-### General: `dpy` Display Configuration
+### General:`dpy` Display Configuration
 FireStep has a customizable and [configurable display](Display). The default
 driver is for a [16-LED NeoPixel ring](https://www.adafruit.com/products/1463).
 All display drivers must support the following display configuration attributes:
@@ -117,7 +117,7 @@ All display drivers must support the following display configuration attributes:
 	dl	| :pencil2:	| [display level](Display) level (0:off, 127:default, 255:brightest)
 	ds	| :pencil2:	| [displayed status](Display)
 
-### General `mpo`: Motor Position
+### General:`mpo` Motor Position
 Stepper position is provided for each axis, but can
 also be accessed by motor/axis mapping using the
 `mpo` group to set/get the motor position. Motor position units are in
@@ -132,7 +132,7 @@ microstep pulses. Example:
 	3	| :pencil2:	| 0	| motor 3 axis microstep position
 	4	| :pencil2:	| 0	| motor 4 axis microstep position
 
-### General: `sys` System Configuration
+### General:`sys` System Configuration
 The `sys` group provides general system information and some
 configuration capabilities:
 
@@ -144,7 +144,7 @@ configuration capabilities:
 	tc	| --	| thread clock ticks (@64microseconds)
 	v	| --	| JJJNN.PP version (JJJ:major, NN:minor, PP:patch)
 
-### General: `tst` Testing and Diagnosis
+### General:`tst` Testing and Diagnosis
 When setting up a new CNC system, it is helpful to have a way to
 exercise steppers precisely for tasks such as verifying pin assignments,
 tuning stepper driver trimpots, etc.
@@ -177,7 +177,7 @@ pulse delay issues.
 	p3	| :pencil2:	| Optional	| number of microstep pulses to send to motor 3 (negative inverts direction)
 	p4	| :pencil2:	| Optional	| number of microstep pulses to send to motor 4 (negative inverts direction)
 
-### Motion: `dvs` Delta-Velocity Stroke
+### Motion:`dvs` Delta-Velocity Stroke
 The [[Delta V Stroke]] coordinates motion from rest along a path
 of 4 axes determined by the motor-axis mappings.
 
@@ -201,7 +201,7 @@ NOTES:
 * Specific axes (e.g., 'x') can be used in place of motor specifications provided that they are mapped to motors
 * The JSON response has the same structure except that the motor/axis attributes are replaced by the total step displacement
 
-### Motion: `ho` Home Motor(s)
+### Motion:`ho` Home Motor(s)
 The `ho` command provides 1,2,3 or 4 motor coordinated homing to limit
 switch(es) with configurable latch backoff. 
 Each axis has a configurable home coordinate, 
@@ -229,7 +229,7 @@ NOTES:
 * Homing ignores axis minimum travel limits
 * Increase axis `sd` attribute to slow down search speed
 
-### Motion: `mov` Move To Position
+### Motion:`mov` Move To Position
 FireStep supports simple direct motion via the `mov`
 command, which can be used for positioning to a specified
 coordinate. The `mov` command is not designed for

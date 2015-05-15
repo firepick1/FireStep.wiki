@@ -278,6 +278,16 @@ NOTES:
 * Specific axes (e.g., "x") can be used in place of motor specifications provided that they are mapped to motors
 * The JSON response has the same structure except that the motor/axis attributes are replaced by the total step displacement
 
+For example, if the x-axis is mapped, you can move along the x-axis
+in 0.1 seconds using a specific acceleration profile:
+
+```JSON
+{"dvs":{"us":0.1,"x":[10,50,0,-10,-50]}}
+```
+
+The `dvs` request is difficult to construct manually. It is normally generated
+by host software that computes the velocity increments for the stroke.
+
 ### Motion:`ho` Home Motor(s)
 The `ho` request provides 1,2,3 or 4 motor coordinated homing to limit
 switch(es) with configurable latch backoff. 

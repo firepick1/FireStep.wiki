@@ -230,7 +230,8 @@ This test repeats indefinitely until cancelled or interrupted.
 	r3	| :pencil2:	| Optional	| motor 3 revolutions per cycle
 	r4	| :pencil2:	| Optional	| motor 4 revolutions per cycle
 
-Example:
+For example, you can spin the first motor in one direction and
+alternate the second motor:
 
 ```JSON
 {"tstrv":[1,-1]}
@@ -241,11 +242,17 @@ Send specified number of pulses to given motors. This can help diagnose
 pulse delay issues.
 
  Parameter	| :pencil2:	| Required	| Description
- :---:	| :---:	| :---:	| | :---
-	p1	| :pencil2:	| Required	| number of microstep pulses to send to motor 1 (negative inverts direction)
-	p2	| :pencil2:	| Optional	| number of microstep pulses to send to motor 2 (negative inverts direction)
-	p3	| :pencil2:	| Optional	| number of microstep pulses to send to motor 3 (negative inverts direction)
-	p4	| :pencil2:	| Optional	| number of microstep pulses to send to motor 4 (negative inverts direction)
+ :---:	| :---:	| :---:	| :---
+	p1	| :pencil2:	| Required	| number of pulses to send to motor 1
+	p2	| :pencil2:	| Optional	| number of pulses to send to motor 2
+	p3	| :pencil2:	| Optional	| number of pulses to send to motor 3
+	p4	| :pencil2:	| Optional	| number of pulses to send to motor 4
+
+For example, you can send a single pulse to the second motor:
+
+```JSON
+{"tstsp":[0,1]}
+```
 
 ### Motion:`dvs` Delta-Velocity Stroke
 The [[Delta V Stroke]] coordinates motion from rest along a path

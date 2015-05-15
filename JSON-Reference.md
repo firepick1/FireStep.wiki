@@ -186,10 +186,10 @@ microstep pulses. Example:
 
  Attribute	| 	:pencil2:	| Default	| Description
  :---:	| :---:	| :---:	| :---
-	1	| :pencil2:	| 0	| motor 1 axis microstep position
-	2	| :pencil2:	| 0	| motor 2 axis microstep position
-	3	| :pencil2:	| 0	| motor 3 axis microstep position
-	4	| :pencil2:	| 0	| motor 4 axis microstep position
+	1	| :pencil2:	| 0	| motor 1 axis position
+	2	| :pencil2:	| 0	| motor 2 axis position
+	3	| :pencil2:	| 0	| motor 3 axis position
+	4	| :pencil2:	| 0	| motor 4 axis position
 
 ### General:`sys` System Configuration
 The `sys` group provides general system information and some
@@ -265,7 +265,10 @@ The `ho` request provides 1,2,3 or 4 motor coordinated homing to limit
 switch(es) with configurable latch backoff. 
 Each axis has a configurable home coordinate, 
 which provides limit-switch enforcement (if configured)
-of minimum coordinate value. Examples:
+of minimum coordinate value. 
+Homed axes will have their
+positions set to the axis home. Un-homed axes will be unchanged.
+Examples:
 
 * `{"ho":""}` Home all 4 motors (if enabled) to motor axis home coordinates
 * `{"hox":10}` Home x-axis and set home coordinate to 10

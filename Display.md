@@ -46,7 +46,7 @@ to reflect external system status by sending one of the following commands:
 External idle display overrides remain in effect until the next FireStep command.
 
 ### Display level
-Display intensity is specified as one of 128 levels (0:off, 255:brightest). The default
+Display intensity is specified as one of 256 levels (0:off, 255:brightest). The default
 display level is 127.
 
 Example: change the display level to 93.

@@ -65,7 +65,7 @@ request can be cancelled at any time by sending a line feed.
 
 FireStep is much less "chatty" than other stepper drivers, which
 require a multitude of tiny requests (e.g., G0X1)
-to laboriously specify movement.
+to laboriously specify movement in vast detail.
 In contrast, FireStep supports
 complex motion with single requests (e.g., `dvs`)
 that rely on the flexibility of JSON to specify extensible parameters.

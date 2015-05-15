@@ -129,37 +129,37 @@ The initial motor mapping is:
  3ma	| :pencil2:	| 2:Z-axis
  4ma	| :pencil2:	| 3:A-axis
 
- For example, we can map the fourth motor to the B axis:
+ For example, we can map the fourth motor to the C axis:
 
  ```JSON
- {"4ma":4}
+ {"4ma":5}
  ```
 
-### Axis:`x,y,z,a,b,c` Axis Connfiguration
+### Axis:`x,y,z,a,b,c` Axis Configuration
 FireStep can drive up to six stepper axes (i.e., X,Y,Z,A,B,C).
-Each axis supports the following configuration parameters;
+Each axis supports the following configuration parameters:
 
  Attribute	| 	:pencil2:	| Default	| Description
  :---:	| :---:	| :---:	| :---
-	dh	| :pencil2:	| false	| step direction (true:HIGH, false:LOW)
-	en	| :pencil2:	| true	| enable/disable stepper
-	ho	| :pencil2:	| 0	| homing microstep pulse coordinate
-	is	| :pencil2:	| 80	| idle snooze enable-off power-save delay (microseconds)
+	dh	| :pencil2:	| false	| step direction (true:advance on HIGH)
+	en	| :pencil2:	| true	| enable/disable stepper. Disabled steppers are unpowered and free to rotate 
+	ho	| :pencil2:	| 0	| homing position
+	is	| :pencil2:	| 80	| idle snooze "cat nap" power-off delay (microseconds)
 	lb	| :pencil2:	| 16	| latch backoff from limit switch (microstep pulse count)
-	lm	| :pencil2:	| false	| at maximum limit switch; affected by pinMax
-	ln	| :pencil2:	| false	| at minimum limit switch; affected by pinMin
+	lm	| :pencil2:	| false	| *pinMax* limit switch tripped
+	ln	| :pencil2:	| false	| *pinMin* limit switch tripped
 	mi	| :pencil2:	| 16	| microsteps 
 	pd	| :pencil2:	| (pins.h)	| direction pin
 	pe	| :pencil2:	| (pins.h)	| enable pin
 	pm	| :pencil2:	| NOPIN	| maximum limit pin
 	pn	| :pencil2:	| NOPIN	| minimum limit pin
-	po	| :pencil2:	| 0	| stepper position (microstep pulse count)
+	po	| :pencil2:	| 0	| stepper position 
 	ps	| :pencil2:	| (pins.h)	| step pin
 	sa	| :pencil2:	| 1.8	| step angle
 	sd	| :pencil2:	| 80	| search pulse delay (microseconds)
-	tm	| :pencil2:	| 10000	| step travel maximum (int16_t)
-	tn	| :pencil2:	| 0	| step travel minimum (int16_t)
-	ud	| :pencil2:	| 0	| minimum pulse microsecond delay (suggest >80 if microsteps=1)
+	tm	| :pencil2:	| 10000	| step travel maximum limit (int16_t)
+	tn	| :pencil2:	| 0	| step travel minimum limit (int16_t)
+	ud	| :pencil2:	| 0	| pulse-to-pulse microsecond delay (suggest >80 if microsteps=1)
 
 ### General:`dpy` Display Configuration
 FireStep has a customizable and [configurable display](Display). The default

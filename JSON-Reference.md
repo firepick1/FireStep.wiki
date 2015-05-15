@@ -1,6 +1,6 @@
-FireStep relies on JSON commands to control stepper motion. 
-JSON provides flexibility of command and operation in an 
-industry standard syntax. The JSON commands can be used to control
+FireStep relies on [JSON](http://json.org) requests to control stepper motion. 
+JSON provides tremendous flexibility of expression using an
+industry standard syntax. The JSON requests can be used to control
 up to six axes (i.e., x,y,z,a,b,c) that can be individually mapped to one of four
 virtual motors (i.e., 1,2,3,4) for synchronized motion.
 
@@ -13,27 +13,38 @@ delta coordinate conversion optimally. FireStep uses the microstep
 pulse coordinate system for each stepper since that provides 
 greatest flexibility to the host computer.
 
-FireStep does not support GCODE directly. The memory
-required for GCODE motion planning and buffering conflicts
-with FireStep's primary goal of supporting smooth paths
-having many control points (~10-100) and involving up to four steppers.
-FireStep uses memory for path storage and relies on a
-host computer for path calculation and optimization.
+### Flow Control
+FireStep uses a simple line protocol for flow conrol. 
+A JSON request occupies a single line.
+The corresponding JSON response is also a single line by default
+(except when pretty-printed) and is sent when FireStep
+is ready for the next request.
 
-FireStep uses a simple line protocol. A JSON command occupies a single line,
-as does the corresponding JSON response (except when pretty-printed).
-Each FireStep JSON command is terminated by a line feed (i.e., "\n" or "\r\n").
-JSON commands are executed immediately upon receipt of the line feed
+Each FireStep JSON request is terminated by a line feed (i.e., "\n" or "\r\n").
+JSON request are executed immediately upon receipt of the line feed
 and will execute till done or cancelled by serial input.
-Note that JSON command are not buffered--they are 
-terminated by serial input. 
-The JSON response is sent on command completion or cancellation.
-Host computers should therefore wait for the JSON response from a command
-before sending another. However, it is simple to interrupt any executing
-command by simply sending a line feed.
+Note that JSON request are not buffered--they are actually
+terminated by new serial input. 
+Upon request completion or cancellation, FireStep
+will send a JSON response patterned after the JSON request.
+For normal operation, host computers should therefore 
+wait for the JSON response from FireStep
+before sending the following request. 
+Since empty request are ignored, this means that a
+request can be cancelled at any time by sending a line feed.
+
+FireStep is much less `chatty` than other stepper drivers, which
+require a multitude of tiny requests (e.g., G0X1)
+to laboriously specify movement.
+In contrast, FireStep supports
+complex motion with single requests (e.g., `dvs`)
+that rely on the flexibility of JSON to specify extensible parameters.
+This design frees the MCU from the need for complex path planning
+and serial input buffering, allowing it to focus on its
+primary job of sending stepper pulses quickly and steadily.
 
 ### Primary Attributes
-FireStep JSON commands have the following primary attributes:
+FireStep JSON requests have the following primary attributes:
 
  Category	| Attribute	| Description
  :---	| :---:	| :---
@@ -152,7 +163,7 @@ configuration capabilities:
 When setting up a new CNC system, it is helpful to have a way to
 exercise steppers precisely for tasks such as verifying pin assignments,
 tuning stepper driver trimpots, etc.
-FireStep provides a set of commands that can be used for such hardware testing and diagnosis.
+FireStep provides a set of requests that can be used for such hardware testing and diagnosis.
 
 ##### `tstrv:`[r1,r2,r3,r4] Repeatedly move steppers by given number of revolutions
 Move stepper(s) by one revolution using microstep pulses determined by axis parameters
@@ -206,7 +217,7 @@ NOTES:
 * The JSON response has the same structure except that the motor/axis attributes are replaced by the total step displacement
 
 ### Motion:`ho` Home Motor(s)
-The `ho` command provides 1,2,3 or 4 motor coordinated homing to limit
+The `ho` request provides 1,2,3 or 4 motor coordinated homing to limit
 switch(es) with configurable latch backoff. 
 Each axis has a configurable home coordinate, 
 which provides limit-switch enforcement (if configured)
@@ -235,8 +246,8 @@ NOTES:
 
 ### Motion:`mov` Move To Position
 FireStep supports simple direct motion via the `mov`
-command, which can be used for positioning to a specified
-coordinate. The `mov` command is not designed for
+request, which can be used for positioning to a specified
+coordinate. The `mov` request is not designed for
 continuous complex path traversal.
 
  Attribute	| 	:pencil2:	| Default	| Description
@@ -251,6 +262,14 @@ continuous complex path traversal.
 	a	| :pencil2:	| 0	| A-axis position
 	b	| :pencil2:	| 0	| B-axis position
 	c	| :pencil2:	| 0	| C-axis position
+
+### GCODE
+FireStep does not support GCODE directly. The memory
+required for GCODE motion planning and buffering conflicts
+with FireStep's primary goal of supporting smooth paths
+having many control points (~10-100) and involving up to four steppers.
+FireStep uses memory for path storage and relies on a
+host computer for path calculation and optimization.
 
 ### See Also
 * [[JSON-Query-by-Example]]

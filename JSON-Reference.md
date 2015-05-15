@@ -74,7 +74,8 @@ and serial input buffering, allowing it to focus on its
 primary job of sending stepper pulses quickly and steadily.
 
 ### Primary Attributes
-FireStep JSON requests have the following primary attributes:
+Each FireStep JSON request has a two-level hierarcy of primary and
+secondary attributes. The top-level primary attributes are:
 
  Category	| Attribute	| Description
  :---	| :---:	| :---
@@ -96,10 +97,17 @@ FireStep JSON requests have the following primary attributes:
  Motion	| ho	| Home
  Motion	| mov	| Move To Position
 
-For example, the `sys` attribute can be used to show system configuration:
+For example, the `sys` primary attribute can be used to show system configuration:
 
 ```JSON
 {'sys':''}
+```
+
+You can use secondary attributes for more precise 
+[JSON queries](JSON-Query-by-Example)
+
+```JSON
+{'sys':{'v':''}}
 ```
 
 ### Axis:`1,2,3,4` Motor Mapping

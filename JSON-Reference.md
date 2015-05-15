@@ -24,7 +24,7 @@ which has a delta real-world coordinate system. For delta
 machines, THREE steppers are normally required for movement
 along a Cartesian real-world axis. We have noticed
 that existing Cartesian stepper drivers don't really handle
-delta coordinate conversion or movement quickly or smoothly. 
+delta coordinate conversion/movement quickly or smoothly. 
 Cartesian drivers typically perform delta coordinate conversion
 point by point in their motion planners. This piecemeal
 approach can work, but it burdens the embedded MCU and

@@ -291,17 +291,10 @@ The `dvs` request is difficult to construct manually. It is normally generated
 by host software that computes the velocity increments for the stroke.
 
 ### Motion:`ho` Home Motor(s)
-The `ho` request moves 1,2,3 or 4 motors simultaneously to their axis
-homing limit switch with configurable latch backoff. 
-Each axis has a configurable home coordinate, 
-which provides limit-switch enforcement (if configured)
-of minimum coordinate value. 
-Homed axes will have their
-positions set to the axis home. Un-homed axes will be unchanged.
-Examples:
-
-* `{"ho":""}` Home all 4 motors (if enabled) to motor axis home coordinates
-* `{"hox":10}` Home x-axis and set home coordinate to 10
+The `ho` request moves of 1,2,3 or 4 motors simultaneously to their
+individual axis homing limit switches with configurable latch backoff. 
+Homed axes will have their positions set to the axis home coordinate.
+Un-homed axes will be unchanged.
 
  Attribute	| 	:pencil2:	| Default	| Description
  :---:	| :---:	| :---:	| :---
@@ -320,6 +313,18 @@ NOTES:
 
 * Homing ignores axis minimum travel limits
 * Increase axis `sd` attribute to slow down search speed
+
+Example: home all enabled motors simultaneously:
+
+```JSON
+{"ho":""}
+```
+
+Example: home x-axis and set home coordinate to 10:
+
+```JSON
+{"hox":10}
+```
 
 ### Motion:`mov` Move To Position
 FireStep supports simple direct motion via the `mov`

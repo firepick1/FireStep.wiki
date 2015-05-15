@@ -27,7 +27,8 @@ that existing Cartesian stepper drivers don't really handle
 delta coordinate conversion/movement quickly or smoothly. 
 Cartesian drivers typically perform delta coordinate conversion
 point by point in their motion planners. This piecemeal
-approach can work, but it burdens the embedded MCU and
+approach functions, but not optimally, 
+since it burdens the embedded MCU and
 requires many commands to handle complex paths smoothly.
 This verbose complexity suggests that a different approach
 should be considered for delta machines.

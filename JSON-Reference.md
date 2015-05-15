@@ -74,8 +74,8 @@ and serial input buffering, allowing it to focus on its
 primary job of sending stepper pulses quickly and steadily.
 
 ### Primary Attributes
-Each FireStep JSON request has a two-level hierarcy of primary and
-secondary attributes. The top-level primary attributes are:
+Each FireStep JSON request has a two-level hierarchy of primary and
+secondary attribute groups. The top-level primary attributes are:
 
  Category	| Attribute	| Description
  :---	| :---:	| :---
@@ -150,7 +150,7 @@ Each axis supports the following configuration parameters:
 	ln	| :pencil2:	| false	| *pinMin* limit switch tripped
 	mi	| :pencil2:	| 16	| microsteps 
 	pd	| :pencil2:	| (pins.h)	| direction pin
-	pe	| :pencil2:	| (pins.h)	| enable pin
+	pe	| :pencil2:	| (pins.h)	| enable pin (see *syslh*)
 	pm	| :pencil2:	| NOPIN	| maximum limit pin
 	pn	| :pencil2:	| NOPIN	| minimum limit pin
 	po	| :pencil2:	| 0	| stepper position 

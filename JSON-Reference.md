@@ -214,13 +214,13 @@ Use the `tstrv` request to repeatedly move stepper(s) by one or more revolutions
 ("en", "ln", "lm", "dh", "mi", "sa", "ud"). 
 Internal axis motor positions will not change, and travel 
 min/max limits will therefore not interrupt motion.
-However, the test will be interrupted by limit swiches. 
-Test repeats indefinitely until cancelled or interrupted. 
-Positive revolutions provide feedback about stepper 
+However, the test will be interrupted by limit switches. 
+Specifying a positive revolutions provides feedback about stepper 
 physical movement for increasing step position.
 Specifiying negative revolutions causes FireStep to
 alternate direction on each revolution, which can provide
 information about direction reversal.
+This test repeats indefinitely until cancelled or interrupted. 
 
  Parameter	| :pencil2:	| Required	| Description
  :---:	| :---:	| :---:	| :---

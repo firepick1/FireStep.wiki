@@ -199,7 +199,7 @@ configuration capabilities:
  :---:	| :---:	| :---
 	fr	| --	| free ram in bytes
 	jp	| :pencil2:	| JSON pretty print (default:false) 
-	lh	| :pencil2:	| limit HIGH (default:false)
+	lh	| :pencil2:	| limit tripped when HIGH (default:false)
 	tc	| --	| thread clock ticks (@64microseconds)
 	v	| --	| JJJNN.PP version (JJJ:major, NN:minor, PP:patch)
 
@@ -209,17 +209,21 @@ exercise steppers precisely for tasks such as verifying pin assignments,
 tuning stepper driver trimpots, etc.
 FireStep provides a set of requests that can be used for such hardware testing and diagnosis.
 
-##### `tstrv:`[r1,r2,r3,r4] Repeatedly move steppers by given number of revolutions
-Move stepper(s) by one revolution using microstep pulses determined by axis parameters
+##### `tstrv:`[r1,r2,r3,r4] Move steppers by one revolution
+Use the `tstrv` request to repeatedly move stepper(s) by one or more revolutions using microstep pulses determined by axis parameters
 ("en", "ln", "lm", "dh", "mi", "sa", "ud"). 
-Recorded motor position will not change, but the test will be interrupted
-by limit swtiches. Test repeats indefinitely until cancelled or interrupted. 
-Positive revolutions provide feedback about stepper physical movement for increasing step position.
-Negative revolutions alternate direction on each revolution and provide feedback about
-stepper re-positioning over time.
+Internal axis motor positions will not change, and travel 
+min/max limits will therefore not interrupt motion.
+However, the test will be interrupted by limit swiches. 
+Test repeats indefinitely until cancelled or interrupted. 
+Positive revolutions provide feedback about stepper 
+physical movement for increasing step position.
+Specifiying negative revolutions causes FireStep to
+alternate direction on each revolution, which can provide
+information about direction reversal.
 
  Parameter	| :pencil2:	| Required	| Description
- :---:	| :---:	| :---:	| | :---
+ :---:	| :---:	| :---:	| :---
 	r1	| :pencil2:	| Required	| motor 1 revolutions per cycle (negative flips back and forth)
 	r2	| :pencil2:	| Optional	| motor 2 revolutions per cycle (negative flips back and forth)
 	r3	| :pencil2:	| Optional	| motor 3 revolutions per cycle (negative flips back and forth)

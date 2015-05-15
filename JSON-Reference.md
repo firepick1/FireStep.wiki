@@ -57,7 +57,9 @@ FireStep JSON commands have the following primary attributes:
 
 For example, the `sys` attribute can be used to show system configuration:
 
-`{'sys':''}`
+```JSON
+{'sys':''}
+```
 
 ### Axis:`1,2,3,4` Motor Mapping
 FireStep can coordinate the movement of up to 4 virtual motors simultaneously.
@@ -123,7 +125,9 @@ also be accessed by motor/axis mapping using the
 `mpo` group to set/get the motor position. Motor position units are in
 microstep pulses. Example:
 
-`{'mpo':''}`
+```JSON
+{'mpo':''}
+```
 
  Attribute	| 	:pencil2:	| Default	| Description
  :---:	| :---:	| :---:	| :---

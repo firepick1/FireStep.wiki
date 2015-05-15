@@ -264,9 +264,9 @@ of 4 axes determined by the motor-axis mappings.
 	us	| :pencil2:	| required	| planned traversal microseconds
 	dp	| :pencil2:	| optional	| final relative microstep displacement (JSON array of 1-4 elements). Useful for exact final positioning if scale > 1
 	1	| :pencil2:	| required	| motor 1 JSON array of incremental velocity deltas
-	2	| :pencil2:	| (optional)	| motor 2 JSON array of incremental velocity deltas (same length as s1)
-	3	| :pencil2:	| (optional	| motor 3 JSON array of incremental velocity deltas (same length as s1)
-	4	| :pencil2:	| (optional)	| motor 4 JSON array of incremental velocity deltas (same length as s1)
+	2	| :pencil2:	| (optional)	| motor 2 JSON array of incremental velocity deltas
+	3	| :pencil2:	| (optional	| motor 3 JSON array of incremental velocity deltas
+	4	| :pencil2:	| (optional)	| motor 4 JSON array of incremental velocity deltas
 	x	| :pencil2:	| (see note)	| JSON array of incremental velocity deltas
 	y	| :pencil2:	| (see note)	| JSON array of incremental velocity deltas
 	z	| :pencil2:	| (see note)	| JSON array of incremental velocity deltas
@@ -275,6 +275,7 @@ of 4 axes determined by the motor-axis mappings.
 	c	| :pencil2:	| (see note)	| JSON array of incremental velocity deltas
 
 NOTES:
+* When multiple axes are specified, they must have equal-length velocity vectors
 * Specific axes (e.g., "x") can be used in place of motor specifications provided that they are mapped to motors
 * The JSON response has the same structure except that the motor/axis attributes are replaced by the total step displacement
 

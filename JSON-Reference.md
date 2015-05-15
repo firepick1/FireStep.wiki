@@ -100,14 +100,14 @@ secondary attributes. The top-level primary attributes are:
 For example, the `sys` primary attribute can be used to show system configuration:
 
 ```JSON
-{'sys':''}
+{"sys":""}
 ```
 
 You can use secondary attributes for more precise 
 [JSON queries](JSON-Query-by-Example)
 
 ```JSON
-{'sys':{'v':''}}
+{"sys":{"v":""}}
 ```
 
 ### Axis:`1,2,3,4` Motor Mapping
@@ -175,7 +175,7 @@ also be accessed by motor/axis mapping using the
 microstep pulses. Example:
 
 ```JSON
-{'mpo':''}
+{"mpo":""}
 ```
 
  Attribute	| 	:pencil2:	| Default	| Description
@@ -251,7 +251,7 @@ of 4 axes determined by the motor-axis mappings.
 	c	| :pencil2:	| (see note)	| JSON array of incremental velocity deltas
 
 NOTES:
-* Specific axes (e.g., 'x') can be used in place of motor specifications provided that they are mapped to motors
+* Specific axes (e.g., "x") can be used in place of motor specifications provided that they are mapped to motors
 * The JSON response has the same structure except that the motor/axis attributes are replaced by the total step displacement
 
 ### Motion:`ho` Home Motor(s)
@@ -261,8 +261,8 @@ Each axis has a configurable home coordinate,
 which provides limit-switch enforcement (if configured)
 of minimum coordinate value. Examples:
 
-* `{'ho':''}` Home all 4 motors (if enabled) to motor axis home coordinates
-* `{'hox':10}` Home x-axis and set home coordinate to 10
+* `{"ho":""}` Home all 4 motors (if enabled) to motor axis home coordinates
+* `{"hox":10}` Home x-axis and set home coordinate to 10
 
  Attribute	| 	:pencil2:	| Default	| Description
  :---:	| :---:	| :---:	| :---

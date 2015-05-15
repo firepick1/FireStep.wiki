@@ -291,8 +291,8 @@ The `dvs` request is difficult to construct manually. It is normally generated
 by host software that computes the velocity increments for the stroke.
 
 ### Motion:`ho` Home Motor(s)
-The `ho` request moves 1,2,3 or 4 motor simultaneously to their limit
-switch(es) with configurable latch backoff. 
+The `ho` request moves 1,2,3 or 4 motors simultaneously to their axis
+homing limit switch with configurable latch backoff. 
 Each axis has a configurable home coordinate, 
 which provides limit-switch enforcement (if configured)
 of minimum coordinate value. 

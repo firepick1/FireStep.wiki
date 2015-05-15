@@ -274,7 +274,7 @@ of 4 axes determined by the motor-axis mappings.
 	b	| :pencil2:	| :warning:	| JSON array of velocity deltas
 	c	| :pencil2:	| :warning:	| JSON array of velocity deltas
 
-:warning:
+:warning: Notes:
 
 * When multiple axes are specified, they must have equal-length velocity vectors
 * Specific axes (e.g., "x") can be used in place of motor specifications provided that they are mapped to motors

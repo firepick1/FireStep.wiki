@@ -124,10 +124,10 @@ The initial motor mapping is:
 
  Motor	| :pencil2:	| Default	
  :---:	| :---:	| :---:	
- 1am	| :pencil2:	| 0:X-axis
- 2am	| :pencil2:	| 1:Y-axis
- 3am	| :pencil2:	| 2:Z-axis
- 4am	| :pencil2:	| 3:A-axis
+ 1ma	| :pencil2:	| 0:X-axis
+ 2ma	| :pencil2:	| 1:Y-axis
+ 3ma	| :pencil2:	| 2:Z-axis
+ 4ma	| :pencil2:	| 3:A-axis
 
 ### Axis:`x,y,z,a,b,c` Axis Connfiguration
 FireStep can drive up to six stepper axes (i.e., X,Y,Z,A,B,C).

@@ -16,7 +16,8 @@ drivers (e.g., Marlin). For Cartesian drivers,
 there is close correspondence between stepper motion
 and real-world effect. A Cartesian X-stepper 
 moves the effector in the real-world X-direction.
-This approach does not work with delta machines.
+This one-to-one approach does not work with the three-to-one
+geometry of delta machines.
 
 FireStep is designed for use with FirePick Delta,
 which has a delta real-world coordinate system. For delta

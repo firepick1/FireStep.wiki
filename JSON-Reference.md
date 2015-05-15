@@ -4,14 +4,40 @@ industry standard syntax. The JSON requests can be used to control
 up to six axes (i.e., x,y,z,a,b,c) that can be individually mapped to one of four
 virtual motors (i.e., 1,2,3,4) for synchronized motion.
 
-Unlike other stepper drivers that provide Cartesian conversions
-to stepper pulse coordinates, FireStep currently does not 
-provide any such conversion, since its intended use is with
-FirePick, which has a delta coordinate system. We have noticed
+### Raw Stepper Coordinates
+Unlike other stepper drivers that automatically convert real-world
+Cartesian coordinates to stepper pulse coordinates, 
+FireStep works primarily with raw stepper coordinates. 
+For example, position '1' is one microstep pulse away from position '2'.
+
+Delta coordinate conversion has traditionally been treated
+as an afterthought tacked onto existing Cartesian
+drivers (e.g., Marlin). For Cartesian drivers,
+there is close correspondence between stepper motion
+and real-world effect. A Cartesian X-stepper 
+moves the effector in the real-world X-direction.
+This approach does not work with delta machines.
+
+FireStep is designed for use with FirePick Delta,
+which has a delta real-world coordinate system. For delta
+machines, THREE steppers are usually required for movement
+along a Cartesian real-world axis. We have noticed
 that existing Cartesian stepper drivers don't really handle
-delta coordinate conversion optimally. FireStep uses the microstep
-pulse coordinate system for each stepper since that provides 
-greatest flexibility to the host computer.
+delta coordinate conversion or movement quickly or smoothly. 
+Cartesian drivers typically perform delta coordinate conversion
+point by point in their motion planners. This piecemeal
+approach requires many commands to handle complex paths smoothly.
+This complexity suggests that a different approach
+should be considered for delta machines.
+
+FireStep abandons the point-by-point approach and 
+focuses on paths for specifying movement. 
+FireStep is stroke-based, not point-based, and
+relies on a host computer for path
+planning and delta conversion. Path calculation is
+CPU intensive and not really suited for embedded MCUs.
+FireStep movement requests therefore specify strokes 
+in raw stepper coordinates, not real-world coordinates.
 
 ### Flow Control
 FireStep uses a simple line protocol for flow conrol. 

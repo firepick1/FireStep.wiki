@@ -213,16 +213,16 @@ of minimum coordinate value. Examples:
 
  Attribute	| 	:pencil2:	| Default	| Description
  :---:	| :---:	| :---:	| :---
-	1	| :pencil2:	| 0	| motor 1
-	2	| :pencil2:	| 0	| motor 2
-	3	| :pencil2:	| 0	| motor 3
-	4	| :pencil2:	| 0	| motor 4
-	x	| :pencil2:	| 0	| X-axis
-	y	| :pencil2:	| 0	| Y-axis
-	z	| :pencil2:	| 0	| Z-axis
-	a	| :pencil2:	| 0	| A-axis
-	b	| :pencil2:	| 0	| B-axis
-	c	| :pencil2:	| 0	| C-axis
+	1	| :pencil2:	| 1ho	| motor 1 home position
+	2	| :pencil2:	| 2ho	| motor 2 home position
+	3	| :pencil2:	| 3ho	| motor 3 home position
+	4	| :pencil2:	| 4ho	| motor 4 home position
+	x	| :pencil2:	| xho	| X-axis home position
+	y	| :pencil2:	| yho	| Y-axis home position
+	z	| :pencil2:	| zho	| Z-axis home position
+	a	| :pencil2:	| aho	| A-axis home position
+	b	| :pencil2:	| bho	| B-axis home position
+	c	| :pencil2:	| cho	| C-axis home position
 
 NOTES:
 
@@ -237,16 +237,16 @@ continuous complex path traversal.
 
  Attribute	| 	:pencil2:	| Default	| Description
  :---:	| :---:	| :---:	| :---
-	1	| :pencil2:	| 0	| motor 1
-	2	| :pencil2:	| 0	| motor 2
-	3	| :pencil2:	| 0	| motor 3
-	4	| :pencil2:	| 0	| motor 4
-	x	| :pencil2:	| 0	| X-axis
-	y	| :pencil2:	| 0	| Y-axis
-	z	| :pencil2:	| 0	| Z-axis
-	a	| :pencil2:	| 0	| A-axis
-	b	| :pencil2:	| 0	| B-axis
-	c	| :pencil2:	| 0	| C-axis
+	1	| :pencil2:	| 0	| motor 1 position
+	2	| :pencil2:	| 0	| motor 2 position
+	3	| :pencil2:	| 0	| motor 3 position
+	4	| :pencil2:	| 0	| motor 4 position
+	x	| :pencil2:	| 0	| X-axis position
+	y	| :pencil2:	| 0	| Y-axis position
+	z	| :pencil2:	| 0	| Z-axis position
+	a	| :pencil2:	| 0	| A-axis position
+	b	| :pencil2:	| 0	| B-axis position
+	c	| :pencil2:	| 0	| C-axis position
 
 ### See Also
 * [[JSON-Query-by-Example]]

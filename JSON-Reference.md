@@ -210,6 +210,7 @@ configuration capabilities:
 	fr	| --	| free ram in bytes
 	jp	| :pencil2:	| JSON pretty print (default:false) 
 	lh	| :pencil2:	| limit tripped when HIGH (default:false)
+	pc	| :pencil2:	| dynamic pin configuration (0:NOPIN; 1:EMC01, 2:RAMPS-1.4)
 	tc	| --	| thread clock ticks (@64microseconds)
 	v	| --	| JJJNN.PP version (JJJ:major, NN:minor, PP:patch)
 

@@ -248,6 +248,23 @@ alternate the second motor:
 {"tstrv":[1,-1]}
 ```
 
+##### `tstph:` Test PHFeed
+Repeatedly send out pulses for traversing a PH5Curve using a PHFeed to all enabled motor axes.
+
+ Parameter	| :pencil2:	| Default	| Description
+ :---:	| :---:	| :---:	| :---
+	lp	| --	| --	| OUTPUT: number of loop() calls (for calculating pulses/loop)
+	mv	| :pencil2:	| 12800	| maximum velocity (pulses/second)
+	pu	| :pencil2:	| 6400	| number of pulses in path
+	sg	| :pencil2:	| 0	| number of segments in path (0:auto)
+	tv	| :pencil2:	| 0.7	| seconds to reach maximum velocity
+
+For example, you can accelerate faster by decreasing tv:
+
+```JSON
+{"tstph":{"tv":0.1}}
+```
+
 ##### `tstsp:`[p1,p2,p3,p4] Send microstep pulses
 Send specified number of pulses to given motors. This can help diagnose
 pulse delay issues.

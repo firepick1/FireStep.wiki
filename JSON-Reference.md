@@ -249,7 +249,8 @@ alternate the second motor:
 ```
 
 ##### `tstph:` Test PHFeed
-Repeatedly send out pulses for traversing a PH5Curve using a PHFeed to all enabled motor axes.
+The [tstph](tstph) command continuously sends out pulses 
+for traversing a PH5Curve using a PHFeed to all enabled motor axes.
 
  Parameter	| :pencil2:	| Default	| Description
  :---:	| :---:	| :---:	| :---

@@ -27,7 +27,7 @@ which in this example has 42 piecewise-linear segments:
 
 Since the velocity is measured in pulses/second, it is actually audible,
 and the profile is given in Hz. 
-This is the [sound of a PH5Curve](https://www.youtube.com/watch?v=iFprR51CGqE)
+This is the [sound of a PH5Curve](https://www.youtube.com/watch?v=iFprR51CGqE).
 
 FireStep is digital, and digitization aliasing is unavoidable.
 Digitization manifests itself in various ways. For example,

@@ -19,9 +19,24 @@ Given that they are quintic, PH5Curves have C2 continuity and therefore continuo
 acceleration. This property of C2 continuity is critical for smooth and fluid
 CNC path traversal.
 
-Here are the position, velocity and acceleration profiles of the standard `tstph` curve:
+Here are the position, velocity and acceleration 
+profiles of the standard `tstph` curve, 
+which in this example has 42 piecewise-linear segments:
 
-![]()
+![](https://github.com/github/firepick1/FireStep/tstph-profile.png)
 
+Since the velocity is measured in pulses/second, it is actually audible,
+and the profile is given in Hz. 
+This is the [sound of a PH5Curve](https://www.youtube.com/watch?v=iFprR51CGqE)
 
+FireStep is digital, and digitization aliasing is unavoidable.
+Digitization manifests itself in various ways. For example,
+FireStep represents acceleration for each of the 42 path segments
+using a single 8-bit signed byte. This digitization results
+in the following acceleration curve:
 
+![](https://github.com/github/firepick1/FireStep/tstph-accel.png)
+
+### See also
+
+* Data for this example [tstph.csv](tstph.csv)

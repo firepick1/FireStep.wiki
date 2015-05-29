@@ -6,9 +6,9 @@ the test actually exercises the PHFeed, which can be of great
 value in tuning stepper drivers trimpots.
 
 ```Text
-**CAUTION:** DISENGAGE DRIVE BELTS FROM STEPPERS BEFORE RUNNING THIS TEST
-OR YOU MAY DAMAGE YOUR MACHINE. THE TEST REQUIRES UNOBSTRUCTED 
-STEPPER TRAVEL.
+**CAUTION:** DISENGAGE DRIVE BELTS FROM STEPPERS BEFORE RUNNING 
+THIS TEST OR YOU MAY DAMAGE YOUR MACHINE. THE TEST REQUIRES 
+UNOBSTRUCTED STEPPER TRAVEL.
 ```
 
 ### Pythagorean Hodographic Curves
@@ -23,7 +23,7 @@ Here are the position, velocity and acceleration
 profiles of the standard `tstph` curve, 
 which in this example has 42 piecewise-linear segments:
 
-![](https://github.com/github/firepick1/FireStep/tstph-profile.png)
+![](https://github.com/github/firepick1/FireStep/wiki/tstph-profile.png)
 
 Since the velocity is measured in pulses/second, it is actually audible,
 and the profile is given in Hz. 
@@ -35,7 +35,7 @@ FireStep represents acceleration for each of the 42 path segments
 using a single 8-bit signed byte. This digitization results
 in the following acceleration curve:
 
-![](https://github.com/github/firepick1/FireStep/tstph-accel.png)
+![](https://github.com/github/firepick1/FireStep/wiki/tstph-accel.png)
 
 ### See also
 

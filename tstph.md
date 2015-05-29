@@ -1,8 +1,8 @@
 ### `tstph` PH5Curve PHFeed Test
 The `tstph` [FireStep command](JSON-Reference) continuously sends 
-pulses to traverse a PH5Curve line. Since the PH5Curve it 
-traverses is a trivial curve in that it is a straight line, 
-the test actually exercises the PHFeed, which can be of great
+pulses to traverse a PH5Curve line. The traversed curve
+is trivially, a straight line,
+and the test actually exercises the PHFeed, which can be of great
 value in tuning stepper drivers trimpots.
 
 ```Text
@@ -32,7 +32,10 @@ This is the [sound of a PH5Curve](https://www.youtube.com/watch?v=iFprR51CGqE).
 FireStep is digital, and digitization aliasing is unavoidable.
 Digitization manifests itself in various ways. For example,
 FireStep represents acceleration for each of the 42 path segments
-using a single 8-bit signed byte. This digitization results in the following acceleration curve:
+using a single 8-bit signed byte. 
+Since the digitization affect acceleration, it is minimally disruptive
+on positioning, but we can see thi digitization 
+in the following acceleration curve:
 
 ![](https://github.com/firepick1/FireStep/wiki/tstph-accel.png)
 

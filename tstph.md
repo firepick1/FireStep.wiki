@@ -48,6 +48,7 @@ FireStep is digital, and digitization aliasing is unavoidable.
 Digitization manifests itself in various ways. For example,
 FireStep represents acceleration for each of the path segments
 using a single 8-bit signed byte.  
+
 Although FireStep byte digitization affects acceleration, 
 it is minimally disruptive on positioning. 
 In the chart below you can see the quantization of acceleration

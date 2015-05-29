@@ -27,7 +27,6 @@ which in this example has 42 piecewise-linear segments:
 
 Since the velocity is measured in pulses/second, it is actually audible,
 and the profile is given in Hz. 
-This is the [sound of a PH5Curve](https://www.youtube.com/watch?v=iFprR51CGqE).
 
 FireStep is digital, and digitization aliasing is unavoidable.
 Digitization manifests itself in various ways. For example,
@@ -38,6 +37,19 @@ on positioning, but we can see thi digitization
 in the following acceleration curve:
 
 ![](https://github.com/firepick1/FireStep/wiki/tstph-accel.png)
+
+### The Sound of a PH5Curve
+The [sound of a PH5Curve](https://www.youtube.com/watch?v=iFprR51CGqE)
+depends on:
+
+* the acceleration time (in this example 0.7 seconds)
+* the maximum velocity (in this example 12800p/s scaled down to 4800p/s)
+* the length of the PH curve (in this example 6400 pulses for 16-microstep 0.9-degree stepper)
+
+Given that all of the above parameters will likely vary 
+for any given path, all PH5Curve traversals will sound 
+different, but all will share
+the continuous rise/fall of audible velocity.
 
 ### See also
 

@@ -21,7 +21,7 @@ CNC path traversal.
 
 Here are the position, velocity and acceleration 
 profiles of the standard `tstph` curve, 
-which in this example has 50 piecewise-linear segments
+which in this example has 50 piecewise-linear segments (@20 ms)
 and a total traversal time of 1 second:
 
 ![](https://github.com/firepick1/FireStep/wiki/tstph-profile.png)
@@ -46,8 +46,8 @@ the continuous rise/fall of audible velocity.
 ### Digital Quantization
 FireStep is digital, and digitization aliasing is unavoidable.
 Digitization manifests itself in various ways. For example,
-FireStep represents acceleration for each of the 50 path segments
-using a single 8-bit signed byte. 
+FireStep represents acceleration for each of the path segments
+using a single 8-bit signed byte.  
 Although FireStep byte digitization affects acceleration, 
 it is minimally disruptive on positioning. 
 In the chart below you can see the quantization of acceleration

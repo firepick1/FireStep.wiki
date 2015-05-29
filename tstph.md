@@ -25,19 +25,6 @@ which in this example has 42 piecewise-linear segments:
 
 ![](https://github.com/firepick1/FireStep/wiki/tstph-profile.png)
 
-Since the velocity is measured in pulses/second, it is actually audible,
-and the profile is given in Hz. 
-
-FireStep is digital, and digitization aliasing is unavoidable.
-Digitization manifests itself in various ways. For example,
-FireStep represents acceleration for each of the 42 path segments
-using a single 8-bit signed byte. 
-Since the digitization affect acceleration, it is minimally disruptive
-on positioning, but we can see thi digitization 
-in the following acceleration curve:
-
-![](https://github.com/firepick1/FireStep/wiki/tstph-accel.png)
-
 ### The Sound of a PH5Curve
 The [sound of a PH5Curve](https://www.youtube.com/watch?v=iFprR51CGqE)
 depends on:
@@ -50,6 +37,20 @@ Given that all of the above parameters will likely vary
 for any given path, all PH5Curve traversals will sound 
 different, but all will share
 the continuous rise/fall of audible velocity.
+
+### Digitization
+Since the velocity is measured in pulses/second, it is actually audible,
+and the profile is given in Hz. 
+
+FireStep is digital, and digitization aliasing is unavoidable.
+Digitization manifests itself in various ways. For example,
+FireStep represents acceleration for each of the 42 path segments
+using a single 8-bit signed byte. 
+Since the digitization affect acceleration, it is minimally disruptive
+on positioning, but we can see thi digitization 
+in the following acceleration curve:
+
+![](https://github.com/firepick1/FireStep/wiki/tstph-accel.png)
 
 ### See also
 

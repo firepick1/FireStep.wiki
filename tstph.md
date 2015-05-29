@@ -47,7 +47,7 @@ the continuous rise/fall of audible velocity.
 FireStep is digital, and digitization aliasing is unavoidable.
 Digitization manifests itself in various ways. For example,
 FireStep represents acceleration for each of the path segments
-using a single 8-bit signed byte.  
+using a single 8-bit signed byte (FireStep Arduino).  
 
 Although FireStep byte digitization affects acceleration, 
 it is minimally disruptive on positioning. 
@@ -55,6 +55,13 @@ In the chart below you can see the quantization of acceleration
 used to traverse the curve documented in this example:
 
 ![](https://github.com/firepick1/FireStep/wiki/tstph-accel.png)
+
+The digitization of acceleration also sets limits on
+representable curves. On the Arduino, FireStep uses
+an 8-bit signed byte and can therefore not represent a
+200 pulse velocity change. To compensate, FireStep
+will automatically increase the number of path segments
+(which is limited by memory constraints).
 
 ### See also
 

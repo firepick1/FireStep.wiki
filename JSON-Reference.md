@@ -167,7 +167,7 @@ Each axis supports the following configuration parameters:
 	ps	| :pencil2:	| (pins.h)	| step pin
 	sa	| :pencil2:	| 1.8	| step angle
 	sd	| :pencil2:	| 80	| search pulse delay (microseconds)
-	tm	| :pencil2:	| 10000	| step travel maximum limit (int16_t)
+	tm	| :pencil2:	| 32767	| step travel maximum limit (int16_t)
 	tn	| :pencil2:	| 0	| step travel minimum limit (int16_t)
 	ud	| :pencil2:	| 0	| pulse-to-pulse microsecond delay (suggest >80 if microsteps=1)
 
@@ -258,6 +258,7 @@ for traversing a PH5Curve using a PHFeed to all enabled motor axes.
 	mv	| :pencil2:	| 12800	| maximum velocity (pulses/second)
 	pu	| :pencil2:	| 6400	| number of pulses in path
 	sg	| :pencil2:	| 0	| number of segments in path (0:auto)
+	tt	| --	| --	| OUTPUT: total traversal time in seconds 
 	tv	| :pencil2:	| 0.7	| seconds to reach maximum velocity
 
 For example, you can accelerate faster by decreasing tv:

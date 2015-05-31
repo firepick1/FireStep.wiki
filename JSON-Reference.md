@@ -258,7 +258,8 @@ for traversing a PH5Curve using a PHFeed to all enabled motor axes.
 	mv	| :pencil2:	| 12800	| maximum velocity (pulses/second)
 	pu	| :pencil2:	| 6400	| number of pulses in path
 	sg	| :pencil2:	| 0	| number of segments in path (0:auto)
-	tt	| --	| --	| OUTPUT: total traversal time in seconds 
+	ta	| --	| --	| OUTPUT: total actual traversal time (seconds)
+	tp	| --	| --	| OUTPUT: total planned traversal time (seconds)
 	tv	| :pencil2:	| 0.7	| seconds to reach maximum velocity
 
 For example, you can accelerate faster by decreasing tv:

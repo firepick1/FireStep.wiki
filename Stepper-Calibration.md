@@ -62,6 +62,7 @@ Here we disable Y and Z to test X in isolation:
 
 ```JSON
 {"yen":false,"zen":false}
+```
 
 If a stepper behaves differently in isolation than in combination
 with the other steppers, then you've actually exceeded FireStep's

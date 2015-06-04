@@ -256,16 +256,25 @@ for traversing a PH5Curve using a PHFeed to all enabled motor axes.
  :---:	| :---:	| :---:	| :---
 	lp	| --	| --	| OUTPUT: number of loop() calls (for calculating pulses/loop)
 	mv	| :pencil2:	| 12800	| maximum velocity (pulses/second)
+	pp	| --	| --	| OUTPUT: peak rate (pulses/second)
 	pu	| :pencil2:	| 6400	| number of pulses in path
 	sg	| :pencil2:	| 0	| number of segments in path (0:auto)
-	ta	| --	| --	| OUTPUT: total actual traversal time (seconds)
+	t	| --	| --	| OUTPUT: total elapsed actual traversal time (seconds)
 	tp	| --	| --	| OUTPUT: total planned traversal time (seconds)
 	tv	| :pencil2:	| 0.7	| seconds to reach maximum velocity
 
-For example, you can accelerate faster by decreasing tv:
+You can accelerate faster by decreasing **tv** and/or increasing **mv**. 
+Practically speaking, conventional steppers become erratic at 
+20-22kHz without any load (performance degrades with increased load).
+Likewise, decreasing **tv** leads to greater forces, roughness and 
+loss of precision. FireStep will automatically adjust actual stroke
+velocity and acceleration time according to stroke length. Specifically,
+shorter strokes will maintain the maximum acceleration force implied
+by **mv/tv**, even though they may never attain the 
+specified maximum velocity.
 
 ```JSON
-{"tstph":{"tv":0.1}}
+{"tstph":{"tv":0.35,'mv':16000}}
 ```
 
 ##### `tstsp:`[p1,p2,p3,p4] Send microstep pulses

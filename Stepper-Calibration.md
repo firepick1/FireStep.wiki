@@ -42,7 +42,7 @@ Decrease the trimpot current till each stepper stops moving:
 ```
 
 Increase the trimpot current till the each stepper moves continuously
-back and forth without jittering or losing steps. This is a
+back and forth [without jittering or losing steps](https://www.youtube.com/watch?v=OfLHve2uGvc). This is a
 low-velocity coarse adjustment.
 
 OPTIONAL: Make the test tougher by increasing stepper stroke duration/speed

@@ -24,8 +24,8 @@ for each mapped motor to determine the number of pulses to send.
 By default, it will send 3200 pulses 
 (16 microsteps * 200 steps/revolution) for each revolution.
 If your steppers don't move in the correct direction for the
-expected number of degrees, adjust your wiring or hardware
-jumpers. In particular, make sure to take advantage
+expected number of degrees, adjust your stepper wiring or stepper driver 
+jumper configuration. In particular, make sure to take advantage
 of your stepper driver microstep capability. Increase microsteps
 for smoothness at the cost of decreasing overall velocity.
 When in doubt, choose 16 microsteps.
@@ -35,13 +35,13 @@ Most StepStick style stepper driver boards have trimpots that
 control drive current. Turning the trimpot clockwise generally increases
 the stepper current (CHECK YOUR STEPPER DRIVER DOCUMENTATION TO CONFIRM).
 
-Decrease the trimpot current till each stepper stops moving:
+First DECREASE the trimpot current till each stepper stops moving:
 
 ```JSON
 {"tstph":""}
 ```
 
-Increase the trimpot current till the each stepper moves continuously
+Then INCREASE the trimpot current till the each stepper moves continuously
 back and forth [without jittering or losing steps](https://www.youtube.com/watch?v=OfLHve2uGvc). This is a
 low-velocity coarse adjustment.
 

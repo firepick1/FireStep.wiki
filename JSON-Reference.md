@@ -257,16 +257,16 @@ for traversing a PH5Curve using a PHFeed to all enabled motor axes.
 
  Parameter	| :pencil2:	| Default	| Description
  :---:	| :---:	| :---:	| :---
-	lp	| --	| :arrow-right:	| number of loop() calls (for calculating pulses/loop)
+	lp	| --	| :arrow_right:	| number of loop() calls (for calculating pulses/loop)
 	mv	| :pencil2:	| 12800	| maximum velocity (pulses/second)
-	pp	| --	| :arrow-right:	| peak rate (pulses/second)
+	pp	| --	| :arrow_right:	| peak rate (pulses/second)
 	pu	| :pencil2:	| 6400	| number of pulses in path
 	sg	| :pencil2:	| 0	| number of segments in path (0:auto)
-	ts	| --	| :arrow-right:	| actual stroke traversal time (seconds)
-	tp	| --	| :arrow-right:	| planned stroke traversal time (seconds)
+	ts	| --	| :arrow_right:	| actual stroke traversal time (seconds)
+	tp	| --	| :arrow_right:	| planned stroke traversal time (seconds)
 	tv	| :pencil2:	| 0.7	| seconds to reach maximum velocity
 
-* :arrow-right: *output value only*
+* :arrow_right: *output value only*
 
 You can accelerate faster by decreasing **tv** and/or increasing **mv**. 
 Practically speaking, conventional steppers become erratic at 
@@ -391,16 +391,16 @@ be used to specify single moves easily.
 	a	| :pencil2:	| 0	| A-axis position (must be mapped to a motor)
 	b	| :pencil2:	| 0	| B-axis position (must be mapped to a motor)
 	c	| :pencil2:	| 0	| C-axis position (must be mapped to a motor)
-	lp	| --	| --	| :arrow-right: number of loop() calls (for calculating pulses/loop)
+	lp	| --	| --	| :arrow_right: number of loop() calls (for calculating pulses/loop)
 	mv	| :pencil2:	| 12800:one:	| maximum velocity (pulses/second)
-	pp	| --	| :arrow-right:	| peak rate (pulses/second)
+	pp	| --	| :arrow_right:	| peak rate (pulses/second)
 	sg	| :pencil2:	| 0	| number of segments in path (0:auto)
-	ts	| --	| :arrow-right:	| actual stroke traversal time (seconds)
-	tp	| --	| :arrow-right:	| planned stroke traversal time (seconds)
+	ts	| --	| :arrow_right:	| actual stroke traversal time (seconds)
+	tp	| --	| :arrow_right:	| planned stroke traversal time (seconds)
 	tv	| :pencil2:	| 0.7:one:	| seconds to reach maximum velocity
 
 * :one: *or previous value specified*
-* :arrow-right: *output value only*
+* :arrow_right: *output value only*
 
 The short form of `mov` executes an immediate move on the specified axis
 and omits statistics (e.g., `ts`). The following command therefore moves

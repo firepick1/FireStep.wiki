@@ -262,8 +262,8 @@ for traversing a PH5Curve using a PHFeed to all enabled motor axes.
 	pp	| --	| --	| OUTPUT: peak rate (pulses/second)
 	pu	| :pencil2:	| 6400	| number of pulses in path
 	sg	| :pencil2:	| 0	| number of segments in path (0:auto)
-	t	| --	| --	| OUTPUT: total elapsed actual traversal time (seconds)
-	tp	| --	| --	| OUTPUT: total planned traversal time (seconds)
+	ts	| --	| --	| OUTPUT: actual stroke traversal time (seconds)
+	tp	| --	| --	| OUTPUT: planned stroke traversal time (seconds)
 	tv	| :pencil2:	| 0.7	| seconds to reach maximum velocity
 
 You can accelerate faster by decreasing **tv** and/or increasing **mv**. 
@@ -375,7 +375,7 @@ FireStep supports simple direct motion via the `mov`
 request, which can be used for positioning to a specified
 coordinate. The `mov` request is not designed for
 continuous complex path traversal. However, it can
-be used to specify a single move easily.
+be used to specify single moves easily.
 
  Attribute	| 	:pencil2:	| Default	| Description
  :---:	| :---:	| :---:	| :---
@@ -390,12 +390,22 @@ be used to specify a single move easily.
 	b	| :pencil2:	| 0	| B-axis position (must be mapped to a motor)
 	c	| :pencil2:	| 0	| C-axis position (must be mapped to a motor)
 	lp	| --	| --	| OUTPUT: number of loop() calls (for calculating pulses/loop)
-	mv	| :pencil2:	| 12800	| maximum velocity (pulses/second)
+	mv	| :pencil2:	| 12800:one:	| maximum velocity (pulses/second)
 	pp	| --	| --	| OUTPUT: peak rate (pulses/second)
 	sg	| :pencil2:	| 0	| number of segments in path (0:auto)
-	t	| --	| --	| OUTPUT: total elapsed actual traversal time (seconds)
-	tp	| --	| --	| OUTPUT: total planned traversal time (seconds)
-	tv	| :pencil2:	| 0.7	| seconds to reach maximum velocity
+	ts	| --	| --	| OUTPUT: actual stroke traversal time (seconds)
+	tp	| --	| --	| OUTPUT: planned stroke traversal time (seconds)
+	tv	| :pencil2:	| 0.7:one:	| seconds to reach maximum velocity
+
+:one: *or previous value specified*
+
+The short form of `mov` executes an immediate move on the specified axis
+and omits statistics (e.g., `ts`). The following command therefore moves
+the Y motor **after** it moves the X motor:
+
+```JSON
+{"movx":10000,"movy":5000}
+```
 
 ### See Also
 * [[JSON-Query-by-Example]]

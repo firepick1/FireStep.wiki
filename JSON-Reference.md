@@ -201,6 +201,9 @@ microstep pulses. Example:
 	3	| :pencil2:	| 0	| motor 3 axis position
 	4	| :pencil2:	| 0	| motor 4 axis position
 
+You can set the motor position as well. Setting the motor position does
+not move any stepper, it just changes the coordinate space origin.
+
 ### General:`sys` System Configuration
 The `sys` group provides general system information and some
 configuration capabilities:
@@ -380,13 +383,19 @@ be used to specify a single move easily.
 	2	| :pencil2:	| 0	| motor 2 position
 	3	| :pencil2:	| 0	| motor 3 position
 	4	| :pencil2:	| 0	| motor 4 position
-	x	| :pencil2:	| 0	| X-axis position
-	y	| :pencil2:	| 0	| Y-axis position
-	z	| :pencil2:	| 0	| Z-axis position
-	a	| :pencil2:	| 0	| A-axis position
-	b	| :pencil2:	| 0	| B-axis position
-	c	| :pencil2:	| 0	| C-axis position
-
+	x	| :pencil2:	| 0	| X-axis position (must be mapped to a motor)
+	y	| :pencil2:	| 0	| Y-axis position (must be mapped to a motor)
+	z	| :pencil2:	| 0	| Z-axis position (must be mapped to a motor)
+	a	| :pencil2:	| 0	| A-axis position (must be mapped to a motor)
+	b	| :pencil2:	| 0	| B-axis position (must be mapped to a motor)
+	c	| :pencil2:	| 0	| C-axis position (must be mapped to a motor)
+	lp	| --	| --	| OUTPUT: number of loop() calls (for calculating pulses/loop)
+	mv	| :pencil2:	| 12800	| maximum velocity (pulses/second)
+	pp	| --	| --	| OUTPUT: peak rate (pulses/second)
+	sg	| :pencil2:	| 0	| number of segments in path (0:auto)
+	t	| --	| --	| OUTPUT: total elapsed actual traversal time (seconds)
+	tp	| --	| --	| OUTPUT: total planned traversal time (seconds)
+	tv	| :pencil2:	| 0.7	| seconds to reach maximum velocity
 
 ### See Also
 * [[JSON-Query-by-Example]]

@@ -159,12 +159,12 @@ Each axis supports the following configuration parameters:
 	lm	| :pencil2:	| false	| *pinMax* limit switch tripped
 	ln	| :pencil2:	| false	| *pinMin* limit switch tripped
 	mi	| :pencil2:	| 16	| microsteps 
-	pd	| :pencil2:	| (pins.h)	| direction pin
-	pe	| :pencil2:	| (pins.h)	| enable pin (see *syslh*)
+	pd	| :pencil2:	| [pins.h](https://github.com/firepick1/FireStep/blob/master/FireStep/pins.h)	| direction pin
+	pe	| :pencil2:	| [pins.h](https://github.com/firepick1/FireStep/blob/master/FireStep/pins.h)	| enable pin (see *syslh*)
 	pm	| :pencil2:	| NOPIN	| maximum limit pin
 	pn	| :pencil2:	| NOPIN	| minimum limit pin
 	po	| :pencil2:	| 0	| stepper position 
-	ps	| :pencil2:	| (pins.h)	| step pin
+	ps	| :pencil2:	| [pins.h](https://github.com/firepick1/FireStep/blob/master/FireStep/pins.h)	| step pin
 	sa	| :pencil2:	| 1.8	| step angle
 	sd	| :pencil2:	| 80	| search pulse delay (microseconds)
 	tm	| :pencil2:	| 32767	| step travel maximum limit (int16_t)

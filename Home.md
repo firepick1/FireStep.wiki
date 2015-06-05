@@ -26,7 +26,9 @@ may support GCODE and/or 3D printing.
 
 ### Installation
 
-1. Download the latest [firepick1/ph5 library](https://github.com/firepick1/ph5/releases)
-1. Unzip **ph5** and copy it to your Arduino workspace *Libraries* folder
-1. Download the latest [ArduinoJson/FireStep library](https://github.com/firepick1/ArduinoJson/releases/tag/v4.4-FireStep)
-1. Unzip **ArduinoJson** and copy it to your Arduino workspace *Libraries* folder
+1. Download the latest [FireStep release](https://github.com/firepick1/FireStep/releases)
+1. Unzip release into your Arduino workspace folder. The zip file contains the Arduino sketch as well as required libraries.
+1. Connect to your Arduino Mega2560 board via USB
+1. Launch Arduino IDE and open `FireStep/FireStep.ino`
+1. Compile and run your sketch
+1. Use the Serial Monitor at `38400` baud over. Faster baud rates are not supported at this time.

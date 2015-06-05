@@ -104,7 +104,7 @@ secondary attribute groups. The top-level primary attributes are:
  General	| sys	| System Configuration
  General	| tst	| Test and Calibrate
  Motion	| dvs	| Delta-V Stroke
- Motion	| ho	| Home
+ Motion	| hom	| Home
  Motion	| mov	| Move To Position
 
 For example, the `sys` primary attribute can be used to show system configuration:
@@ -203,6 +203,7 @@ microstep pulses. Example:
 
 You can set the motor position as well. Setting the motor position does
 not move any stepper, it just changes the coordinate space origin.
+See `mov` for comparison.
 
 ### General:`sys` System Configuration
 The `sys` group provides general system information and some
@@ -336,8 +337,8 @@ in 0.1 seconds using a specific acceleration profile:
 The `dvs` request is difficult to construct manually. It is normally generated
 by host software that computes the velocity increments for the stroke.
 
-### Motion:`ho` Home Motor(s)
-The `ho` request moves of 1,2,3 or 4 motors simultaneously to their
+### Motion:`hom` Home Motor(s)
+The `hom` request moves of 1,2,3 or 4 motors simultaneously to their
 individual axis homing limit switches with configurable latch backoff. 
 Homed axes will have their positions set to the axis home coordinate.
 Un-homed axes will be unchanged.
@@ -364,13 +365,13 @@ Example: home all enabled motors simultaneously and
 return their home coordinates:
 
 ```JSON
-{"ho":""}
+{"hom":""}
 ```
 
-Example: home x-axis and set home coordinate to 10:
+Example: home x-axis and set x-home coordinate to 10:
 
 ```JSON
-{"hox":10}
+{"homx":10}
 ```
 
 ### Motion:`mov` Move To Position

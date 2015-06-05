@@ -16,6 +16,14 @@ GCODE interpretation. Instead of GCODE, FireStep relies entirely
 on a versatile two-level JSON command structure inspired
 by [TinyG](https://github.com/synthetos/TinyG/wiki/JSON-Details).
 
+FireStep is primarily designed to support continuously accelerating
+rapid pick and place (PnP) operations and should not be used 
+for 3D printing, which requires a highly chatty GCODE protocol 
+and constant feedrates. 
+
+However, future versions of FireStep 
+may support GCODE and/or 3D printing.
+
 ### Installation
 
 1. Download the latest [firepick1/ph5 library](https://github.com/firepick1/ph5/releases)

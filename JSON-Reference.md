@@ -258,15 +258,15 @@ for traversing a PH5Curve using a PHFeed to all enabled motor axes.
  Parameter	| :pencil2:	| Default	| Description
  :---:	| :---:	| :---:	| :---
 	lp	| --	| :arrow_right:	| number of loop() calls (for calculating pulses/loop)
-	mv	| :pencil2:	| 12800&#x2071;	| maximum velocity (pulses/second)
+	mv	| :pencil2:	| 12800&#x00B9;	| maximum velocity (pulses/second)
 	pp	| --	| :arrow_right:	| peak rate (pulses/second)
 	pu	| :pencil2:	| 6400	| number of pulses in path
 	sg	| :pencil2:	| 0	| number of segments in path (0:auto)
 	ts	| --	| :arrow_right:	| actual stroke traversal time (seconds)
 	tp	| --	| :arrow_right:	| planned stroke traversal time (seconds)
-	tv	| :pencil2:	| 0.7&#x2071;	| seconds to reach maximum velocity
+	tv	| :pencil2:	| 0.7&#x00B9;	| seconds to reach maximum velocity
 
-* &#x2071; *or most recently specified value*
+* &#x00B9; *or most recently specified value*
 * :arrow_right: *output value only*
 
 You can accelerate faster by decreasing **tv** and/or increasing **mv**. 
@@ -393,14 +393,14 @@ be used to specify single moves easily.
 	b	| :pencil2:	| 0	| B-axis position (must be mapped to a motor)
 	c	| :pencil2:	| 0	| C-axis position (must be mapped to a motor)
 	lp	| --	| :arrow_right:	| number of loop() calls (for calculating pulses/loop)
-	mv	| :pencil2:	| 12800&#x2071;	| maximum velocity (pulses/second)
+	mv	| :pencil2:	| 12800&#x00B9;	| maximum velocity (pulses/second)
 	pp	| --	| :arrow_right:	| peak rate (pulses/second)
 	sg	| :pencil2:	| 0	| number of segments in path (0:auto)
 	ts	| --	| :arrow_right:	| actual stroke traversal time (seconds)
 	tp	| --	| :arrow_right:	| planned stroke traversal time (seconds)
-	tv	| :pencil2:	| 0.7&#x2071;	| seconds to reach maximum velocity
+	tv	| :pencil2:	| 0.7&#x00B9;	| seconds to reach maximum velocity
 
-* &#x2071; *or most recently specified value*
+* &#x00B9; *or most recently specified value*
 * :arrow_right: *output value only*
 
 The short form of `mov` executes an immediate move on the specified axis

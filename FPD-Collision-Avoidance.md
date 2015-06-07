@@ -83,3 +83,13 @@ To handle takeoff and landing, we introduce the PH5 trajectory for
 the Z-axis:
 
 ![](https://github.com/firepick1/FireStep/wiki/FPDCollision3.png)
+
+However, before we use the PH5 Z trajectory, we must consider one last
+point. An additional constraint in 3D collision avoidance is that
+there should be no XY movement at either end of the PnP path.
+We therefore need to define new terms:
+
+* **hCruise** is the path apogee height above the highest of the two end points of the PnP path. In this example, it is `20`.
+* **tauTakeoff** is the fraction of the path where XY travel is forbidden. As a convenience we assume that landing and takeoff are symmetric and therefore *tauTakeoff = tauLanding*.
+
+For the Z trajectory 

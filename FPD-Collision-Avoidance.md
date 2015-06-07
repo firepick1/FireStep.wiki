@@ -75,13 +75,15 @@ position, velocity and acceleration. Informally, PH5 curves
 give FPD smooth and fast collision avoidance in 2D XY space.
 
 ### Helicopters and Skyscrapers
-Given that pick-and-place (PnP) operations tend to be reminiscent of helicopter
-package delivery in densely packed urban environments with skyscrapers,
+Given that pick-and-place (PnP) operations are analogous
+helicopter package delivery in densely packed urban 
+environments with skyscrapers,
 we need to extend our collision avoidance model to include
 the Z-axis and we also need to account for takeoff and landing.
-
-To handle takeoff and landing, we introduce the PH5 trajectory for
-the Z-axis:
+PH5 curves work well in this case as well, since we 
+just need specify the two end points and one or two
+intermediate waypoints that define the path apogee.
+Here is the PH5 curve for our Z-trajectory:
 
 ![](https://github.com/firepick1/FireStep/wiki/FPDCollision3.png)
 

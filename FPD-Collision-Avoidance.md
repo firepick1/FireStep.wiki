@@ -75,11 +75,11 @@ position, velocity and acceleration. Informally, PH5 curves
 give FPD smooth and fast collision avoidance in 2D XY space.
 
 ### Helicopters and Skyscrapers
-Given that pick-and-place (PnP) operations are analogous
+Pick-and-place (PnP) operations are analogous to
 helicopter package delivery in densely packed urban 
-environments with skyscrapers,
-we need to extend our collision avoidance model to include
-the Z-axis and we also need to account for takeoff and landing.
+environments with skyscrapers. This is a useful
+mental model for extending our XY collision avoidance solution 
+to include the Z axis and account for takeoff and landing.
 PH5 curves work well in this case as well, since we 
 just need specify the two end points and one or two
 intermediate waypoints that define the path apogee.
@@ -107,13 +107,16 @@ for tau over [0.1, 0.9]. In contrast, the Z curve will span
 the full interval [0,1]. 
 This linear combination leads to the distinct "kinks in the curve" 
 that you can see in the chart above at tau values of `0.1` and `0.9`.
-Fortunately, the PHFeed of the XY curve will smooth out that
-kink. FireStep supports PH5 curve traversal by means of the `dvs` command,
-which can traverse complex paths having up to 130 segments, and 
-is therefore capable of handle collision avoidance
-automatically as described above.
+These kinks correspond to the transition from vertical flight to
+horizontal flight.
 
-But we need to look a little deeper.
+By starting the XY curve at *tauTakeoff*, we will rely
+on the PHFeed of the XY curve to smooth out that
+kink and provide a graceful transition to horizontal flight. 
+We can also use FireStep to implement this collision avoidance,
+since FireStep [fully supports PH5 curve traversal](FPD-Reference).
+
+But we do need to look a little deeper...
 
 Although we now have a solution to PnP collision avoidance for a
 cartesian machine, we have not yet accounted for the fact that FirePick

@@ -99,15 +99,17 @@ coordinates, we can simply combine the two curves to specify 3D motion:
 
 ![](https://github.com/firepick1/FireStep/wiki/FPDCollision4.png)
 
-Note that we have to take care to have the XY curve span the sub-interval
-tau [0.1, 0.9]. This leads to the distinct "kinks in the curve" that you can 
-see in the chart above. The PHFeed of the XY curve will smooth out that
+Note that we have to take care and have the XY curve span the sub-interval
+for tau [0.1, 0.9] while the Z curve spans the full interval [0,1]. 
+This linear combination leads to the distinct "kinks in the curve" 
+that you can see in the chart above. 
+Fortunately, the PHFeed of the XY curve will smooth out that
 kink. FireStep supports PH5 curve traversal by means of the `dvs` command,
-which can traverse complex paths having up to 130 segments. FireStep
+which can traverse complex paths having up to 130 segments, and 
 is therefore capable of handle collision avoidance
 automatically as described above.
 
-...until we look a little deeper.
+But we need to look a little deeper.
 
 Although we now have a solution to PnP collision avoidance for a
 cartesian machine, we have not yet accounted for the fact that FirePick

@@ -18,6 +18,40 @@ by the movement constraints.
 
 ![](https://github.com/firepick1/FireStep/wiki/FPDCollisionAvoidance.png)
 
-### FPD Collision Avoidance Model
-For FPD collision avoidance, we adopt the following simple motion
-model
+### Model
+For discussing the FPD collision avoidance model, we define the following terms:
+
+* **cardinal direction:**  one of four directions numbered clockwise from 0-3 (or N,E,W,S)
+* **linear locus:** a circle centered on the origin such that any line intersecting the *linear locus* will be non-colliding. The radius of the *linear locus* will be a user configurable parameter.
+
+Collision avoidance is controlled entirely by the radius of the *linear locus*.
+In the diagram above, note that line **A** intersects the *linear locus* and
+is therefore permitted and unrestricted. However, line **B** does not intersect
+the *linear locus* and presents a potential collision avoidance problem.
+
+### Collision Use Cases
+There are several collision avoidance use cases to consider:
+
+* **unobstructed:** a line that intersects the *linear locus* is unobstructed
+* **same cardinal direction:** a line with endpoints in the same cardinal direction is unobstructed even though it may not intersect the *linear locus*
+* **opposite cardinal direction:** a line with endpoints in opposing cardinal directions (i.e., [0,2] or [1,3]) is unobstructed even though it may not intersect the *linear locus*
+* **orthogonal cardinal direction:** a line such as line **B** that traverses orthogonal cardinal directions (e.g., [0,1], [0,3]) must avoid collisions
+
+### Linear Collision Avoidance
+As described previously, the only collision use case that leads to a need 
+for collision avoidance is a line that traverses orthogonal cardinal directions.
+For such lines, we may trivially break them up into two separate lines
+with endpoints in the *linear locus*. 
+
+![](https://github.com/firepick1/FireStep/wiki/FPDCollisionAvoidance.png)
+
+Line **B'** does solve the collision problem but introduces another problem.
+The sharp angle between the two line segments of **B'** impedes smooth motion.
+To traverse such a path, FPD would need to come to a full stop at the
+intersection of the two line segments. Ideally, we should use a continuous
+smooth curve that avoids collisions. Such a continuously smooth curve 
+would not require any "stopping in the middle," and would be the 
+fastest way to avoid collisions.
+
+### Pythogorean Hodograph Collision Avoidance
+

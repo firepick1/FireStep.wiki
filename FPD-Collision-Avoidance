@@ -16,7 +16,7 @@ linear travel is not guaranteed. In particular, notice
 that line **A** is permitted but line **B** is forbidden
 by the movement constraints.
 
-![](https://github.com/firepick1/FireStep/wiki/tstph-profile.png)
+![](https://github.com/firepick1/FireStep/wiki/FDPCollisionAvoidance.png)
 
 ### FPD Collision Avoidance Model
 For FPD collision avoidance, we adopt the following simple motion

@@ -38,10 +38,12 @@ There are several collision avoidance use cases to consider:
 * **orthogonal cardinal direction:** a line such as line **B** that traverses orthogonal cardinal directions (e.g., [0,1], [0,3]) must avoid collisions
 
 ### Linear Collision Avoidance
-As described previously, the only collision use case that leads to a need 
+As described previously, the only use case that leads to a need 
 for collision avoidance is a line that traverses orthogonal cardinal directions.
 For such lines, we may trivially break them up into two separate lines
-with endpoints in the *linear locus*. 
+with endpoints in the *linear locus*. All such two-segment piecewise
+linear paths will be unobstructed because all segments of the path
+intersect the *linear locus* and are therefore unobstructed.
 
 ![](https://github.com/firepick1/FireStep/wiki/FPDCollision1.png)
 

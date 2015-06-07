@@ -100,7 +100,8 @@ coordinates, we can simply combine the two curves to specify 3D motion:
 ![](https://github.com/firepick1/FireStep/wiki/FPDCollision4.png)
 
 Note that we have to take care and have the XY curve span the sub-interval
-for tau [0.1, 0.9] while the Z curve spans the full interval [0,1]. 
+for tau over [0.1, 0.9]. In contrast, the Z curve will span
+the full interval [0,1]. 
 This linear combination leads to the distinct "kinks in the curve" 
 that you can see in the chart above. 
 Fortunately, the PHFeed of the XY curve will smooth out that

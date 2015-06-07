@@ -85,7 +85,7 @@ the Z-axis:
 ![](https://github.com/firepick1/FireStep/wiki/FPDCollision3.png)
 
 However, before we use the PH5 Z trajectory, we must consider one last
-point. An additional constraint in 3D collision avoidance is that
+point. An additional constraint in PnP 3D collision avoidance is that
 *there should be no XY movement at either end of the PnP path*.
 
 To handle the Z movement constraint, we need to define new terms:
@@ -99,6 +99,37 @@ coordinates, we can simply combine the two curves to specify 3D motion:
 
 ![](https://github.com/firepick1/FireStep/wiki/FPDCollision4.png)
 
-Note that we have to take care and to have the XY curve span the sub-interval
+Note that we have to take care to have the XY curve span the sub-interval
 tau [0.1, 0.9]. This leads to the distinct "kinks in the curve" that you can 
-see in the chart above.
+see in the chart above. The PHFeed of the XY curve will smooth out that
+kink. FireStep supports PH5 curve traversal by means of the `dvs` command,
+which can traverse complex paths having up to 130 segments. FireStep
+is therefore capable of handle collision avoidance
+automatically as described above.
+
+...until we look a little deeper.
+
+Although we now have a solution to PnP collision avoidance for a
+cartesian machine, we have not yet accounted for the fact that FirePick
+Delta is a delta machine, not a cartesian machine. In general,
+any FPD movement will involve all three stepper motors. Indeed, 
+our assertion of linear independence of Z and XY curves comes 
+into question. Superposition requires linear systems and FPD
+is nonlinear.
+
+### FPD Collision Avoidance
+The solution that presents itself for FPD is to adapt the
+cartesian Z and XY collision avoidance curves for use with
+FPD's delta motor topology. Basically, we sample the cartesian
+solution presented above and perform the delta conversion
+into FPD delta space. Since these sample points will be on
+the desired collision avoidance path, we can use them
+as the control points for three individual stepper PH5 curves 
+in FPD delta stepper space. 
+In fact`, a careful choice of samples will
+ensure that the FPD delta PH5 curves avoid the takeoff
+and landing kinks described above (i.e., don't sample the
+kink). Indeed, this solution actually makes full
+use of the remarkable PH5 curve property that
+control points are on the curve.
+

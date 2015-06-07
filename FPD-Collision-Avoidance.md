@@ -119,9 +119,9 @@ By starting the XY curve at *tauTakeoff*, we will rely
 on the PHFeed of the XY curve to smooth out that
 kink and provide a graceful transition to horizontal flight. 
 We can also use FireStep to implement this collision avoidance,
-since FireStep [fully supports PH5 curve traversal](FPD-Reference).
+since [FireStep fully supports PH5 curve traversal](FPD-Reference).
 
-But we do need to look a little deeper...
+But we are not yet done and need to look a little deeper...
 
 Although we now have a solution to PnP collision avoidance for a
 cartesian machine, we have not yet accounted for the fact that FirePick

@@ -91,6 +91,14 @@ point. An additional constraint in 3D collision avoidance is that
 To handle the Z movement constraint, we need to define new terms:
 
 * **hCruise** is the path apogee height above the highest of the two end points of the PnP path. In this example, it is `20`.
-* **tauTakeoff** is the fraction of the path where XY travel is forbidden. As a convenience we assume that landing and takeoff are symmetric and therefore *tauTakeoff = tauLanding*.
+* **tauTakeoff** is the starting fraction of the path where XY travel is forbidden and the PnP effector is picking up a part. Given normalized [0,1] time coordinates, we can for example choose a value such as `0.1`.
+* **tauLanding** is the fraction of the path where XY travel is forbidden and the PnP effector is placing a part. For simplicity, we assume that landing and takeoff are symmetric and therefore *tauTakeoff = tauLanding*.
 
-For the Z trajectory 
+Since Z and XY axis motion is orthogonal in standard 3D cartesian
+coordinates, we can simply combine the two curves to specify 3D motion:
+
+![](https://github.com/firepick1/FireStep/wiki/FPDCollision4.png)
+
+Note that we have to take care and to have the XY curve span the sub-interval
+tau [0.1, 0.9]. This leads to the distinct "kinks in the curve" that you can 
+see in the chart above.

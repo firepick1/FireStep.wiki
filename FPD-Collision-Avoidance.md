@@ -81,16 +81,20 @@ helicopter package delivery in densely packed urban
 environments with skyscrapers. This is a useful
 mental model for extending our XY collision avoidance solution 
 to include the Z axis and account for takeoff and landing.
-PH5 curves work well in this case as well, since we 
+As in the helicopter delivery analogy, we realize
+that we need to introduce an additional constraint 
+for vertical end point motion:
+
+```Text
+There should be no XY movement at either end of the PnP path.
+```
+
+Fortunately, PH5 curves work well in this case as well, since we 
 just need specify the two end points and one or two
 intermediate waypoints that define the path apogee.
 Here is the PH5 curve for our Z-trajectory:
 
 ![](https://github.com/firepick1/FireStep/wiki/FPDCollision3.png)
-
-However, before we use the PH5 Z trajectory, we must consider one last
-point. An additional constraint in PnP 3D collision avoidance is that
-*there should be no XY movement at either end of the PnP path*.
 
 To handle the Z movement constraint, we need to define new terms:
 

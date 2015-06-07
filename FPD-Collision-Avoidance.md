@@ -64,3 +64,22 @@ we introduce an example of a collision avoidance curve for line **B**.
 * **linear locus radius** is `70`
 
 ![](https://github.com/firepick1/FireStep/wiki/FPDCollision2.png)
+
+The curve shown is a 
+[Pythagorean Hodograph Quintic (PH5)](http://demonstrations.wolfram.com/PythagoreanHodographPHCubicCurves/).
+Interestingly, the curve also intersects the *linear locus*.
+As you can see, the curve completely avoids the corner obstacle 
+and is, by definition of the PH5 curve itself, continuous in
+position, velocity and acceleration. Informally, PH5 curves
+give FPD smooth and fast collision avoidance.
+
+### Helicopters and Skyscrapers
+Given that pick-and-place (PnP) operations tend to be reminiscent of helicopter
+package delivery in densely packed urban environments with skyscrapers,
+we need to extend our collision avoidance model to incorporate
+takeoff and landing.
+
+To handle takeoff and landing, we introduce the PH5 trajectory for
+the Z-axis:
+
+![](https://github.com/firepick1/FireStep/wiki/FPDCollision3.png)

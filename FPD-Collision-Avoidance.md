@@ -43,7 +43,7 @@ for collision avoidance is a line that traverses orthogonal cardinal directions.
 For such lines, we may trivially break them up into two separate lines
 with endpoints in the *linear locus*. 
 
-![](https://github.com/firepick1/FireStep/wiki/FPDCollisionAvoidance.png)
+![](https://github.com/firepick1/FireStep/wiki/FPDCollision1.png)
 
 Line **B'** does solve the collision problem but introduces another problem.
 The sharp angle between the two line segments of **B'** impedes smooth motion.

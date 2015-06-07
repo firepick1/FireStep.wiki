@@ -103,7 +103,7 @@ Note that we have to take care and have the XY curve span the sub-interval
 for tau over [0.1, 0.9]. In contrast, the Z curve will span
 the full interval [0,1]. 
 This linear combination leads to the distinct "kinks in the curve" 
-that you can see in the chart above at `0.1` and `0.9`.
+that you can see in the chart above at tau values of `0.1` and `0.9`.
 Fortunately, the PHFeed of the XY curve will smooth out that
 kink. FireStep supports PH5 curve traversal by means of the `dvs` command,
 which can traverse complex paths having up to 130 segments, and 
@@ -127,10 +127,10 @@ FPD's delta motor topology. Basically, we sample the cartesian
 solution presented above and perform the delta conversion
 into FPD delta space. Since these sample points will be on
 the desired collision avoidance path, we can use them
-as the control points for three individual stepper PH5 curves 
+as the control points for three *new* individual stepper PH5 curves 
 in FPD delta stepper space. 
-In fact`, a careful choice of samples will
-ensure that the FPD delta PH5 curves avoid the takeoff
+In fact, a careful choice of samples will
+ensure that the FPD delta PH5 curves completely avoid the takeoff
 and landing kinks described above (i.e., don't sample the
 kink). Indeed, this solution actually makes full
 use of the remarkable PH5 curve property that

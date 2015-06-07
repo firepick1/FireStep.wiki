@@ -103,7 +103,7 @@ Note that we have to take care and have the XY curve span the sub-interval
 for tau over [0.1, 0.9]. In contrast, the Z curve will span
 the full interval [0,1]. 
 This linear combination leads to the distinct "kinks in the curve" 
-that you can see in the chart above. 
+that you can see in the chart above at `0.1` and `0.9`.
 Fortunately, the PHFeed of the XY curve will smooth out that
 kink. FireStep supports PH5 curve traversal by means of the `dvs` command,
 which can traverse complex paths having up to 130 segments, and 

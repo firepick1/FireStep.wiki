@@ -56,4 +56,11 @@ would not require any "stopping in the middle," and would be the
 fastest way to avoid collisions.
 
 ### Pythogorean Hodograph Collision Avoidance
+Considering the upper right quadrant of our collision avoidance model, 
+we introduce an example of a collision avoidance curve for line **B**.
 
+* **N endpoint** the north endpoint of the curve is located at (50,90)
+* **E endpoint** the east endpoint of the curve is located at (100,50)
+* **linear locus radius** is `70`
+
+![](https://github.com/firepick1/FireStep/wiki/FPDCollision2.png)

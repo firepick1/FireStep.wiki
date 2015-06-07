@@ -127,8 +127,9 @@ Although we now have a solution to PnP collision avoidance for a
 cartesian machine, we have not yet accounted for the fact that FirePick
 Delta is a delta machine, not a cartesian machine. In general,
 any FPD movement will involve all three stepper motors. Indeed, 
-our assertion of linear independence of Z and XY curves comes 
-into question. Superposition requires linear systems and FPD
+our assumption of linear independence of Z and XY curves 
+may not apply to delta machines.
+Superposition requires linear systems and FPD
 is nonlinear.
 
 ### FPD Collision Avoidance

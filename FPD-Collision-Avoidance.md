@@ -148,3 +148,11 @@ kink). Indeed, this solution actually makes full
 use of the remarkable PH5 curve property that
 control points are on the curve.
 
+Here is the collision avoidance curve for the cross-cardinal traverse
+between the two points, {(100,50,-60), (50,90,-70)}:
+
+![](https://github.com/firepick1/FireStep/wiki/FPDCollision5.png)
+
+Notice that there are no kinks. All three stepper motor curves
+have smooth transitions from takeoff to landing and are therefore
+well-suited to FireStep interpolation.

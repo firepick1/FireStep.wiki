@@ -43,7 +43,7 @@ for collision avoidance is a line that traverses orthogonal cardinal directions.
 For such lines, we may trivially break them up into two separate lines
 with endpoints in the *linear locus*. All such two-segment piecewise
 linear paths will be unobstructed because all segments of the path
-intersect the *linear locus* and are therefore unobstructed.
+intersect the *linear locus* and are therefore both individually unobstructed.
 
 ![](https://github.com/firepick1/FireStep/wiki/FPDCollision1.png)
 

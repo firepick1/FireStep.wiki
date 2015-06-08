@@ -22,10 +22,7 @@ by the movement constraints.
 For discussing the FPD collision avoidance model, we define the following terms:
 
 * **cardinal direction:**  one of four directions numbered clockwise from 0-3 (or N,E,W,S). Collision avoidance use cases are classified according to starting/ending cardinal directions.
-* **linear locus:** a circle centered on the origin such that any line intersecting the *linear locus* will be non-colliding. The radius of the *linear locus* will be a user configurable parameter that controls collision avoidance solutions.  
-In the diagram above, note that line **A** intersects the *linear locus* and
-is therefore permitted and unrestricted. However, line **B** does not intersect
-the *linear locus* and presents a potential collision avoidance problem.
+* **linear locus:** a circle centered on the origin such that any line intersecting the *linear locus* will be non-colliding. The radius of the *linear locus* will be a user configurable parameter that controls collision avoidance solutions.  In the diagram above, note that line **A** intersects the *linear locus* and is therefore permitted and unrestricted. However, line **B** does not intersect the *linear locus* and presents a potential collision avoidance problem.
 
 ### Collision Use Cases
 There are several collision avoidance use cases to consider:

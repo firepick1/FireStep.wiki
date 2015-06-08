@@ -148,8 +148,9 @@ kink). Indeed, this solution actually makes full
 use of the remarkable PH5 curve property that
 control points are on the curve.
 
-Here is the collision avoidance curve for the cross-cardinal traverse
-between the two points, {(100,50,-60), (50,90,-70)}:
+Here is the collision avoidance curve for a cross-cardinal-direction traverse
+similar to the one described above. In this example, we
+traverse between the two points, {(100,50,-60), (50,90,-70)}:
 
 ![](https://github.com/firepick1/FireStep/wiki/FPDCollision5.png)
 

@@ -151,4 +151,4 @@ traverse between the two points, {(100,50,-60), (50,90,-70)}:
 
 Notice that there are no kinks. All three stepper motor curves
 have smooth transitions from takeoff to landing and are therefore
-well-suited to FireStep interpolation.
+well-suited to PH5 curve representation and therefore FireStep interpolation.

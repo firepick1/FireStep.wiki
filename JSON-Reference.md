@@ -167,8 +167,8 @@ Each axis supports the following configuration parameters:
 	ps	| :pencil2:	| [pins.h](https://github.com/firepick1/FireStep/blob/master/FireStep/pins.h)	| step pin
 	sa	| :pencil2:	| 1.8	| step angle
 	sd	| :pencil2:	| 80	| search pulse delay (microseconds)
-	tm	| :pencil2:	| 32767	| step travel maximum limit (int16_t)
-	tn	| :pencil2:	| 0	| step travel minimum limit (int16_t)
+	tm	| :pencil2:	| 32000	| step travel maximum limit (int16_t)
+	tn	| :pencil2:	| -32000	| step travel minimum limit (int16_t)
 	ud	| :pencil2:	| 0	| pulse-to-pulse microsecond delay (suggest >80 if microsteps=1)
 
 ### General:`dpy` Display Configuration

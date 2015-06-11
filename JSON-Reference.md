@@ -158,18 +158,20 @@ Each axis supports the following configuration parameters:
 	lb	| :pencil2:	| 16	| latch backoff from limit switch (microstep pulse count)
 	lm	| :pencil2:	| false	| *pinMax* limit switch tripped
 	ln	| :pencil2:	| false	| *pinMin* limit switch tripped
-	mi	| :pencil2:	| 16	| microsteps (UNUSED)
+	mi	| :pencil2:	| 16&#x00b9;	| microsteps 
 	pd	| :pencil2:	| [pins.h](https://github.com/firepick1/FireStep/blob/master/FireStep/pins.h)	| direction pin
 	pe	| :pencil2:	| [pins.h](https://github.com/firepick1/FireStep/blob/master/FireStep/pins.h)	| enable pin (see *syslh*)
 	pm	| :pencil2:	| NOPIN	| maximum limit pin
 	pn	| :pencil2:	| NOPIN	| minimum limit pin
 	po	| :pencil2:	| 0	| stepper position 
 	ps	| :pencil2:	| [pins.h](https://github.com/firepick1/FireStep/blob/master/FireStep/pins.h)	| step pin
-	sa	| :pencil2:	| 1.8	| step angle (UNUSED)
+	sa	| :pencil2:	| 1.8&#x00b9;	| step angle
 	sd	| :pencil2:	| 80	| search pulse delay (microseconds)
 	tm	| :pencil2:	| 32000	| step travel maximum limit (int16_t)
 	tn	| :pencil2:	| -32000	| step travel minimum limit (int16_t)
 	ud	| :pencil2:	| 0	| pulse-to-pulse microsecond delay (suggest >80 if microsteps=1)
+
+* &#x00B9; *attributes are only used for* `tstrv`
 
 ### General:`dpy` Display Configuration
 FireStep has a customizable and [configurable display](Display). The default

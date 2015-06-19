@@ -1,0 +1,448 @@
+### JSON Commands
+FireStep relies on [JSON](http://json.org) requests to control stepper motion. 
+JSON provides tremendous flexibility of expression using an
+industry standard syntax. The JSON requests can be used to control
+up to six axes (i.e., x,y,z,a,b,c) that can be individually mapped to one of four
+virtual motors (i.e., 1,2,3,4) for synchronized motion.
+
+Individual FireStep commands are JSON objects. In this example, we disable the *x* axis:
+
+```JSON
+{"xen":false}
+```
+
+FireStep also supports arrays of JSON commands, which are executed in sequence. 
+In the following, FireStep executes two separate commands, which are combined
+into a single JSON array for host computer convenience. 
+First, FireStep will home three motors and set the homed stepper coordinates to
+(-9000,-9000,-9000). Second, FireStep will move to stepper coordinate (0,0,0):
+
+```JSON
+[ {"hom":{"1":-9000,"2":-9000,"3":-9000}}, {"mov":{"1":0,"2":0,"3":0}} ]
+```
+
+### Raw Stepper Coordinates
+Unlike other stepper drivers that automatically convert real-world
+Cartesian coordinates to stepper pulse coordinates, 
+FireStep works primarily with raw stepper coordinates. 
+For example, position '1' is one microstep pulse away from position '2'.
+
+Delta coordinate conversion has traditionally been treated
+as an afterthought tacked onto existing Cartesian
+drivers (e.g., Marlin). For Cartesian drivers,
+there is close correspondence between stepper motion
+and real-world effect. A Cartesian X-stepper 
+moves the effector in the real-world X-direction.
+This one-to-one approach does not work with the three-to-one
+geometry of delta machines.
+
+FireStep is designed for use with FirePick Delta,
+which has a delta real-world coordinate system. For delta
+machines, THREE steppers are normally required for movement
+along a Cartesian real-world axis. We have noticed
+that existing Cartesian stepper drivers don't really handle
+delta coordinate conversion/movement quickly or smoothly. 
+Cartesian drivers typically perform delta coordinate conversion
+point by point in their motion planners. This piecemeal
+approach functions, but not optimally, 
+since it burdens the embedded MCU and
+requires many commands to handle complex paths smoothly.
+This verbose complexity suggests that a different approach
+should be considered for delta machines.
+
+FireStep abandons the point-by-point approach and 
+focuses on paths for specifying movement. 
+FireStep is stroke-based, not point-based, and
+relies on a host computer for path
+planning and delta conversion. Path calculation is
+CPU intensive and not really suited for 
+current embedded MCUs.
+FireStep movement requests therefore specify strokes 
+in raw stepper coordinates, not real-world coordinates.
+
+### Flow Control
+FireStep uses a simple line protocol for flow conrol. 
+A JSON request occupies a single line.
+The corresponding JSON response is also a single line by default
+(except when pretty-printed) and is sent when FireStep
+is ready for the next request.
+
+Each FireStep JSON request is terminated by a line feed (i.e., "\n" or "\r\n").
+JSON request are executed immediately upon receipt of the line feed
+and will execute till done or cancelled by serial input.
+Note that JSON request are not buffered--they are actually
+terminated by new serial input. 
+Upon request completion or cancellation, FireStep
+will send a JSON response patterned after the JSON request.
+For normal operation, host computers should therefore 
+wait for the JSON response from FireStep
+before sending the following request. 
+Since empty request are ignored, this means that a
+request can be cancelled at any time by sending a line feed.
+
+FireStep is much less "chatty" than other stepper drivers, which
+require a multitude of tiny requests (e.g., G0X1)
+to laboriously specify movement in vast detail.
+In contrast, FireStep supports
+complex motion with single requests (e.g., `dvs`)
+that rely on the flexibility of JSON to specify extensible parameters.
+This design frees the MCU from the need for complex path planning
+and serial input buffering, allowing it to focus on its
+primary job of sending stepper pulses quickly and steadily.
+
+### GCODE
+For the reasons given above, FireStep does not implement GCODE. 
+The memory required for GCODE motion planning and buffering conflicts
+with FireStep's primary goal of supporting smooth, complex paths
+using a single stroke.
+FireStep uses memory for path storage and relies on a
+host computer for path calculation and optimization.
+Future embedded processors with enhanced CPUs may well allow
+GCODE support in FireStep, but not at this time.
+
+### Primary Attributes
+Each FireStep JSON request has a two-level hierarchy of primary and
+secondary attribute groups. The top-level primary attributes are:
+
+ Category	| Attribute	| Description
+ :---	| :---:	| :---
+ Axis	| 1	| Motor 1
+ Axis	| 2	| Motor 2
+ Axis	| 3	| Motor 3
+ Axis	| 4	| Motor 4
+ Axis	| x	| X-axis
+ Axis	| y	| Y-axis
+ Axis	| z	| Z-axis
+ Axis	| a	| A-axis
+ Axis	| b	| B-axis
+ Axis	| c	| C-axis
+ General | dpy	| Display Configuration
+ General	| mpo	| Motor Position
+ General	| sys	| System Configuration
+ General	| tst	| Test and Calibrate
+ Motion	| dvs	| Delta-V Stroke
+ Motion	| hom	| Home
+ Motion	| mov	| Move To Position
+
+For example, the `sys` primary attribute can be used to show system configuration:
+
+```JSON
+{"sys":""}
+```
+
+You can use secondary attributes for more precise 
+[JSON queries](JSON-Query-by-Example)
+
+```JSON
+{"sys":{"v":""}}
+```
+
+### Axis:`1,2,3,4` Motor Mapping
+FireStep can coordinate the movement of up to 4 virtual motors simultaneously.
+Each motor is mappable to one of six axes. The mapping can be changed
+at any time, allowing you to control all six axes. However,
+do not map two motors to the same axis.
+
+ Attribute	| :pencil2:	| Description
+ :---:	| :---:	| :---
+ ma	| :pencil2:	| motor axis (0:X, 1:Y, 2:Z, 3:a, 4:b, 5:c)
+
+The initial motor mapping is:
+
+ Motor	| :pencil2:	| Default	
+ :---:	| :---:	| :---:	
+ 1ma	| :pencil2:	| 0:X-axis
+ 2ma	| :pencil2:	| 1:Y-axis
+ 3ma	| :pencil2:	| 2:Z-axis
+ 4ma	| :pencil2:	| 3:A-axis
+
+ For example, we can map the fourth motor to the C axis:
+
+ ```JSON
+ {"4ma":5}
+ ```
+
+### Axis:`x,y,z,a,b,c` Axis Configuration
+FireStep can drive up to six stepper axes (i.e., X,Y,Z,A,B,C).
+Each axis supports the following configuration parameters:
+
+ Attribute	| 	:pencil2:	| Default	| Description
+ :---:	| :---:	| :---:	| :---
+	dh	| :pencil2:	| false	| step direction (true:advance on HIGH)
+	en	| :pencil2:	| true	| enable/disable stepper. Disabled steppers are unpowered and free to rotate 
+	ho	| :pencil2:	| 0	| homing position
+	is	| :pencil2:	| 80	| idle snooze "cat nap" power-off delay (microseconds)
+	lb	| :pencil2:	| 16	| latch backoff from limit switch (microstep pulse count)
+	lm	| :pencil2:	| false	| *pinMax* limit switch tripped
+	ln	| :pencil2:	| false	| *pinMin* limit switch tripped
+	mi	| :pencil2:	| 16&#x00b9;	| microsteps 
+	pd	| :pencil2:	| [pins.h](https://github.com/firepick1/FireStep/blob/master/FireStep/pins.h)	| direction pin
+	pe	| :pencil2:	| [pins.h](https://github.com/firepick1/FireStep/blob/master/FireStep/pins.h)	| enable pin (see *syslh*)
+	pm	| :pencil2:	| NOPIN	| maximum limit pin
+	pn	| :pencil2:	| NOPIN	| minimum limit pin
+	po	| :pencil2:	| 0	| stepper position 
+	ps	| :pencil2:	| [pins.h](https://github.com/firepick1/FireStep/blob/master/FireStep/pins.h)	| step pin
+	sa	| :pencil2:	| 1.8&#x00b9;	| step angle
+	sd	| :pencil2:	| 80	| search pulse delay (microseconds)
+	tm	| :pencil2:	| 32000	| step travel maximum limit (int16_t)
+	tn	| :pencil2:	| -32000	| step travel minimum limit (int16_t)
+	ud	| :pencil2:	| 0	| pulse-to-pulse microsecond delay (suggest >80 if microsteps=1)
+
+* &#x00B9; *attributes are only used for* `tstrv`
+
+### General:`dpy` Display Configuration
+FireStep has a customizable and [configurable display](Display). The default
+driver is for a [16-LED NeoPixel ring](https://www.adafruit.com/products/1463).
+All display drivers must support the following display configuration attributes:
+
+ Attribute	| 	:pencil2:	| Description
+ :---:	| :---:	| :---
+	cb	| :pencil2:	| [camera blue level](Display) [0,255] 0 => display intensity
+	cg	| :pencil2:	| [camera green level](Display) [0,255] 0 => display intensity
+	cr	| :pencil2:	| [camera red level](Display) [0,255] 0 => display intensity
+	dl	| :pencil2:	| [display level](Display) level (0:off, 127:default, 255:brightest)
+	ds	| :pencil2:	| [displayed status](Display)
+
+### General:`mpo` Motor Position
+Stepper position is provided for each axis, but can
+also be accessed by motor/axis mapping using the
+`mpo` group to set/get the motor position. Motor position units are in
+microstep pulses. Example:
+
+```JSON
+{"mpo":""}
+```
+
+ Attribute	| 	:pencil2:	| Default	| Description
+ :---:	| :---:	| :---:	| :---
+	1	| :pencil2:	| 0	| motor 1 axis position
+	2	| :pencil2:	| 0	| motor 2 axis position
+	3	| :pencil2:	| 0	| motor 3 axis position
+	4	| :pencil2:	| 0	| motor 4 axis position
+
+You can set the motor position as well. Setting the motor position does
+not move any stepper, it just changes the coordinate space origin.
+See `mov` for comparison.
+
+### General:`sys` System Configuration
+The `sys` group provides general system information and some
+configuration capabilities:
+
+ Attribute	| 	:pencil2:	| Description
+ :---:	| :---:	| :---
+	fr	| --	| free ram in bytes
+	jp	| :pencil2:	| JSON pretty print (default:false) 
+	lh	| :pencil2:	| limit tripped when HIGH (default:false)
+	pc	| :pencil2:	| dynamic pin configuration (0:NOPIN; 1:EMC01, 2:RAMPS-1.4)
+	tc	| --	| thread clock ticks (@64microseconds)
+	v	| --	| JJJNN.PP version (JJJ:major, NN:minor, PP:patch)
+
+### General:`tst` Testing and Diagnosis
+When setting up a new CNC system, it is helpful to have a way to
+exercise steppers precisely for tasks such as verifying pin assignments,
+tuning stepper driver trimpots, etc.
+FireStep provides a set of requests that can be used for such hardware testing and diagnosis.
+
+##### `tstrv:`[r1,r2,r3,r4] Move steppers by one revolution
+Use the `tstrv` request to repeatedly move stepper(s) by one or more revolutions.
+This lets you inspect the effect of configuring various axis parameters
+(e.g., "en", "dh", "mi", "sa", "ud"). 
+Internal axis motor positions will not change during the test, and travel 
+min/max limits will therefore not interrupt motion.
+However, the test will be interrupted by limit switches. 
+Specifying a positive number of revolutions provides feedback about stepper 
+physical movement for increasing step position.
+Specifiying negative revolutions causes FireStep to
+alternate direction on each revolution, which can provide
+information about direction reversal.
+This test repeats indefinitely until cancelled or interrupted. 
+
+ Parameter	| :pencil2:	| Required	| Description
+ :---:	| :---:	| :---:	| :---
+	r1	| :pencil2:	| Required	| motor 1 revolutions per cycle 
+	r2	| :pencil2:	| Optional	| motor 2 revolutions per cycle
+	r3	| :pencil2:	| Optional	| motor 3 revolutions per cycle
+	r4	| :pencil2:	| Optional	| motor 4 revolutions per cycle
+
+For example, you can spin the first motor in one direction and
+alternate the second motor:
+
+```JSON
+{"tstrv":[1,-1]}
+```
+
+##### `tstph:` Test PHFeed
+The [tstph](tstph) command continuously sends out pulses 
+for traversing a PH5Curve using a PHFeed to all enabled motor axes.
+
+ Parameter	| :pencil2:	| Default	| Description
+ :---:	| :---:	| :---:	| :---
+	lp	| --	| :arrow_right:	| number of loop() calls (for calculating pulses/loop)
+	mv	| :pencil2:	| 12800&#x00B9;	| maximum velocity (pulses/second)
+	pp	| --	| :arrow_right:	| peak rate (pulses/second)
+	pu	| :pencil2:	| 6400	| number of pulses in path
+	sg	| :pencil2:	| 0	| number of segments in path (0:auto)
+	ts	| --	| :arrow_right:	| actual stroke traversal time (seconds)
+	tp	| --	| :arrow_right:	| planned stroke traversal time (seconds)
+	tv	| :pencil2:	| 0.7&#x00B9;	| seconds to reach maximum velocity
+
+* &#x00B9; *or most recently specified value*
+* :arrow_right: *output value only*
+
+You can accelerate faster by decreasing **tv** and/or increasing **mv**. 
+Practically speaking, conventional steppers become erratic at 
+20-22kHz without any load (performance degrades with increased load).
+Likewise, decreasing **tv** leads to greater forces, roughness and 
+loss of precision. FireStep will automatically adjust actual stroke
+velocity and acceleration time according to stroke length. Specifically,
+shorter strokes will maintain the maximum acceleration force implied
+by **mv/tv**, even though they may never attain the 
+specified maximum velocity.
+
+```JSON
+{"tstph":{"tv":0.35,"mv":16000}}
+```
+
+##### `tstsp:`[p1,p2,p3,p4] Send microstep pulses
+Send specified number of pulses to given motors. This can help diagnose
+pulse delay issues.
+
+ Parameter	| :pencil2:	| Required	| Description
+ :---:	| :---:	| :---:	| :---
+	p1	| :pencil2:	| Required	| number of pulses to send to motor 1
+	p2	| :pencil2:	| Optional	| number of pulses to send to motor 2
+	p3	| :pencil2:	| Optional	| number of pulses to send to motor 3
+	p4	| :pencil2:	| Optional	| number of pulses to send to motor 4
+
+For example, you can send a single pulse to the second motor:
+
+```JSON
+{"tstsp":[0,1]}
+```
+
+### Motion:`dvs` Delta-Velocity Stroke
+The [[Delta V Stroke]] moves along a path
+of up to 4 axes determined by the motor-axis mappings.
+The `dvs` request is difficult to construct manually. 
+It is normally generated by host software 
+that computes the velocity increments for the stroke.
+See `mov` for a human-readable alternative.
+
+ Attribute	| 	:pencil2:	| Default	| Description
+ :---:	| :---:	| :---:	| :---
+	sc	| :pencil2:	| 1	| delta velocity scale
+	us	| :pencil2:	| required	| planned traversal microseconds
+	dp	| :pencil2:	| (optional)	| final relative microstep displacement (JSON array of 1-4 elements). Useful for exact final positioning if scale > 1
+	1	| :pencil2:	| required	| motor 1 JSON array of velocity deltas
+	2	| :pencil2:	| (optional)	| motor 2 array of velocity deltas
+	3	| :pencil2:	| (optional)	| motor 3 array of velocity deltas
+	4	| :pencil2:	| (optional)	| motor 4 array of velocity deltas
+	x	| :pencil2:	| (optional)	| array of velocity deltas
+	y	| :pencil2:	| (optional)	| array of velocity deltas
+	z	| :pencil2:	| (optional)	| array of velocity deltas
+	a	| :pencil2:	| (optional)	| array of velocity deltas
+	b	| :pencil2:	| (optional)	| array of velocity deltas
+	c	| :pencil2:	| (optional)	| array of velocity deltas
+
+Notes:
+
+* When multiple axes are specified, they must have equal-length velocity vectors
+* Specific axes (e.g., "x") can be used in place of motor specifications provided that they are mapped to motors
+* The JSON response has the same structure except that the motor/axis attributes are replaced by the total step displacement
+
+For example, if the x-axis is mapped, you can move along the x-axis
+in 0.1 seconds using a specific acceleration profile:
+
+```JSON
+{"dvs":{"us":0.1,"x":[10,50,0,-10,-50]}}
+```
+
+##### Array of Velocity Deltas
+The array of velocity deltas can be specified as:
+
+1. A JSON array (e.g., `[10,20]`)
+1. A JSON hex string (e.g., `"0a14"`)
+
+The first form is human readable but so verbose that 
+long strokes having many segments may not fit in the serial buffer.
+Always use the second form for machine-generated commands.
+
+### Motion:`hom` Home Motor(s)
+The `hom` request moves of 1,2,3 or 4 motors simultaneously to their
+individual axis homing limit switches with configurable latch backoff. 
+Homed axes will have their positions set to the axis home coordinate.
+Un-homed axes will be unchanged.
+
+ Attribute	| 	:pencil2:	| Default	| Description
+ :---:	| :---:	| :---:	| :---
+	1	| :pencil2:	| 1ho	| motor 1 home position
+	2	| :pencil2:	| 2ho	| motor 2 home position
+	3	| :pencil2:	| 3ho	| motor 3 home position
+	4	| :pencil2:	| 4ho	| motor 4 home position
+	x	| :pencil2:	| xho	| X-axis home position
+	y	| :pencil2:	| yho	| Y-axis home position
+	z	| :pencil2:	| zho	| Z-axis home position
+	a	| :pencil2:	| aho	| A-axis home position
+	b	| :pencil2:	| bho	| B-axis home position
+	c	| :pencil2:	| cho	| C-axis home position
+
+NOTES:
+
+* Homing ignores axis minimum travel limits
+* Increase axis `sd` attribute to slow down search speed
+
+Example: home all enabled motors simultaneously and
+return their home coordinates:
+
+```JSON
+{"hom":""}
+```
+
+Example: home x-axis and set x-home coordinate to 10:
+
+```JSON
+{"homx":10}
+```
+
+### Motion:`mov` Move To Position
+FireStep supports simple direct motion via the `mov`
+request, which can be used for positioning to a specified
+coordinate. The `mov` request is not designed for
+continuous complex path traversal. However, it can
+be used to specify single moves easily.
+
+ Attribute	| 	:pencil2:	| Default	| Description
+ :---:	| :---:	| :---:	| :---
+	1	| :pencil2:	| 0	| motor 1 position
+	2	| :pencil2:	| 0	| motor 2 position
+	3	| :pencil2:	| 0	| motor 3 position
+	4	| :pencil2:	| 0	| motor 4 position
+	x	| :pencil2:	| 0	| X-axis position (must be mapped to a motor)
+	y	| :pencil2:	| 0	| Y-axis position (must be mapped to a motor)
+	z	| :pencil2:	| 0	| Z-axis position (must be mapped to a motor)
+	a	| :pencil2:	| 0	| A-axis position (must be mapped to a motor)
+	b	| :pencil2:	| 0	| B-axis position (must be mapped to a motor)
+	c	| :pencil2:	| 0	| C-axis position (must be mapped to a motor)
+	lp	| --	| :arrow_right:	| number of loop() calls (for calculating pulses/loop)
+	mv	| :pencil2:	| 12800&#x00B9;	| maximum velocity (pulses/second)
+	pp	| --	| :arrow_right:	| peak rate (pulses/second)
+	sg	| :pencil2:	| 0	| number of segments in path (0:auto)
+	ts	| --	| :arrow_right:	| actual stroke traversal time (seconds)
+	tp	| --	| :arrow_right:	| planned stroke traversal time (seconds)
+	tv	| :pencil2:	| 0.7&#x00B9;	| seconds to reach maximum velocity
+
+* &#x00B9; *or most recently specified value*
+* :arrow_right: *output value only*
+
+The short form of `mov` executes an immediate move on the specified axis
+and omits statistics (e.g., `ts`). The following command therefore moves
+the Y motor **after** it moves the X motor:
+
+```JSON
+{"movx":10000,"movy":5000}
+```
+
+### See Also
+* [[JSON-Query-by-Example]]
+* [[JSON-Reference]]
+* [[Delta-V-Stroke]]

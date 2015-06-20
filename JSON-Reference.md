@@ -320,6 +320,11 @@ shorter strokes will maintain the maximum acceleration force implied
 by **mv/tv**, even though they may never attain the 
 specified maximum velocity.
 
+Use the following test for tuning your stepper driver trimpots.
+The varying velocity of the PH curve used by this test will
+exercise the stepper thoroughly. You can also use this test
+to maximum no-load velocity for each stepper.
+
 ```JSON
 {"tstph":{"tv":0.35,"mv":16000}}
 ```

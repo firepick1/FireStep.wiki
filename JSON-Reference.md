@@ -1,8 +1,25 @@
+### JSON Commands
 FireStep relies on [JSON](http://json.org) requests to control stepper motion. 
 JSON provides tremendous flexibility of expression using an
 industry standard syntax. The JSON requests can be used to control
 up to six axes (i.e., x,y,z,a,b,c) that can be individually mapped to one of four
 virtual motors (i.e., 1,2,3,4) for synchronized motion.
+
+Individual FireStep commands are JSON objects. In this example, we disable the *x* axis:
+
+```JSON
+{"xen":false}
+```
+
+FireStep also supports arrays of JSON commands, which are executed in sequence. 
+In the following, FireStep executes two separate commands, which are combined
+into a single JSON array for host computer convenience. 
+First, FireStep will home three motors and set the homed stepper coordinates to
+(-9000,-9000,-9000). Second, FireStep will move to stepper coordinate (0,0,0):
+
+```JSON
+[ {"hom":{"1":-9000,"2":-9000,"3":-9000}}, {"mov":{"1":0,"2":0,"3":0}} ]
+```
 
 ### Raw Stepper Coordinates
 Unlike other stepper drivers that automatically convert real-world
@@ -238,7 +255,12 @@ physical movement for increasing step position.
 Specifiying negative revolutions causes FireStep to
 alternate direction on each revolution, which can provide
 information about direction reversal.
-This test repeats indefinitely until cancelled or interrupted. 
+
+```Text
+WARNING: This test repeats indefinitely until cancelled or interrupted. 
+Disconnect all motor belts before sending this command. Failure to do 
+so may damage your machine.
+```
 
  Parameter	| :pencil2:	| Required	| Description
  :---:	| :---:	| :---:	| :---
@@ -247,16 +269,35 @@ This test repeats indefinitely until cancelled or interrupted.
 	r3	| :pencil2:	| Optional	| motor 3 revolutions per cycle
 	r4	| :pencil2:	| Optional	| motor 4 revolutions per cycle
 
-For example, you can spin the first motor in one direction and
-alternate the second motor:
+Use the following test to check that all motors are turning clockwise, and
+that the *step* pins work. Each motor will spin a different amount so that
+you can distinguish one motor from another:
 
 ```JSON
-{"tstrv":[1,-1]}
+{"tstrv":[1,2,3]}
 ```
+
+Use the following test to check that the *direction* pin for each motor
+functions properly. Each motor will spin a different amount so that
+you can distinguish one motor from another. The motors will alternate
+directions:
+
+```JSON
+{"tstrv":[-1,-2,-3]}
+```
+
+This test is idealp for verifying that each of your motors are
+wired correctly for *step* and *direction*.
 
 ##### `tstph:` Test PHFeed
 The [tstph](tstph) command continuously sends out pulses 
 for traversing a PH5Curve using a PHFeed to all enabled motor axes.
+
+```Text
+WARNING: This test repeats indefinitely until cancelled or interrupted. 
+Disconnect all motor belts before sending this command. Failure to do 
+so may damage your machine.
+```
 
  Parameter	| :pencil2:	| Default	| Description
  :---:	| :---:	| :---:	| :---

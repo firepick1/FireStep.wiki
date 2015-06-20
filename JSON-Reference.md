@@ -243,7 +243,7 @@ exercise steppers precisely for tasks such as verifying pin assignments,
 tuning stepper driver trimpots, etc.
 FireStep provides a set of requests that can be used for such hardware testing and diagnosis.
 
-##### `tstrv:`[r1,r2,r3,r4] Move steppers by one revolution
+#### `tstrv:`[r1,r2,r3,r4] Move steppers by one revolution
 Use the `tstrv` request to repeatedly move stepper(s) by one or more revolutions.
 This lets you inspect the effect of configuring various axis parameters
 (e.g., "en", "dh", "mi", "sa", "ud"). 
@@ -286,10 +286,7 @@ directions:
 {"tstrv":[-1,-2,-3]}
 ```
 
-This test is idealp for verifying that each of your motors are
-wired correctly for *step* and *direction*.
-
-##### `tstph:` Test PHFeed
+#### `tstph:` Test PHFeed
 The [tstph](tstph) command continuously sends out pulses 
 for traversing a PH5Curve using a PHFeed to all enabled motor axes.
 
@@ -327,7 +324,7 @@ specified maximum velocity.
 {"tstph":{"tv":0.35,"mv":16000}}
 ```
 
-##### `tstsp:`[p1,p2,p3,p4] Send microstep pulses
+#### `tstsp:`[p1,p2,p3,p4] Send microstep pulses
 Send specified number of pulses to given motors. This can help diagnose
 pulse delay issues.
 

@@ -172,7 +172,7 @@ Each axis supports the following configuration parameters:
 	dh	| :pencil2:	| false	| step direction (true:advance on HIGH)
 	en	| :pencil2:	| true	| enable/disable stepper. Disabled steppers are unpowered and free to rotate 
 	ho	| :pencil2:	| 0	| homing position
-	is	| :pencil2:	| 80	| idle snooze "cat nap" power-off delay (microseconds)
+	is	| :pencil2:	| 0	| idle snooze "cat nap" power-off delay (microseconds)
 	lb	| :pencil2:	| 16	| latch backoff from limit switch (microstep pulse count)
 	lm	| :pencil2:	| false	| *pinMax* limit switch tripped
 	ln	| :pencil2:	| false	| *pinMin* limit switch tripped

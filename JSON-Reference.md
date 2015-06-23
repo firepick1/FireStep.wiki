@@ -120,6 +120,7 @@ secondary attribute groups. The top-level primary attributes are:
  General	| mpo	| Motor Position
  General	| sys	| System Configuration
  General	| tst	| Test and Calibrate
+ General	| io	| read/write pin
  Motion	| dvs	| Delta-V Stroke
  Motion	| hom	| Home
  Motion	| mov	| Move To Position
@@ -345,6 +346,30 @@ For example, you can send a single pulse to the second motor:
 ```JSON
 {"tstsp":[0,1]}
 ```
+
+### General:`io` Read/Write Pin
+You can read or write the value of a digital pin.
+Here we set the value of digital pin 22 using
+the `io` short form:
+
+```JSON
+{"iod22":true}
+```
+
+With the long form of `io`, you can read/write multiple pins.
+Here we clear digital pin 22 and read digital pin 23:
+
+```JSON
+{"io":{"d22":0, "d23":""}}
+```
+
+You cannot read/write any of the core pins (e.g., axis
+step pin).
+
+ Attribute	| 	:pencil2:	| Description
+ :---:	| :---:	| :---
+	dNNN	| :pencil2:	| read/write digital pin NNN
+	aNNN	| :pencil2:	| read/write analog pin NNN (UNTESTED)
 
 ### Motion:`dvs` Delta-Velocity Stroke
 The [[Delta V Stroke]] moves along a path

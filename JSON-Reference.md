@@ -117,10 +117,11 @@ secondary attribute groups. The top-level primary attributes are:
  Axis	| b	| B-axis
  Axis	| c	| C-axis
  General | dpy	| Display Configuration
+ General	| eep	| read/write EEPROM
+ General	| io	| read/write pin
  General	| mpo	| Motor Position
  General	| sys	| System Configuration
  General	| tst	| Test and Calibrate
- General	| io	| read/write pin
  Motion	| dvs	| Delta-V Stroke
  Motion	| hom	| Home
  Motion	| mov	| Move To Position
@@ -203,6 +204,80 @@ All display drivers must support the following display configuration attributes:
 	cr	| :pencil2:	| [camera red level](Display) [0,255] 0 => display intensity
 	dl	| :pencil2:	| [display level](Display) level (0:off, 127:default, 255:brightest)
 	ds	| :pencil2:	| [displayed status](Display)
+
+### General:`eep` Read/Write EEPROM
+The Arduino Mega2560 has 4096 bytes of EEPROM that will persist
+through power-off cycles. The `eep` command lets you
+read/write EEPROM. 
+
+Here we write "hello" to EEPROM address 1000:
+
+```JSON
+{"eep1000":"hello"}
+```
+
+Using the standard FireStep JSON query syntax, we read two EEPROM addresses:
+
+```JSON
+{"eep":{"1000":"","2000":""}}
+```
+
+EEPROM address 0 is special. If you
+write a JSON string to EEPROM address 0, it will be executed when
+FireStep starts up. Let's set the startup command to return
+the FireStep version--notice that JSON strings have quotes,
+which need to be escaped with backslash:
+
+```JSON
+{"eep":{"0":"{\"sysv\":\"\"}}"}
+```
+
+More conveniently, you can avoid those backslashes and just type in the JSON object or
+array of your startup command. FireStep will convert your JSON
+to an EEPROM string automatically:
+
+```JSON
+{"eep0":{"sysv":""}}
+```
+
+FireStep startup commands are quite useful for putting your machine into 
+a known configuration. Often, you will want multiple setup commands.
+Use a JSON array to combine multiple setup commands into a single command:
+
+```JSON
+{"eep0":[{"hom":{"x":-9000,"y":-9000,"z":-9000}},{"mov":{"x":0,"y":0,"z":0}}]}
+```
+
+ Attribute	| 	:pencil2:	| Description
+ :---:	| :---:	| :---
+	AAA	| :pencil2:	| read/write EEPROM address AAA
+
+Although the EEPROM is large, the FireStep JSON RAM buffer is not. Limit your
+EEPROM strings to less than 512 bytes each and you'll be fine.
+
+### General:`io` Read/Write Pin
+You can read or write the value of a digital pin.
+Here we set the value of digital pin 22 using
+the `io` short form:
+
+```JSON
+{"iod22":true}
+```
+
+With the long form of `io`, you can read/write multiple pins.
+Here we clear digital pin 22 and read digital pin 23:
+
+```JSON
+{"io":{"d22":0, "d23":""}}
+```
+
+You cannot read/write any of the core pins (e.g., axis
+step pin).
+
+ Attribute	| 	:pencil2:	| Description
+ :---:	| :---:	| :---
+	dNNN	| :pencil2:	| read/write digital pin NNN
+	aNNN	| :pencil2:	| read/write analog pin NNN (UNTESTED)
 
 ### General:`mpo` Motor Position
 Stepper position is provided for each axis, but can
@@ -346,30 +421,6 @@ For example, you can send a single pulse to the second motor:
 ```JSON
 {"tstsp":[0,1]}
 ```
-
-### General:`io` Read/Write Pin
-You can read or write the value of a digital pin.
-Here we set the value of digital pin 22 using
-the `io` short form:
-
-```JSON
-{"iod22":true}
-```
-
-With the long form of `io`, you can read/write multiple pins.
-Here we clear digital pin 22 and read digital pin 23:
-
-```JSON
-{"io":{"d22":0, "d23":""}}
-```
-
-You cannot read/write any of the core pins (e.g., axis
-step pin).
-
- Attribute	| 	:pencil2:	| Description
- :---:	| :---:	| :---
-	dNNN	| :pencil2:	| read/write digital pin NNN
-	aNNN	| :pencil2:	| read/write analog pin NNN (UNTESTED)
 
 ### Motion:`dvs` Delta-Velocity Stroke
 The [[Delta V Stroke]] moves along a path

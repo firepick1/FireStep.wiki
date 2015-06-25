@@ -165,12 +165,12 @@ The initial motor mapping is:
  ```
 
 ### Axis:`x,y,z,a,b,c` Axis Configuration
-FireStep can drive up to six stepper axes (i.e., X,Y,Z,A,B,C).
+F1ireStep can drive up to six stepper axes (i.e., X,Y,Z,A,B,C).
 Each axis supports the following configuration parameters:
 
  Attribute	| 	:pencil2:	| Default	| Description
  :---:	| :---:	| :---:	| :---
-	dh	| :pencil2:	| false	| invert step direction 
+	dh	| :pencil2:	| true	| direction pin value for clockwise rotation (invert this to change direction) 
 	en	| :pencil2:	| true	| enable/disable stepper. Disabled steppers are unpowered and free to rotate 
 	ho	| :pencil2:	| 0	| homing position
 	is	| :pencil2:	| 0	| idle snooze "cat nap" power-off delay (microseconds)
@@ -206,8 +206,12 @@ All display drivers must support the following display configuration attributes:
 	ds	| :pencil2:	| [displayed status](Display)
 
 ### General:`eep` Read/Write EEPROM
+FireStep values reset on startup. If you made configuration changes, they
+will be lost.
+
 The Arduino Mega2560 has 4096 bytes of EEPROM that will persist
-through power-off cycles. The `eep` command lets you
+through power-off cycles.  To save configuration values more permanently,
+you will need to write them to the EEPROM. The `eep` command lets you
 read/write EEPROM. 
 
 Here we write "hello" to EEPROM address 1000:
@@ -224,12 +228,13 @@ Using the standard FireStep JSON query syntax, we read two EEPROM addresses:
 
 EEPROM address 0 is special. If you
 write a JSON string to EEPROM address 0, it will be executed when
-FireStep starts up. Let's set the startup command to return
+FireStep starts up. Let's set the startup command to set the pin
+configuration for RAMPS and return
 the FireStep version--notice that JSON strings have quotes,
 which need to be escaped with backslash:
 
 ```JSON
-{"eep":{"0":"{\"sysv\":\"\"}}"}
+{"eep":{"0":"{\"syspc\":2,\"sysv\":\"\"}}"}
 ```
 
 More conveniently, you can avoid those backslashes and just type in the JSON object or
@@ -237,7 +242,7 @@ array of your startup command. FireStep will convert your JSON
 to an EEPROM string automatically:
 
 ```JSON
-{"eep0":{"sysv":""}}
+{"eep0":{"syspc":2,"sysv":""}}
 ```
 
 FireStep startup commands are quite useful for putting your machine into 

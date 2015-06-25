@@ -4,6 +4,7 @@ follow a smoothly accelerating PH5Curve.
 Since FireStep is pulsing smoothly, any roughness
 you hear or feel will be due to the stepper and/or stepper driver hardware.
 
+### Step 0. Decouple your steppers
 ```Text
 IMPORTANT: Decouple your steppers from the machine when calibrating.
 Stepper calibration ignores motion limits.

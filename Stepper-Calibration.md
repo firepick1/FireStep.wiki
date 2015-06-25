@@ -89,7 +89,11 @@ are not designed for fine tuning lower currents. Typically
 driver currents are 0.5A-0.7A @12V for the fastest no-load 
 revolutions. 
 
-If you would like to experiment with higher voltages and currents,
+Quite often you'll find that one of your steppers is rougher
+than the other two. If you have an extra stepper driver on hand,
+try swapping in the extra. Chances are it will run smoother.
+
+Lastly, if you would like to experiment with higher voltages and currents,
 please do so and let us know how they work for you!
 
 ### Other Considerations

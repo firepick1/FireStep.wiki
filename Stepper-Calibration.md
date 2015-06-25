@@ -31,6 +31,13 @@ of your stepper driver microstep capability. Increase microsteps
 for smoothness at the cost of decreasing overall velocity.
 When in doubt, choose 16 microsteps.
 
+If a stepper is going the wrong way, just change the direction. 
+Here we change the direction of the first stepper:
+
+```JSON
+{"xdh":false}
+```
+
 ### Step 2. Set the stepper driver trimpots
 Most StepStick style stepper driver boards have trimpots that
 control drive current. Turning the trimpot clockwise generally increases
@@ -55,6 +62,20 @@ Here is an example of such a test:
 
 ```JSON
 {"tstph":{"pu":32000,"mv":20000,"tv":0.35}}
+```
+
+If you are lucky, some of your steppers may spin accurately at 23kHz or higher
+(i.e., maximum velocity "mv":23000) with no load. 
+However, most steppers seem to do fine with 20kHz. The default value
+for "mv" is an ultraconservative 12.8kHz, which should work for all steppers.
+
+### Step 3. Save your configuration to EEPROM
+Now that you have working configuration, save it to EEPROM.
+Here we save RAMPS1.2 configuration and invert the y direction pin
+on startup:
+
+```JSON
+{`eep0`:{"syspc":2,"ydh":false}}
 ```
 
 ### Other Considerations

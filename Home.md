@@ -31,4 +31,5 @@ may support GCODE and/or 3D printing.
 1. Connect to your Arduino Mega2560 board via USB
 1. Launch Arduino IDE and open `FireStep/FireStep.ino`
 1. Compile and run your sketch
-1. Use the Serial Monitor at `38400` baud over. Faster baud rates are not supported at this time.
+1. Use the Serial Monitor at `19200` baud. Faster baud rates are not supported at this time, although you will get faster rates with shorter USB cables.
+1. [Calibrate your steppers](Stepper Calibration)

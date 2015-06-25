@@ -75,7 +75,7 @@ Here we save RAMPS1.2 configuration and invert the y direction pin
 on startup:
 
 ```JSON
-{`eep0`:{"syspc":2,"ydh":false}}
+{"eep0":{"syspc":2,"ydh":false}}
 ```
 
 ### Other Considerations

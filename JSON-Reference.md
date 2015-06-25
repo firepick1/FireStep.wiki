@@ -170,7 +170,7 @@ Each axis supports the following configuration parameters:
 
  Attribute	| 	:pencil2:	| Default	| Description
  :---:	| :---:	| :---:	| :---
-	dh	| :pencil2:	| false	| step direction (true:advance on HIGH)
+	dh	| :pencil2:	| false	| invert step direction 
 	en	| :pencil2:	| true	| enable/disable stepper. Disabled steppers are unpowered and free to rotate 
 	ho	| :pencil2:	| 0	| homing position
 	is	| :pencil2:	| 0	| idle snooze "cat nap" power-off delay (microseconds)

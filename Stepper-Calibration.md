@@ -24,19 +24,23 @@ The **tstrv** command consults the current axis configuration
 for each mapped motor to determine the number of pulses to send. 
 By default, it will send 3200 pulses 
 (16 microsteps * 200 steps/revolution) for each revolution.
+
 If your steppers don't move in the correct direction for the
 expected number of degrees, adjust your stepper wiring or stepper driver 
-jumper configuration. In particular, make sure to take advantage
-of your stepper driver microstep capability. Increase microsteps
-for smoothness at the cost of decreasing overall velocity.
-When in doubt, choose 16 microsteps.
-
-If a stepper is going the wrong way, just change the direction. 
+jumper configuration. You can also change direction in FireStep.
 Here we change the direction of the first stepper:
 
 ```JSON
 {"xdh":false}
+
 ```
+
+In particular, make sure to take advantage
+of your stepper driver microstep capability. Increase microsteps
+for smoothness at the cost of decreasing overall velocity.
+When in doubt, choose 16 microsteps, which is the recommended
+microstep value. If you need more accuracy, buy steppers
+with 400 steps per revolution.
 
 ### Step 2. Set the stepper driver trimpots
 Most StepStick style stepper driver boards have trimpots that

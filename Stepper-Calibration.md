@@ -82,6 +82,16 @@ on startup:
 {"eep0":{"syspc":2,"ydh":false}}
 ```
 
+### Stepper Drivers
+For fastest speed, you'll want a LOWER current driver such as
+A4988. The DRV8825 drivers are very nice, but their trimpots
+are not designed for fine tuning lower currents. Typically
+driver currents are 0.5A-0.7A @12V for the fastest no-load 
+revolutions. 
+
+If you would like to experiment with higher voltages and currents,
+please do so and let us know how they work for you!
+
 ### Other Considerations
 You can test each stepper in isolation by disabling the others.
 Here we disable Y and Z to test X in isolation:

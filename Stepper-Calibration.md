@@ -99,10 +99,10 @@ and stop the stepper. If the stepper keeps turning:
 1. Try using a credit card to trip the switch
 2. If the credit card works, the limit switch interruptor is not opaque or large enough. Use dark tape to fix this and continue.
 3. If the credit card does not work: 
-	a. verify limit switch connections and cabling 
-	b. verify connections
-	c. verify cabling (manufacturers will sometimes send cabling with similar markings but different arrangements)
-	d. replace the limit switch (first stop the homing operation by pressing ENTER to send an empty line to FireStep.)
+	1. verify limit switch connections and cabling 
+	1. verify connections
+	1. verify cabling (manufacturers will sometimes send cabling with similar markings but different arrangements)
+	1. replace the limit switch (first stop the homing operation by pressing ENTER to send an empty line to FireStep.)
 
 ### Step 5. Reconnect Delta Pulley Belts
 Reconnect the pulley belts and tighten. Verify setup by homing or moving the effector.

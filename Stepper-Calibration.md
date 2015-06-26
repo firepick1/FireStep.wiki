@@ -74,13 +74,20 @@ However, most steppers seem to do fine with 20kHz. The default value
 for "mv" is an ultraconservative 12.8kHz, which should work for all steppers.
 
 ### Step 3. Save your configuration to EEPROM
-Now that you have working configuration, save it to EEPROM.
+If you intend to use OpenPnP alone, you can skip this step. Neil's driver automatically
+sends FireStep configuration.
+
+If you would like to explore FireStep for other applications, 
+you may want to save your configuration to EEPROM.
 Here we save RAMPS1.4 configuration and invert the y direction pin
 on startup:
 
 ```JSON
 {"eep0":{"syspc":2,"ydh":false}}
 ```
+
+If you save the configuration to EEPROM, you will still be able to use OpenPnP because
+the EEPROM configuration will be replaced with the OpenPnP configuration.
 
 ### Step 4. Verify Optical Limit Switches
 With the belts still disconnected, home the steppers. They will

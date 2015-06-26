@@ -82,6 +82,29 @@ on startup:
 {"eep0":{"syspc":2,"ydh":false}}
 ```
 
+### Step 4. Verify Optical Limit Switches
+With the belts still disconnected, home the steppers. They will
+not stop until all three limit switches trip. 
+
+```JSON
+{"hom":""}
+```
+
+All steppers should turn counter-clockwise. If they don't, 
+FirePick Delta will not be able to home.
+
+Gently turn each of the delta arms so that the limit switches trip
+and stop the stepper. If the stepper keeps turning:
+
+1) Try using a credit card to trip the switch
+2) If the credit card works, the limit switch interruptor is not opaque or large enough. Use dark tape to fix this and continue.
+3a) If the credit card does not work, verify limit switch connections and cabling 
+3b) If the cabling is fine, stop the homing operation by pressing ENTER to send an empty line to FireStep
+3c) At this point, you should replace the limit switch. The switches are delicate and tend to fail during handling.
+
+### Step 5. Reconnect Delta Pulley Belts
+Reconnect the pulley belts and tighten. Verify setup by homing or moving the effector.
+
 ### Stepper Drivers
 For fastest speed, you'll want a LOWER current driver such as
 A4988. The DRV8825 drivers are very nice, but their trimpots

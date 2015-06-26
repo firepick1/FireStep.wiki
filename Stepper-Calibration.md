@@ -75,7 +75,7 @@ for "mv" is an ultraconservative 12.8kHz, which should work for all steppers.
 
 ### Step 3. Save your configuration to EEPROM
 Now that you have working configuration, save it to EEPROM.
-Here we save RAMPS1.2 configuration and invert the y direction pin
+Here we save RAMPS1.4 configuration and invert the y direction pin
 on startup:
 
 ```JSON

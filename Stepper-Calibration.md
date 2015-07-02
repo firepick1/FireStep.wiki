@@ -23,7 +23,7 @@ on your trimpot:
  :---	| :--- | :---
  A4983	| 290-420mV | Optimal VREF differs with each stepper and/or driver
  A4988	| 290-420mV |  Optimal VREF differs with each stepper and/or driver
- DRV8825 | 200-400mV | It's very difficult to tune low VREFS with the DRV8825
+ DRV8825 | 200-450mV | It's very difficult to tune low VREFS with the DRV8825
 
 ### Step 1. Do the steppers turn?
 Verify that your steppers turn in the correct direction 

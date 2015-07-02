@@ -40,7 +40,7 @@ You will see/hear one of the following:
  Stepper	| Comments
  :---	| :---
  Turns happily	| Congratulations!
- Stepper sounds like a truck backing up | Stepper is choking on too much current and freezing in place
+ Stepper beeps like a truck backing up | Stepper is choking on too much current and freezing in place. Each beep is a revolution attempt.
  Stepper turns quietly but skips | Stepper is starved for current 
  Nothing happens | Stepper might be totally starved or you have wiring issues
 

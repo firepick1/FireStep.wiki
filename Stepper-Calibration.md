@@ -10,6 +10,21 @@ IMPORTANT: Decouple your steppers from the machine when calibrating.
 Stepper calibration ignores motion limits.
 ```
 
+ FPD	| Comments
+ :---	| :---
+ LooseCanon	| Turn the tensioning gear to loosen the belt and slip it off the 16-tooth pulley
+ TinWhiskers	| Cut the cable tie that tightens the belt and slip it off the 16-tooth pulley
+ Other CNC	| Consult your machine instructions
+
+If you have a supported stepper driver, set the initial VREF
+on your trimpot:
+
+ Driver	| TrimPot | Comments
+ :---	| :--- | :---
+ A4983	| 290-420mV | Optimal VREF differs with each stepper and/or driver
+ A4988	| 290-420mV |  Optimal VREF differs with each stepper and/or driver
+ DRV8825 | 200-400mV | It's very difficult to tune low VREFS with the DRV8825
+
 ### Step 1. Do the steppers turn?
 Verify that your steppers turn in the correct direction 
 (clockwise advance) with the correct number of microsteps. 
@@ -19,6 +34,15 @@ by a single revolution at a time.
 ```JSON
 {"tstrv":[1,1,1]}
 ```
+
+You will see/hear one of the following:
+
+ Stepper	| Comments
+ :---	| :---
+ Turns happily	| Congratulations!
+ Stepper sounds like a truck backing up | Stepper is choking on too much current and freezing in place
+ Stepper turns quietly but skips | Stepper is starved for current 
+ Nothing happens | Stepper might be totally starved or you have wiring issues
 
 The **tstrv** command consults the current axis configuration 
 for each mapped motor to determine the number of pulses to send. 

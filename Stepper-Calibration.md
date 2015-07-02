@@ -49,20 +49,28 @@ for each mapped motor to determine the number of pulses to send.
 By default, it will send 3200 pulses 
 (16 microsteps * 200 steps/revolution) for each revolution.
 
+#### Which way, which way?
 If your steppers don't move in the correct direction for the
 expected number of degrees, adjust your stepper wiring or stepper driver 
 jumper configuration. You can also change direction in FireStep.
-Here we change the direction of the first stepper:
+
+Let's set the direction to go one way:
 
 ```JSON
-{"xdh":false}
+{"xdh":false, "ydh":false, "zdh":false}
 
 ```
 
+Or we can set the direction to go the other way:
+
+```JSON
+{"xdh":true, "ydh":true, "zdh":true}
+
+#### Microstepping 
 In particular, make sure to take advantage
 of your stepper driver microstep capability. Increase microsteps
 for smoothness at the cost of decreasing overall velocity.
-When in doubt, choose 16 microsteps, which is the recommended
+When in doubt, choose **16 microsteps**, which is the recommended
 microstep value. If you need more accuracy, buy steppers
 with 400 steps per revolution.
 

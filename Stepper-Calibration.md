@@ -6,14 +6,14 @@ you hear or feel will be due to the stepper and/or stepper driver hardware.
 
 ### Step 0. Decouple your steppers
 ```Text
-IMPORTANT: Decouple your steppers from the machine when calibrating.
+IMPORTANT: Decouple your steppers from their drive belts when calibrating.
 Stepper calibration ignores motion limits.
 ```
 
  FPD	| Comments
  :---	| :---
- LooseCanon	| Turn the tensioning gear to loosen the belt and slip it off the 16-tooth pulley
- TinWhiskers	| Cut the cable tie that tightens the belt and slip it off the 16-tooth pulley
+ LooseCanon	| Turn the tensioning gear to loosen the belt. Slip belt off the 16-tooth pulley
+ TinWhiskers	| Cut the cable tie that tightens the belt. Loosen the screw on the 16-tooth pulley and slip it off the stepper shaft.
  Other CNC	| Consult your machine instructions
 
 If you have a supported stepper driver, set the initial VREF

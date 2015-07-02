@@ -65,6 +65,7 @@ Or we can set the direction to go the other way:
 
 ```JSON
 {"xdh":true, "ydh":true, "zdh":true}
+```
 
 #### Microstepping 
 In particular, make sure to take advantage

@@ -12,8 +12,8 @@ Stepper calibration ignores motion limits.
 
  FPD	| Comments
  :---	| :---
- LooseCanon	| Turn the tensioning gear to loosen the belt. Slip belt off the 16-tooth pulley
- TinWhiskers	| Cut the cable tie that tightens the belt. Loosen the screw on the 16-tooth pulley and slip it off the stepper shaft.
+ LooseCanon	| Turn the tensioning gear to loosen the belt. Slip belt off the 16-tooth stepper drive gear
+ TinWhiskers	| Cut the cable tie that tightens the belt. Loosen the screw on the 16-tooth stepper drive gear and slip it off the stepper shaft.
  Other CNC	| Consult your machine instructions
 
 If you have a supported stepper driver, set the initial VREF

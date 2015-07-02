@@ -9,6 +9,12 @@ It requires an Atmega2560 or better.
 * [[Delta-V-Stroke]]
 * [[Display]]
 
+Here are some videos of FireStep that demonstrate how smoothly,
+gently and quickly it moves:
+
+* [FireStep pong](https://www.youtube.com/watch?v=8J1oGlf6AdE)
+* [FireStep flags](https://www.youtube.com/watch?v=iFprR51CGqE)
+
 ### Why not GCODE?
 FireStep devotes precious memory for smooth path traversal
 of complicated paths. Unfortunately, no memory is left for

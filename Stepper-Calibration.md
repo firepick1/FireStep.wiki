@@ -107,14 +107,14 @@ Choose the one that works.
  EMC02	| {"eep0":[{"syspc":1}, {"xdh":true,"ydh":false,"zdh":true},{"sysv":""}]}
  EMC02	| {"eep0":[{"syspc":1}, {"xdh":true,"ydh":true,"zdh":false},{"sysv":""}]}
  EMC02	| {"eep0":[{"syspc":1}, {"xdh":true,"ydh":true,"zdh":true},{"sysv":""}]}
- RAMS1_4	| {"eep0":[{"syspc":2}, {"xdh":false,"ydh":false,"zdh":false},{"sysv":""}]}
- RAMS1_4	| {"eep0":[{"syspc":2}, {"xdh":false,"ydh":false,"zdh":true},{"sysv":""}]}
- RAMS1_4	| {"eep0":[{"syspc":2}, {"xdh":false,"ydh":true,"zdh":false},{"sysv":""}]}
- RAMS1_4	| {"eep0":[{"syspc":2}, {"xdh":false,"ydh":true,"zdh":true},{"sysv":""}]}
- RAMS1_4	| {"eep0":[{"syspc":2}, {"xdh":true,"ydh":false,"zdh":false},{"sysv":""}]}
- RAMS1_4	| {"eep0":[{"syspc":2}, {"xdh":true,"ydh":false,"zdh":true},{"sysv":""}]}
- RAMS1_4	| {"eep0":[{"syspc":2}, {"xdh":true,"ydh":true,"zdh":false},{"sysv":""}]}
- RAMS1_4	| {"eep0":[{"syspc":2}, {"xdh":true,"ydh":true,"zdh":true},{"sysv":""}]}
+ RAMPS1_4	| {"eep0":[{"syspc":2}, {"xdh":false,"ydh":false,"zdh":false},{"sysv":""}]}
+ RAMPS1_4	| {"eep0":[{"syspc":2}, {"xdh":false,"ydh":false,"zdh":true},{"sysv":""}]}
+ RAMPS1_4	| {"eep0":[{"syspc":2}, {"xdh":false,"ydh":true,"zdh":false},{"sysv":""}]}
+ RAMPS1_4	| {"eep0":[{"syspc":2}, {"xdh":false,"ydh":true,"zdh":true},{"sysv":""}]}
+ RAMPS1_4	| {"eep0":[{"syspc":2}, {"xdh":true,"ydh":false,"zdh":false},{"sysv":""}]}
+ RAMPS1_4	| {"eep0":[{"syspc":2}, {"xdh":true,"ydh":false,"zdh":true},{"sysv":""}]}
+ RAMPS1_4	| {"eep0":[{"syspc":2}, {"xdh":true,"ydh":true,"zdh":false},{"sysv":""}]}
+ RAMPS1_4	| {"eep0":[{"syspc":2}, {"xdh":true,"ydh":true,"zdh":true},{"sysv":""}]}
 
 Be sure to restart the Arduino
 and verify your EEPROM configuration using;

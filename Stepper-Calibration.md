@@ -39,7 +39,7 @@ on your trimpot:
 
 #### Clear EEPROM 
 The EEPROM can contain arbitrary FireStep commands, which might cause your
-machine to behave in unexpected way. We will start with an initial command
+machine to behave in unexpected ways. We will start with an initial command
 sequence for your machine. This sequence sets the desired pin configuration
 and returns the FireStep version on system restart:
 

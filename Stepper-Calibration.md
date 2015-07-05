@@ -19,6 +19,15 @@ Stepper calibration ignores motion limits.
  TinWhiskers	| Cut the cable tie that tightens the belt. Loosen the screw on the 16-tooth stepper drive gear and slip it off the stepper shaft.
  Other CNC	| Consult your machine instructions
 
+#### Microstepping 
+Take advantage
+of your stepper driver microstep capability. Increase microsteps
+for smoothness at the cost of decreasing overall velocity.
+When in doubt, choose **16 microsteps**, which is the recommended
+microstep value. If you need more accuracy, buy steppers
+with 400 steps per revolution.
+
+#### Preset Trimpots
 If you have a supported stepper driver, set the initial VREF
 on your trimpot:
 
@@ -122,14 +131,6 @@ and verify your EEPROM configuration using;
 ```JSON
 {"tstrv":[1,1,1]}
 ```
-
-#### Microstepping 
-In particular, make sure to take advantage
-of your stepper driver microstep capability. Increase microsteps
-for smoothness at the cost of decreasing overall velocity.
-When in doubt, choose **16 microsteps**, which is the recommended
-microstep value. If you need more accuracy, buy steppers
-with 400 steps per revolution.
 
 ### Step 2. Set the stepper driver trimpots
 Most StepStick style stepper driver boards have trimpots that

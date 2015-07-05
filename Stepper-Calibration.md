@@ -4,7 +4,10 @@ follow a smoothly accelerating PH5Curve.
 Since FireStep is pulsing smoothly, any roughness
 you hear or feel will be due to the stepper and/or stepper driver hardware.
 
-### Step 0. Decouple your steppers
+### Step 0. Prerequisites
+
+#### Decouple steppers
+
 ```Text
 IMPORTANT: Decouple your steppers from their drive belts when calibrating.
 Stepper calibration ignores motion limits.
@@ -25,11 +28,32 @@ on your trimpot:
  A4988	| 290-420mV |  Optimal VREF differs with each stepper and/or driver
  DRV8825 | 200-450mV | It's very difficult to tune low VREFS with the DRV8825
 
+#### Clear EEPROM 
+The EEPROM can contain arbitrary FireStep commands, which might cause your
+machine to behave in unexpected way. We will start with an initial command
+sequence for your machine. This sequence sets the desired pin configuration
+and returns the FireStep version on system restart:
+
+ Board	| EEPROM command
+ :---	| :--- 
+ EMC02	| {"eep0":{"syspc":1,"sysv":""}}
+ RAMPS1.4	| {"eep0":{"syspc":2,"sysv":""}}
+
+1. [Install FireStep](https://github.com/firepick1/FireStep/wiki#installation)
+1. Send the appropriate EEPROM command for your machine from the table above
+1. Restart your Arduino by closing/reopening the Serial Window
+
+You should see something like this:
+
+```JSON
+{"syspc":1,"sysv":1.12}
+```
+
 ### Step 1. Do the steppers turn?
 Verify that your steppers turn in the correct direction 
 (clockwise advance) with the correct number of microsteps. 
 The following command will continuously advance three steppers
-by a single revolution at a time. 
+by a single revolution at a time away from home. 
 
 ```JSON
 {"tstrv":[1,1,1]}
@@ -52,19 +76,51 @@ By default, it will send 3200 pulses
 #### Which way, which way?
 If your steppers don't move in the correct direction for the
 expected number of degrees, adjust your stepper wiring or stepper driver 
-jumper configuration. You can also change direction in FireStep.
+jumper configuration. 
+
+You can also change direction in FireStep.
 
 Let's set the direction to go one way:
 
 ```JSON
-{"xdh":false, "ydh":false, "zdh":false}
-
+[{"xdh":false, "ydh":false, "zdh":false},{"tstrv":[1,1,1]}]
 ```
 
 Or we can set the direction to go the other way:
 
 ```JSON
-{"xdh":true, "ydh":true, "zdh":true}
+[{"xdh":true, "ydh":true, "zdh":true},{"tstrv":[1,1,1]}]
+```
+
+If you decide to change the direction in FireStep, you
+will want to rewrite the EEPROM and save your configuration.
+There are eight possible combinations of direction.
+Choose the one that works. 
+
+ Board	| EEPROM command
+ :---	| :--- 
+ EMC02	| {"eep0":[{"syspc":1}, {"xdh":false,"ydh":false,"zdh":false},{"sysv":""}]}
+ EMC02	| {"eep0":[{"syspc":1}, {"xdh":false,"ydh":false,"zdh":true},{"sysv":""}]}
+ EMC02	| {"eep0":[{"syspc":1}, {"xdh":false,"ydh":true,"zdh":false},{"sysv":""}]}
+ EMC02	| {"eep0":[{"syspc":1}, {"xdh":false,"ydh":true,"zdh":true},{"sysv":""}]}
+ EMC02	| {"eep0":[{"syspc":1}, {"xdh":true,"ydh":false,"zdh":false},{"sysv":""}]}
+ EMC02	| {"eep0":[{"syspc":1}, {"xdh":true,"ydh":false,"zdh":true},{"sysv":""}]}
+ EMC02	| {"eep0":[{"syspc":1}, {"xdh":true,"ydh":true,"zdh":false},{"sysv":""}]}
+ EMC02	| {"eep0":[{"syspc":1}, {"xdh":true,"ydh":true,"zdh":true},{"sysv":""}]}
+ RAMS1_4	| {"eep0":[{"syspc":2}, {"xdh":false,"ydh":false,"zdh":false},{"sysv":""}]}
+ RAMS1_4	| {"eep0":[{"syspc":2}, {"xdh":false,"ydh":false,"zdh":true},{"sysv":""}]}
+ RAMS1_4	| {"eep0":[{"syspc":2}, {"xdh":false,"ydh":true,"zdh":false},{"sysv":""}]}
+ RAMS1_4	| {"eep0":[{"syspc":2}, {"xdh":false,"ydh":true,"zdh":true},{"sysv":""}]}
+ RAMS1_4	| {"eep0":[{"syspc":2}, {"xdh":true,"ydh":false,"zdh":false},{"sysv":""}]}
+ RAMS1_4	| {"eep0":[{"syspc":2}, {"xdh":true,"ydh":false,"zdh":true},{"sysv":""}]}
+ RAMS1_4	| {"eep0":[{"syspc":2}, {"xdh":true,"ydh":true,"zdh":false},{"sysv":""}]}
+ RAMS1_4	| {"eep0":[{"syspc":2}, {"xdh":true,"ydh":true,"zdh":true},{"sysv":""}]}
+
+Be sure to restart the Arduino
+and verify your EEPROM configuration using;
+
+```JSON
+{"tstrv":[1,1,1]}
 ```
 
 #### Microstepping 
@@ -106,23 +162,7 @@ If you are lucky, some of your steppers may spin accurately at 23kHz or higher
 However, most steppers seem to do fine with 20kHz. The default value
 for "mv" is an ultraconservative 12.8kHz, which should work for all steppers.
 
-### Step 3. Save your configuration to EEPROM
-If you intend to use OpenPnP alone, you can skip this step. Neil's driver automatically
-sends FireStep configuration.
-
-If you would like to explore FireStep for other applications, 
-you may want to save your configuration to EEPROM.
-Here we save RAMPS1.4 configuration and invert the y direction pin
-on startup:
-
-```JSON
-{"eep0":{"syspc":2,"ydh":false}}
-```
-
-If you save the configuration to EEPROM, you will still be able to use OpenPnP because
-the EEPROM configuration will be replaced with the OpenPnP configuration.
-
-### Step 4. Verify Optical Limit Switches
+### Step 3. Verify Optical Limit Switches
 With the belts still disconnected, home the steppers. They will
 not stop until all three limit switches trip. 
 
@@ -144,7 +184,7 @@ and stop the stepper. If the stepper keeps turning:
 	1. verify cabling (manufacturers will sometimes send cabling with similar markings but different arrangements)
 	1. replace the limit switch (first stop the homing operation by pressing ENTER to send an empty line to FireStep.)
 
-### Step 5. Reconnect Delta Pulley Belts
+### Step 4. Reconnect Delta Pulley Belts
 Reconnect the pulley belts and tighten. Verify setup by homing or moving the effector.
 
 ### Stepper Drivers

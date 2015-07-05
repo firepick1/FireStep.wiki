@@ -147,6 +147,8 @@ Then INCREASE the trimpot current till the each stepper moves continuously
 back and forth [without jittering or losing steps](https://www.youtube.com/watch?v=OfLHve2uGvc). This is a
 low-velocity coarse adjustment.
 
+As you adjust the trimpot, listen for a [smooth sound](https://www.youtube.com/watch?v=iFprR51CGqE)
+
 OPTIONAL: Make the test tougher by increasing stepper stroke duration/speed
 and repeat the above trimpot calibration. 
 This is an extreme test, and you may even find that certain stepper/driver 

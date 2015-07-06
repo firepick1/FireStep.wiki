@@ -312,6 +312,7 @@ configuration capabilities:
  Attribute	| 	:pencil2:	| Description
  :---:	| :---:	| :---
 	fr	| --	| free ram in bytes
+	hp	| :pencil2:	| homing pulse group size (default:8)
 	jp	| :pencil2:	| JSON pretty print (default:false) 
 	lh	| :pencil2:	| limit tripped when HIGH (default:false)
 	pc	| :pencil2:	| dynamic pin configuration (0:NOPIN; 1:EMC01, 2:RAMPS-1.4)
@@ -477,7 +478,9 @@ Always use the second form for machine-generated commands.
 ### Motion:`hom` Home Motor(s)
 The `hom` request moves of 1,2,3 or 4 motors simultaneously to their
 individual axis homing limit switches with configurable latch backoff. 
-Homed axes will have their positions set to the axis home coordinate.
+Homing pulses are sent in pulse groups (i.e., `syshp`) that should mesh evenly with
+stepper driver microsteps for maximum smoothness (powers of two work well).
+Homed axes will have their positions set to the axis home coordinate (e.g., `xho`).
 Un-homed axes will be unchanged.
 
  Attribute	| 	:pencil2:	| Default	| Description
@@ -497,6 +500,7 @@ NOTES:
 
 * Homing ignores axis minimum travel limits
 * Increase axis `sd` attribute to slow down search speed
+* Increase system `hp` attribute to increase search speed
 
 Example: home all enabled motors simultaneously and
 return their home coordinates:

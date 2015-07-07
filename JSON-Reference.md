@@ -174,7 +174,7 @@ Each axis supports the following configuration parameters:
 	en	| :pencil2:	| true	| enable/disable stepper. Disabled steppers are unpowered and free to rotate 
 	ho	| :pencil2:	| 0	| homing position
 	is	| :pencil2:	| 0	| idle snooze "cat nap" power-off delay (microseconds)
-	lb	| :pencil2:	| 16	| latch backoff from limit switch (microstep pulse count)
+	lb	| :pencil2:	| **DEPRECATED**	| (see "syslb")
 	lm	| :pencil2:	| false	| *pinMax* limit switch tripped
 	ln	| :pencil2:	| false	| *pinMin* limit switch tripped
 	mi	| :pencil2:	| 16&#x00b9;	| microsteps 
@@ -314,6 +314,7 @@ configuration capabilities:
 	fr	| --	| free ram in bytes
 	hp	| :pencil2:	| homing pulse group size (default:8)
 	jp	| :pencil2:	| JSON pretty print (default:false) 
+	lb	| :pencil2:	| latch backoff from limit switch (default: 200 pulses)
 	lh	| :pencil2:	| limit tripped when HIGH (default:false)
 	pc	| :pencil2:	| dynamic pin configuration (0:NOPIN; 1:EMC01, 2:RAMPS-1.4)
 	tc	| --	| thread clock ticks (@64microseconds)

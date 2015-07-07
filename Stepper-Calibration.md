@@ -27,6 +27,14 @@ When in doubt, choose **16 microsteps**, which is the recommended
 microstep value. If you need more accuracy, buy steppers
 with 400 steps per revolution.
 
+#### Verify Power
+Your steppers should be enabled and powered, which means they should
+not move when you try to turn them. If they rotate freely:
+
+1. Is your E-stop engaged by mistake?
+1. Is your motion board powered? (e.g., verify 12V at board)
+1. Is your motion board powering steppers? (e.g., verify EMC02 test point voltages)
+
 #### Preset Trimpots
 If you have a supported stepper driver, set the initial VREF
 on your trimpot:

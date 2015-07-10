@@ -309,17 +309,20 @@ See `mov` for comparison.
 The `sys` group provides general system information and some
 configuration capabilities:
 
- Attribute	| 	:pencil2:	| Description
- :---:	| :---:	| :---
-	fr	| --	| free ram in bytes
-	hp	| :pencil2:	| homing pulse group size (default:3)
-	jp	| :pencil2:	| JSON pretty print (default:false) 
-	lb	| :pencil2:	| latch backoff from limit switch (default: 200 pulses)
-	lh	| :pencil2:	| limit tripped when HIGH (default:false)
-	pc	| :pencil2:	| dynamic pin configuration (0:NOPIN; 1:EMC01, 2:RAMPS-1.4)
-	sd	| :pencil2:	| search pulse delay for homing/probing (default 800 microseconds)
-	tc	| --	| thread clock ticks (@64microseconds)
-	v	| --	| JJJNN.PP version (JJJ:major, NN:minor, PP:patch)
+ Attribute	| 	:pencil2:	| Default | Description
+ :---:	| :---:	| :---:	| :---
+	fr	| --	| -- | free ram in bytes
+	hp	| :pencil2:	| 3 | homing pulse group size (i.e., homing speed)
+	jp	| :pencil2:	| false | JSON pretty print
+	lb	| :pencil2:	| 200 | latch backoff from limit switch (pulses)
+	lh	| :pencil2:	| false | limit tripped when HIGH 
+	mv	| :pencil2:	| 12800 | maximum velocity (pulses/second)
+	pc	| :pencil2:	| 1 | dynamic pin configuration (0:NOPIN; 1:EMC02, 2:RAMPS-1.4)
+	ps	| :pencil2: | (see pc) | display status pin (e.g., NeoPixel)
+	sd	| :pencil2:	| 800 | minimum search pulse period for homing/probing (microseconds)
+	tc	| --	| -- | thread clock ticks (@64microseconds)
+	tv	| --	| 0.35 | time to maximum velocity (seconds)
+	v	| --	| JJJNN.PP | version (JJJ:major, NN:minor, PP:patch)
 
 ### General:`tst` Testing and Diagnosis
 When setting up a new CNC system, it is helpful to have a way to

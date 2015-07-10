@@ -247,10 +247,13 @@ to an EEPROM string automatically:
 
 FireStep startup commands are quite useful for putting your machine into 
 a known configuration. Often, you will want multiple setup commands.
-Use a JSON array to combine multiple setup commands into a single command:
+Use a JSON array to combine multiple setup commands into a single command.
+Here we set the pin configuration for EMC02, home the effector and move it
+to the origin. These commands will be executed on every system restart,
+even after FireStep itself is updated:
 
 ```JSON
-{"eep0":[{"hom":{"x":-9000,"y":-9000,"z":-9000}},{"mov":{"x":0,"y":0,"z":0}}]}
+{"eep0":[{"syspc":1},{"hom":{"1":-1000,"2":-1000,"3":-1000}},{"mov":{"1":0,"2":0,"3":0}}]}
 ```
 
  Attribute	| 	:pencil2:	| Description

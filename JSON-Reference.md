@@ -317,8 +317,8 @@ configuration capabilities:
 	lb	| :pencil2:	| 200 | latch backoff from limit switch (pulses)
 	lh	| :pencil2:	| false | limit tripped when HIGH 
 	mv	| :pencil2:	| 12800 | maximum velocity (pulses/second)
-	pc	| :pencil2:	| 1 | dynamic pin configuration (0:NOPIN; 1:EMC02, 2:RAMPS-1.4)
-	ps	| :pencil2: | (see pc) | display status pin (e.g., NeoPixel)
+	pc	| :pencil2:	| 1 | [dynamic pin configuration](https://github.com/firepick1/FireStep/blob/master/FireStep/pins.h) (0:NOPIN; 1:EMC02, 2:RAMPS-1.4)
+	pi	| :pencil2: | (see pc) | display information/status pin (e.g., NeoPixel)
 	sd	| :pencil2:	| 800 | minimum search pulse period for homing/probing (microseconds)
 	tc	| --	| -- | thread clock ticks (@64microseconds)
 	tv	| --	| 0.35 | time to maximum velocity (seconds)

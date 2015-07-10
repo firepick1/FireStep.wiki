@@ -125,6 +125,7 @@ secondary attribute groups. The top-level primary attributes are:
  Motion	| dvs	| Delta-V Stroke
  Motion	| hom	| Home
  Motion	| mov	| Move To Position
+ Motion	| prb	| Probe To Position
 
 For example, the `sys` primary attribute can be used to show system configuration:
 
@@ -185,7 +186,6 @@ Each axis supports the following configuration parameters:
 	po	| :pencil2:	| 0	| stepper position 
 	ps	| :pencil2:	| [pins.h](https://github.com/firepick1/FireStep/blob/master/FireStep/pins.h)	| step pin
 	sa	| :pencil2:	| 1.8&#x00b9;	| step angle
-	sd	| :pencil2:	| 80	| search pulse delay (microseconds)
 	tm	| :pencil2:	| 32000	| step travel maximum limit (int16_t)
 	tn	| :pencil2:	| -32000	| step travel minimum limit (int16_t)
 	ud	| :pencil2:	| 0	| pulse-to-pulse microsecond delay (suggest >80 if microsteps=1)
@@ -312,11 +312,12 @@ configuration capabilities:
  Attribute	| 	:pencil2:	| Description
  :---:	| :---:	| :---
 	fr	| --	| free ram in bytes
-	hp	| :pencil2:	| homing pulse group size (default:8)
+	hp	| :pencil2:	| homing pulse group size (default:3)
 	jp	| :pencil2:	| JSON pretty print (default:false) 
 	lb	| :pencil2:	| latch backoff from limit switch (default: 200 pulses)
 	lh	| :pencil2:	| limit tripped when HIGH (default:false)
 	pc	| :pencil2:	| dynamic pin configuration (0:NOPIN; 1:EMC01, 2:RAMPS-1.4)
+	sd	| :pencil2:	| search pulse delay for homing/probing (default 800 microseconds)
 	tc	| --	| thread clock ticks (@64microseconds)
 	v	| --	| JJJNN.PP version (JJJ:major, NN:minor, PP:patch)
 
@@ -552,6 +553,42 @@ the Y motor **after** it moves the X motor:
 
 ```JSON
 {"movx":10000,"movy":5000}
+```
+
+### Motion:`prb` Probe To Position
+FireStep can probe from the current position to a designated
+position, stopping when the limit switch on the specified
+probe pin triggers. The result returned specifies the stepper
+coordinates at which the limit switch triggered. If nothing triggered,
+the originally requested probe destination is returned.
+
+Probes are directional and you can use any motor/axis combination
+to specify the exact probing movement.
+For best results, choose a probe destination that is orthogonal
+to the probed surface. 
+
+ Attribute	| 	:pencil2:	| Default	| Description
+ :---:	| :---:	| :---:	| :---
+	1	| :pencil2:	| no probe	| motor 1 probe destination
+	2	| :pencil2:	| no probe	| motor 2 probe destination
+	3	| :pencil2:	| no probe	| motor 3 probe destination
+	4	| :pencil2:	| no probe	| motor 4 probe destination
+	x	| :pencil2:	| no probe	| X-axis probe destination (must be mapped to a motor)
+	y	| :pencil2:	| no probe	| Y-axis probe destination (must be mapped to a motor)
+	z	| :pencil2:	| no probe	| Z-axis probe destination (must be mapped to a motor)
+	a	| :pencil2:	| no probe	| A-axis probe destination (must be mapped to a motor)
+	b	| :pencil2:	| no probe	| B-axis probe destination (must be mapped to a motor)
+	c	| :pencil2:	| no probe	| C-axis probe destination (must be mapped to a motor)
+	pn	| :pencil2:	| required	| probe limit switch pin
+
+Typical probes will first move quickly to the probe starting position,
+then immediately follow with the actual probe, which is slow and careful. 
+Here is an example of a Z probe at the XY origin for FirePick Delta for a RAMPS1.4
+FireStep using pin 2 as the limit switch:
+
+```JSON
+{"mov":{"1":8000,"2":8000,"3":8000}}
+{"prb":{"1":8200,"2":8200,"3":8200, "pn":2}}
 ```
 
 ### See Also

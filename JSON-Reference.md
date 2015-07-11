@@ -583,6 +583,7 @@ to the probed surface.
 	a	| :pencil2:	| no probe	| A-axis probe destination (must be mapped to a motor)
 	b	| :pencil2:	| no probe	| B-axis probe destination (must be mapped to a motor)
 	c	| :pencil2:	| no probe	| C-axis probe destination (must be mapped to a motor)
+	ip	| :pencil2:	| false	| invert probe limit logic
 	pn	| :pencil2:	| required	| probe limit switch pin
 	sd	| :pencil2:	| syssd	| probe search pulse period (microseconds)
 

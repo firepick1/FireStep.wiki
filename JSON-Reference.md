@@ -563,8 +563,9 @@ the Y motor **after** it moves the X motor:
 FireStep can probe from the current position to a designated
 position, stopping when the limit switch on the specified
 probe pin triggers. The result returned specifies the stepper
-coordinates at which the limit switch triggered. If nothing triggered,
-the originally requested probe destination is returned.
+coordinates at which the limit switch triggered. 
+If the probe never contacts a surface, the command 
+will return `STATUS_PROBE_FAILED`.
 
 Probes are directional and you can use any motor/axis combination
 to specify the exact probing movement.
@@ -596,9 +597,6 @@ FireStep using pin 2 as the limit switch:
 {"mov":{"1":8000,"2":8000,"3":8000}}
 {"prb":{"1":8200,"2":8200,"3":8200, "pn":2}}
 ```
-
-##### Errors
-* `STATUS_PROBE_FAILED` probe never contacted surface
 
 ### See Also
 * [[JSON-Query-by-Example]]

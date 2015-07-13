@@ -564,8 +564,9 @@ FireStep can probe from the current position to a designated
 position, stopping when the limit switch on the specified
 probe pin triggers. The result returned specifies the stepper
 coordinates at which the limit switch triggered. 
-If the probe never contacts a surface, the command 
-will return `STATUS_PROBE_FAILED`.
+If the probe never contacts a surface, the command result status
+(i.e., **s**) will be
+[STATUS_PROBE_FAILED](https://github.com/firepick1/FireStep/blob/master/FireStep/pins.h).
 
 Probes are directional and you can use any motor/axis combination
 to specify the exact probing movement.

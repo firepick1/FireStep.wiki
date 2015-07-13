@@ -597,6 +597,9 @@ FireStep using pin 2 as the limit switch:
 {"prb":{"1":8200,"2":8200,"3":8200, "pn":2}}
 ```
 
+##### Errors
+* `STATUS_PROBE_FAILED` probe never contacted surface
+
 ### See Also
 * [[JSON-Query-by-Example]]
 * [[JSON-Reference]]

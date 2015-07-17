@@ -226,9 +226,23 @@ Using the standard FireStep JSON query syntax, we read two EEPROM addresses:
 {"eep":{"1000":"","2000":""}}
 ```
 
-EEPROM address 0 is special. If you
-write a JSON string to EEPROM address 0, it will be executed when
-FireStep starts up. Let's set the startup command to set the pin
+##### EEPROM boot addresses
+Some EEPROM addresses are reserved for JSON commands to be executed
+on startup. 
+
+**EEPROM address 0 is special.** 
+If you write a JSON string to EEPROM address 0, it will be executed when
+FireStep starts up. This is the system boot area reserved for FireStep
+calibration commands and persistent system configurations.
+
+**EEPROM address 2000 is special by default.**
+If you write a JSON string to EEPROM address 2000, it will be executed when
+FireStep starts up AFTER the EEPROM address 0 commands. This is the **user EEPROM**
+area. The user EEPROM area is ideal for homing on startup, etc. 
+The default value for the user EEPROM address is 2000, but you can reconfigure
+it by setting `syseu` if you need more than 2048 end user EEPROM bytes.
+
+Let's create an EEPROM boot startup command to set the pin
 configuration for RAMPS and return
 the FireStep version--notice that JSON strings have quotes,
 which need to be escaped with backslash:
@@ -259,9 +273,37 @@ even after FireStep itself is updated:
  Attribute	| 	:pencil2:	| Description
  :---:	| :---:	| :---
 	AAA	| :pencil2:	| read/write EEPROM address AAA
+	!AAA	| :pencil2:	| execute value as JSON command and read/write EEPROM address AAA
 
 Although the EEPROM is large, the FireStep JSON RAM buffer is not. Limit your
 EEPROM strings to less than 512 bytes each and you'll be fine.
+
+##### !Evaluate and store
+To save configurations to EEPROM, we can use the `eep!` command, which
+executes the JSON value as a command and saves the result. For example,
+suppose that we want to query and save 
+the current value of maximum velocity to eeprom
+so that it will be the only configuration value restored on startup:
+
+```JSON
+{"eep!0":{"sysmv":""}}
+```
+
+If "sysmv" is currently 16000, then the above command is equivalent to:
+
+```JSON
+{"eep!0":{"sysmv":16000}}
+```
+
+The *evaluate and store* form of the `eep` command should only be used
+for configuration commands. It should NOT be used for movement commands
+such as `mov` and `prb`.
+For example, the following example is fine because it 
+consists entirely of configurations commands: 
+
+```JSON
+{"eep!0":[{"sys":""},{"x":""},{"y":""},{"z":""}]}
+```
 
 ### General:`io` Read/Write Pin
 You can read or write the value of a digital pin.
@@ -314,6 +356,7 @@ configuration capabilities:
 
  Attribute	| 	:pencil2:	| Default | Description
  :---:	| :---:	| :---:	| :---
+	eu	| --	| 2000 | end user EEPROM commands 
 	fr	| --	| -- | free ram in bytes
 	hp	| :pencil2:	| 3 | homing pulse group size (i.e., homing speed)
 	jp	| :pencil2:	| false | JSON pretty print

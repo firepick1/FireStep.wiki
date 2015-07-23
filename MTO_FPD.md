@@ -13,7 +13,7 @@ The MTO_FPD primary motion area lies below the origin as Z decreases
 from Z0 to a minimum of about Z-111.6. 
 The XY range varies with Z and will shrink to zero with at the
 minimum Z. For this reason, we will often position the workbed
-above the minimum Z to increase the XY range to accomodate
+above the minimum Z to increase the XY range to accommodate
 large workpieces.
 
 ### Delta Dimensions

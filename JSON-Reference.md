@@ -188,6 +188,7 @@ Each axis supports the following configuration parameters:
 	sa	| :pencil2:	| 1.8&#x00b9;	| step angle
 	tm	| :pencil2:	| 32000	| step travel maximum limit (int16_t)
 	tn	| :pencil2:	| -32000	| step travel minimum limit (int16_t)
+	to	| :pencil2:	| 0 | machine topology (0:MTO_STEPPER, 1:[MTO_FPD](MTO_FPD))
 	ud	| :pencil2:	| 0	| pulse-to-pulse microsecond delay (suggest >80 if microsteps=1)
 
 * &#x00B9; *attributes are only used for* `tstrv`

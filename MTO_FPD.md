@@ -1,279 +1,45 @@
 ### Machine Topology: FirePick Delta (MTO_FPD)
 This document is an extension of the [JSON-Reference]
-and details the JSON commands for `mto:1`, which is a *rotational delta*
+that details the JSON commands for `systo:1`, which is a *rotational delta*
 machine having default dimensions for FirePick Delta.
 
-### Delta Dimensions
-The rotational delta kinematic model uses the following parameters:
-
-    : e(131.636), // effector equilateral triangle side
-      f(190.526), // base equilateral triangle side
-      re(270.000), // effector arm length
-      rf(90.000), // base arm length
-      steps360(200),
-      microsteps(16),
-      gearRatio(150/16.0),
-	  dz(0)
-
- Dimension	| Description | Units | Default
- :---	| :---:	| :---: | :---
- *re* | length of effector arms | mm | 270
- *rf* | length of base pulley arms | mm | 90
- *e* | effector equilateral triangle side | mm | 131.636
- *f* | base equilateral triangle side | mm | 190.526
- *steps360* | number of stepper full steps in one revolution | -- | 200
- *microsteps* | number of microsteps in one stepper step | -- | 16 
- *gear ratio* | ratio of delta pulley to drive pulley rotations | -- | 150/16
- *heming angle* | homing limit switch angle | degrees | -67.2
-
 ### Cartesian coordinates
-MTO_FPD usesthe Cartesian coordinate system for positioning.
+The MTO_FPD machine topology uses the Cartesian coordinate system for positioning.
 The MTO_FPD origin is in the X0Y0 center of the machine with Z0
-being the horizontal plane defined by the centers of the
-three large delta pulleys. In other words, at Z0, the pulley
-arms will be horizontal. The Z0 plane is the *base plane*.
+being the effector position when the pulley
+arms are horizontal. 
 
-The MTO_FPD primary motion area lies below the base plane as Z decreases
-from Z0 at the base plane to a minimum of about Z-111.6. 
+The MTO_FPD primary motion area lies below the origin as Z decreases
+from Z0 to a minimum of about Z-111.6. 
 The XY range varies with Z and will shrink to zero with at the
 minimum Z. For this reason, we will often position the workbed
 above the minimum Z to increase the XY range to accomodate
 large workpieces.
 
-### Primary Attributes
-Each FireStep JSON request has a two-level hierarchy of primary and
-secondary attribute groups. The top-level primary attributes are:
-
- Category	| Attribute	| Description
- :---	| :---:	| :---
- Axis	| 1	| Motor 1
- Axis	| 2	| Motor 2
- Axis	| 3	| Motor 3
- Axis	| 4	| Motor 4
- Axis	| x	| X-axis
- Axis	| y	| Y-axis
- Axis	| z	| Z-axis
- Axis	| a	| A-axis
- Axis	| b	| B-axis
- Axis	| c	| C-axis
- General | dpy	| Display Configuration
- General	| eep	| read/write EEPROM
- General	| io	| read/write pin
- General	| mpo	| Motor Position
- General	| sys	| System Configuration
- General	| tst	| Test and Calibrate
- Motion	| dvs	| Delta-V Stroke
- Motion	| hom	| Home
- Motion	| mov	| Move To Position
- Motion	| prb	| Probe To Position
-
-For example, the `sys` primary attribute can be used to show system configuration:
+### Delta Dimensions
+The rotational delta kinematic model uses the `dim` command to
+get/set machine dimensions. The default is for FirePick Delta:
 
 ```JSON
-{"sys":""}
+{"dim":""}
 ```
-
-You can use secondary attributes for more precise 
-[JSON queries](JSON-Query-by-Example)
-
-```JSON
-{"sys":{"v":""}}
-```
-
-### Axis:`1,2,3,4` Motor Mapping
-FireStep can coordinate the movement of up to 4 virtual motors simultaneously.
-Each motor is mappable to one of six axes. The mapping can be changed
-at any time, allowing you to control all six axes. However,
-do not map two motors to the same axis.
-
- Attribute	| :pencil2:	| Description
- :---:	| :---:	| :---
- ma	| :pencil2:	| motor axis (0:X, 1:Y, 2:Z, 3:a, 4:b, 5:c)
-
-The initial motor mapping is:
-
- Motor	| :pencil2:	| Default	
- :---:	| :---:	| :---:	
- 1ma	| :pencil2:	| 0:X-axis
- 2ma	| :pencil2:	| 1:Y-axis
- 3ma	| :pencil2:	| 2:Z-axis
- 4ma	| :pencil2:	| 3:A-axis
-
- For example, we can map the fourth motor to the C axis:
-
- ```JSON
- {"4ma":5}
- ```
-
-### Axis:`x,y,z,a,b,c` Axis Configuration
-F1ireStep can drive up to six stepper axes (i.e., X,Y,Z,A,B,C).
-Each axis supports the following configuration parameters:
 
  Attribute	| 	:pencil2:	| Default	| Description
  :---:	| :---:	| :---:	| :---
-	dh	| :pencil2:	| true	| direction pin value for clockwise rotation (invert this to change direction) 
-	en	| :pencil2:	| true	| enable/disable stepper. Disabled steppers are unpowered and free to rotate 
-	ho	| :pencil2:	| 0	| homing position
-	is	| :pencil2:	| 0	| idle snooze "cat nap" power-off delay (microseconds)
-	lb	| :pencil2:	| **DEPRECATED**	| (see "syslb")
-	lm	| :pencil2:	| false	| *pinMax* limit switch tripped
-	ln	| :pencil2:	| false	| *pinMin* limit switch tripped
-	mi	| :pencil2:	| 16&#x00b9;	| microsteps 
-	pd	| :pencil2:	| [pins.h](https://github.com/firepick1/FireStep/blob/master/FireStep/pins.h)	| direction pin
-	pe	| :pencil2:	| [pins.h](https://github.com/firepick1/FireStep/blob/master/FireStep/pins.h)	| enable pin (see *syslh*)
-	pm	| :pencil2:	| NOPIN	| maximum limit pin
-	pn	| :pencil2:	| NOPIN	| minimum limit pin
-	po	| :pencil2:	| 0	| stepper position 
-	ps	| :pencil2:	| [pins.h](https://github.com/firepick1/FireStep/blob/master/FireStep/pins.h)	| step pin
-	sa	| :pencil2:	| 1.8&#x00b9;	| step angle
-	tm	| :pencil2:	| 32000	| step travel maximum limit (int16_t)
-	tn	| :pencil2:	| -32000	| step travel minimum limit (int16_t)
-	ud	| :pencil2:	| 0	| pulse-to-pulse microsecond delay (suggest >80 if microsteps=1)
-
-* &#x00B9; *attributes are only used for* `tstrv`
-
-### General:`dpy` Display Configuration
-FireStep has a customizable and [configurable display](Display). The default
-driver is for a [16-LED NeoPixel ring](https://www.adafruit.com/products/1463).
-All display drivers must support the following display configuration attributes:
-
- Attribute	| 	:pencil2:	| Description
- :---:	| :---:	| :---
-	cb	| :pencil2:	| [camera blue level](Display) [0,255] 0 => display intensity
-	cg	| :pencil2:	| [camera green level](Display) [0,255] 0 => display intensity
-	cr	| :pencil2:	| [camera red level](Display) [0,255] 0 => display intensity
-	dl	| :pencil2:	| [display level](Display) level (0:off, 127:default, 255:brightest)
-	ds	| :pencil2:	| [displayed status](Display)
-
-### General:`eep` Read/Write EEPROM
-FireStep values reset on startup. If you made configuration changes, they
-will be lost.
-
-The Arduino Mega2560 has 4096 bytes of EEPROM that will persist
-through power-off cycles.  To save configuration values more permanently,
-you will need to write them to the EEPROM. The `eep` command lets you
-read/write EEPROM. 
-
-Here we write "hello" to EEPROM address 1000:
-
-```JSON
-{"eep1000":"hello"}
-```
-
-Using the standard FireStep JSON query syntax, we read two EEPROM addresses:
-
-```JSON
-{"eep":{"1000":"","2000":""}}
-```
-
-##### EEPROM boot addresses
-Some EEPROM addresses are reserved for JSON commands to be executed
-on startup. 
-
-**EEPROM address 0 is special.** 
-If you write a JSON string to EEPROM address 0, it will be executed when
-FireStep starts up. This is the system boot area reserved for FireStep
-calibration commands and persistent system configurations.
-
-**EEPROM address 2000 is special by default.**
-If you write a JSON string to EEPROM address 2000, it will be executed when
-FireStep starts up AFTER the EEPROM address 0 commands. This is the **user EEPROM**
-area. The user EEPROM area is ideal for homing on startup, etc. 
-The default value for the user EEPROM address is 2000, but you can reconfigure
-it by setting `syseu` if you need more than 2048 end user EEPROM bytes.
-
-Let's create an EEPROM boot startup command to set the pin
-configuration for RAMPS and return
-the FireStep version--notice that JSON strings have quotes,
-which need to be escaped with backslash:
-
-```JSON
-{"eep":{"0":"{\"syspc\":2,\"sysv\":\"\"}}"}
-```
-
-More conveniently, you can avoid those backslashes and just type in the JSON object or
-array of your startup command. FireStep will convert your JSON
-to an EEPROM string automatically:
-
-```JSON
-{"eep0":{"syspc":2,"sysv":""}}
-```
-
-FireStep startup commands are quite useful for putting your machine into 
-a known configuration. Often, you will want multiple setup commands.
-Use a JSON array to combine multiple setup commands into a single command.
-Here we set the pin configuration for EMC02, home the effector and move it
-to the origin. These commands will be executed on every system restart,
-even after FireStep itself is updated:
-
-```JSON
-{"eep0":[{"syspc":1},{"hom":{"1":-1000,"2":-1000,"3":-1000}},{"mov":{"1":0,"2":0,"3":0}}]}
-```
-
- Attribute	| 	:pencil2:	| Description
- :---:	| :---:	| :---
-	AAA	| :pencil2:	| read/write EEPROM address AAA
-	!AAA	| :pencil2:	| execute value as JSON command and read/write EEPROM address AAA
-
-Although the EEPROM is large, the FireStep JSON RAM buffer is not. Limit your
-EEPROM strings to less than 512 bytes each and you'll be fine.
-
-##### !Evaluate and store
-To save configurations to EEPROM, we can use the `eep!` command, which
-executes the JSON value as a command and saves the result. For example,
-suppose that we want to query and save 
-the current value of maximum velocity to eeprom
-so that it will be the only configuration value restored on startup:
-
-```JSON
-{"eep!0":{"sysmv":""}}
-```
-
-If "sysmv" is currently 16000, then the above command is equivalent to:
-
-```JSON
-{"eep!0":{"sysmv":16000}}
-```
-
-The *evaluate and store* form of the `eep` command should only be used
-for configuration commands. It should NOT be used for movement commands
-such as `mov` and `prb`.
-For example, the following example is fine because it 
-consists entirely of configurations commands: 
-
-```JSON
-{"eep!0":[{"sys":""},{"x":""},{"y":""},{"z":""}]}
-```
-
-### General:`io` Read/Write Pin
-You can read or write the value of a digital pin.
-Here we set the value of digital pin 22 using
-the `io` short form:
-
-```JSON
-{"iod22":true}
-```
-
-With the long form of `io`, you can read/write multiple pins.
-Here we clear digital pin 22 and read digital pin 23:
-
-```JSON
-{"io":{"d22":0, "d23":""}}
-```
-
-You cannot read/write any of the core pins (e.g., axis
-step pin).
-
- Attribute	| 	:pencil2:	| Description
- :---:	| :---:	| :---
-	dNNN	| :pencil2:	| read/write digital pin NNN
-	aNNN	| :pencil2:	| read/write analog pin NNN (UNTESTED)
+ re | :pencil2: | 270 | length of effector arms (mm)
+ rf | :pencil2: | 90 | length of base pulley arms (mm)
+ e | :pencil2: | 131.636 | effector equilateral triangle side (mm)
+ f | :pencil2: | 190.526 | base equilateral triangle side (mm)
+ gr | :pencil2: | 150/16 | gear ratio of delta pulley to drive pulley 
+ ha1 | :pencil2: | -52.33 | homing limit switch #1 angle (degrees)
+ ha2 | :pencil2: | -52.33 | homing limit switch #2 angle (degrees)
+ ha3 | :pencil2: | -52.33 | homing limit switch #3 angle (degrees)
+ st | :pencil2: | 200 | number of stepper full steps in one revolution 
+ us | :pencil2: | 16 | number of microsteps in one stepper step 
 
 ### General:`mpo` Motor Position
-Stepper position is provided for each axis, but can
-also be accessed by motor/axis mapping using the
-`mpo` group to set/get the motor position. Motor position units are in
-microstep pulses. Example:
+The MPO_FPD machine topology extends the `mpo` motor position command
+with attributes for cartesian coordinates:
 
 ```JSON
 {"mpo":""}
@@ -281,229 +47,16 @@ microstep pulses. Example:
 
  Attribute	| 	:pencil2:	| Default	| Description
  :---:	| :---:	| :---:	| :---
-	1	| :pencil2:	| 0	| motor 1 axis position
-	2	| :pencil2:	| 0	| motor 2 axis position
-	3	| :pencil2:	| 0	| motor 3 axis position
-	4	| :pencil2:	| 0	| motor 4 axis position
+	1	| :pencil2:	| current	| motor 1 axis position (pulses)
+	2	| :pencil2:	| current	| motor 2 axis position (pulses)
+	3	| :pencil2:	| current	| motor 3 axis position (pulses)
+	4	| :pencil2:	| current	| motor 4 axis position (pulses)
+	x	| --	| current	| Cartesian x-coordinate (mm)
+	y	| --	| current	| Cartesian y-coordinate (mm)
+	z	| --	| current	| Cartesian z-coordinate (mm)
 
-You can set the motor position as well. Setting the motor position does
-not move any stepper, it just changes the coordinate space origin.
-See `mov` for comparison.
-
-### General:`sys` System Configuration
-The `sys` group provides general system information and some
-configuration capabilities:
-
- Attribute	| 	:pencil2:	| Default | Description
- :---:	| :---:	| :---:	| :---
-	eu	| --	| 2000 | end user EEPROM commands 
-	fr	| --	| -- | free ram in bytes
-	hp	| :pencil2:	| 3 | homing pulse group size (i.e., homing speed)
-	jp	| :pencil2:	| false | JSON pretty print
-	lb	| :pencil2:	| 200 | latch backoff from limit switch (pulses)
-	lh	| :pencil2:	| false | limit tripped when HIGH 
-	mv	| :pencil2:	| 12800 | maximum velocity (pulses/second)
-	pc	| :pencil2:	| 1 | [dynamic pin configuration](https://github.com/firepick1/FireStep/blob/master/FireStep/pins.h) (0:NOPIN; 1:EMC02, 2:RAMPS-1.4)
-	pi	| :pencil2: | (see pc) | display information/status pin (e.g., NeoPixel)
-	sd	| :pencil2:	| 800 | minimum search pulse period for homing/probing (microseconds)
-	tc	| --	| -- | thread clock ticks (@64microseconds)
-	tv	| --	| 0.35 | time to maximum velocity (seconds)
-	v	| --	| JJJNN.PP | version (JJJ:major, NN:minor, PP:patch)
-
-### General:`tst` Testing and Diagnosis
-When setting up a new CNC system, it is helpful to have a way to
-exercise steppers precisely for tasks such as verifying pin assignments,
-tuning stepper driver trimpots, etc.
-FireStep provides a set of requests that can be used for such hardware testing and diagnosis.
-
-#### `tstrv:`[r1,r2,r3,r4] Move steppers by one revolution
-Use the `tstrv` request to repeatedly move stepper(s) by one or more revolutions.
-This lets you inspect the effect of configuring various axis parameters
-(e.g., "en", "dh", "mi", "sa", "ud"). 
-Internal axis motor positions will not change during the test, and travel 
-min/max limits will therefore not interrupt motion.
-However, the test will be interrupted by limit switches. 
-Specifying a positive number of revolutions provides feedback about stepper 
-physical movement for increasing step position.
-Specifiying negative revolutions causes FireStep to
-alternate direction on each revolution, which can provide
-information about direction reversal.
-
-```Text
-WARNING: This test repeats indefinitely until cancelled or interrupted. 
-Disconnect all motor belts before sending this command. Failure to do 
-so may damage your machine.
-```
-
- Parameter	| :pencil2:	| Required	| Description
- :---:	| :---:	| :---:	| :---
-	r1	| :pencil2:	| Required	| motor 1 revolutions per cycle 
-	r2	| :pencil2:	| Optional	| motor 2 revolutions per cycle
-	r3	| :pencil2:	| Optional	| motor 3 revolutions per cycle
-	r4	| :pencil2:	| Optional	| motor 4 revolutions per cycle
-
-Use the following test to check that all motors are turning clockwise, and
-that the *step* pins work. Each motor will spin a different amount so that
-you can distinguish one motor from another:
-
-```JSON
-{"tstrv":[1,2,3]}
-```
-
-Use the following test to check that the *direction* pin for each motor
-functions properly. Each motor will spin a different amount so that
-you can distinguish one motor from another. The motors will alternate
-directions:
-
-```JSON
-{"tstrv":[-1,-2,-3]}
-```
-
-#### `tstph:` Test PHFeed
-The [tstph](tstph) command continuously sends out pulses 
-for traversing a PH5Curve using a PHFeed to all enabled motor axes.
-
-```Text
-WARNING: This test repeats indefinitely until cancelled or interrupted. 
-Disconnect all motor belts before sending this command. Failure to do 
-so may damage your machine.
-```
-
- Parameter	| :pencil2:	| Default	| Description
- :---:	| :---:	| :---:	| :---
-	lp	| --	| :arrow_right:	| number of loop() calls (for calculating pulses/loop)
-	mv	| :pencil2:	| sysmv	| maximum velocity (pulses/second).
-	pp	| --	| :arrow_right:	| peak rate (pulses/second)
-	pu	| :pencil2:	| 6400	| number of pulses in path
-	sg	| :pencil2:	| 0	| number of segments in path (0:auto)
-	ts	| --	| :arrow_right:	| actual stroke traversal time (seconds)
-	tp	| --	| :arrow_right:	| planned stroke traversal time (seconds)
-	tv	| :pencil2:	| systv	| seconds to reach maximum velocity 
-
-* :arrow_right: *output value only*
-
-You can accelerate faster by decreasing **tv** and/or increasing **mv**. 
-Practically speaking, conventional steppers become erratic at 
-20-22kHz without any load (performance degrades with increased load).
-Likewise, decreasing **tv** leads to greater forces, roughness and 
-loss of precision. FireStep will automatically adjust actual stroke
-velocity and acceleration time according to stroke length. Specifically,
-shorter strokes will maintain the maximum acceleration force implied
-by **mv/tv**, even though they may never attain the 
-specified maximum velocity.
-
-Use the following test for tuning your stepper driver trimpots.
-The varying velocity of the PH curve used by this test will
-exercise the stepper thoroughly. You can also use this test
-to maximum no-load velocity for each stepper.
-
-```JSON
-{"tstph":{"tv":0.35,"mv":16000}}
-```
-
-#### `tstsp:`[p1,p2,p3,p4] Send microstep pulses
-Send specified number of pulses to given motors. This can help diagnose
-pulse delay issues.
-
- Parameter	| :pencil2:	| Required	| Description
- :---:	| :---:	| :---:	| :---
-	p1	| :pencil2:	| Required	| number of pulses to send to motor 1
-	p2	| :pencil2:	| Optional	| number of pulses to send to motor 2
-	p3	| :pencil2:	| Optional	| number of pulses to send to motor 3
-	p4	| :pencil2:	| Optional	| number of pulses to send to motor 4
-
-For example, you can send a single pulse to the second motor:
-
-```JSON
-{"tstsp":[0,1]}
-```
-
-### Motion:`dvs` Delta-Velocity Stroke
-The [[Delta V Stroke]] moves along a path
-of up to 4 axes determined by the motor-axis mappings.
-The `dvs` request is difficult to construct manually. 
-It is normally generated by host software 
-that computes the velocity increments for the stroke.
-See `mov` for a human-readable alternative.
-
- Attribute	| 	:pencil2:	| Default	| Description
- :---:	| :---:	| :---:	| :---
-	sc	| :pencil2:	| 1	| delta velocity scale
-	us	| :pencil2:	| required	| planned traversal microseconds
-	dp	| :pencil2:	| (optional)	| final relative microstep displacement (JSON array of 1-4 elements). Useful for exact final positioning if scale > 1
-	1	| :pencil2:	| required	| motor 1 JSON array of velocity deltas
-	2	| :pencil2:	| (optional)	| motor 2 array of velocity deltas
-	3	| :pencil2:	| (optional)	| motor 3 array of velocity deltas
-	4	| :pencil2:	| (optional)	| motor 4 array of velocity deltas
-	x	| :pencil2:	| (optional)	| array of velocity deltas
-	y	| :pencil2:	| (optional)	| array of velocity deltas
-	z	| :pencil2:	| (optional)	| array of velocity deltas
-	a	| :pencil2:	| (optional)	| array of velocity deltas
-	b	| :pencil2:	| (optional)	| array of velocity deltas
-	c	| :pencil2:	| (optional)	| array of velocity deltas
-
-Notes:
-
-* When multiple axes are specified, they must have equal-length velocity vectors
-* Specific axes (e.g., "x") can be used in place of motor specifications provided that they are mapped to motors
-* The JSON response has the same structure except that the motor/axis attributes are replaced by the total step displacement
-
-For example, if the x-axis is mapped, you can move along the x-axis
-in 0.1 seconds using a specific acceleration profile:
-
-```JSON
-{"dvs":{"us":0.1,"x":[10,50,0,-10,-50]}}
-```
-
-##### Array of Velocity Deltas
-The array of velocity deltas can be specified as:
-
-1. A JSON array (e.g., `[10,20]`)
-1. A JSON hex string (e.g., `"0a14"`)
-
-The first form is human readable but so verbose that 
-long strokes having many segments may not fit in the serial buffer.
-Always use the second form for machine-generated commands.
-
-### Motion:`hom` Home Motor(s)
-The `hom` request moves of 1,2,3 or 4 motors simultaneously to their
-individual axis homing limit switches with configurable latch backoff. 
-Homing pulses are sent in pulse groups (i.e., `syshp`) that should mesh evenly with
-stepper driver microsteps for maximum smoothness (powers of two work well).
-Homed axes will have their positions set to the axis home coordinate (e.g., `xho`).
-Un-homed axes will be unchanged.
-
- Attribute	| 	:pencil2:	| Default	| Description
- :---:	| :---:	| :---:	| :---
-	1	| :pencil2:	| 1ho	| motor 1 home position
-	2	| :pencil2:	| 2ho	| motor 2 home position
-	3	| :pencil2:	| 3ho	| motor 3 home position
-	4	| :pencil2:	| 4ho	| motor 4 home position
-	x	| :pencil2:	| xho	| X-axis home position
-	y	| :pencil2:	| yho	| Y-axis home position
-	z	| :pencil2:	| zho	| Z-axis home position
-	a	| :pencil2:	| aho	| A-axis home position
-	b	| :pencil2:	| bho	| B-axis home position
-	c	| :pencil2:	| cho	| C-axis home position
-
-NOTES:
-
-* Homing ignores axis minimum travel limits
-* Increase axis `sd` attribute to slow down search speed
-* Increase system `hp` attribute to increase search speed
-
-Example: home all enabled motors simultaneously and
-return their home coordinates:
-
-```JSON
-{"hom":""}
-```
-
-Example: home x-axis and set x-home coordinate to 10:
-
-```JSON
-{"homx":10}
-```
+As with the standard `mpo` command, setting a value does not
+actually move
 
 ### Motion:`mov` Move To Position
 FireStep supports simple direct motion via the `mov`
@@ -514,16 +67,16 @@ be used to specify single moves easily.
 
  Attribute	| 	:pencil2:	| Default	| Description
  :---:	| :---:	| :---:	| :---
-	1	| :pencil2:	| 0	| motor 1 position
-	2	| :pencil2:	| 0	| motor 2 position
-	3	| :pencil2:	| 0	| motor 3 position
-	4	| :pencil2:	| 0	| motor 4 position
-	x	| :pencil2:	| 0	| X-axis position (must be mapped to a motor)
-	y	| :pencil2:	| 0	| Y-axis position (must be mapped to a motor)
-	z	| :pencil2:	| 0	| Z-axis position (must be mapped to a motor)
-	a	| :pencil2:	| 0	| A-axis position (must be mapped to a motor)
-	b	| :pencil2:	| 0	| B-axis position (must be mapped to a motor)
-	c	| :pencil2:	| 0	| C-axis position (must be mapped to a motor)
+	1	| :pencil2:	| current	| motor 1 position (pulses)
+	2	| :pencil2:	| current	| motor 2 position (pulses)
+	3	| :pencil2:	| current	| motor 3 position (pulses)
+	4	| :pencil2:	| current	| motor 4 position (pulses)
+	x	| :pencil2:	| current	| X-axis cartesian position (must be mapped to a motor)
+	y	| :pencil2:	| current	| Y-axis cartesian position (must be mapped to a motor)
+	z	| :pencil2:	| current	| Z-axis cartesian position (must be mapped to a motor)
+	a	| :pencil2:	| current	| A-axis position (must be mapped to a motor)
+	b	| :pencil2:	| current	| B-axis position (must be mapped to a motor)
+	c	| :pencil2:	| current	| C-axis position (must be mapped to a motor)
 	lp	| --	| :arrow_right:	| number of loop() calls (for calculating pulses/loop)
 	mv	| :pencil2:	| sysmv	| maximum velocity (pulses/second)
 	pp	| --	| :arrow_right:	| peak rate (pulses/second)
@@ -536,10 +89,10 @@ be used to specify single moves easily.
 
 The short form of `mov` executes an immediate move on the specified axis
 and omits statistics (e.g., `ts`). The following command therefore moves
-the Y motor **after** it moves the X motor:
+to Z-10 (i.e., 10mm below origin) at the current XY.
 
 ```JSON
-{"movx":10000,"movy":5000}
+{"movz":-10}
 ```
 
 ### Motion:`prb` Probe To Position
@@ -558,13 +111,13 @@ to the probed surface.
 
  Attribute	| 	:pencil2:	| Default	| Description
  :---:	| :---:	| :---:	| :---
-	1	| :pencil2:	| no probe	| motor 1 probe destination
-	2	| :pencil2:	| no probe	| motor 2 probe destination
-	3	| :pencil2:	| no probe	| motor 3 probe destination
-	4	| :pencil2:	| no probe	| motor 4 probe destination
-	x	| :pencil2:	| no probe	| X-axis probe destination (must be mapped to a motor)
-	y	| :pencil2:	| no probe	| Y-axis probe destination (must be mapped to a motor)
-	z	| :pencil2:	| no probe	| Z-axis probe destination (must be mapped to a motor)
+	1	| :pencil2:	| no probe	| motor 1 probe destination (pulses)
+	2	| :pencil2:	| no probe	| motor 2 probe destination (pulses)
+	3	| :pencil2:	| no probe	| motor 3 probe destination (pulses)
+	4	| :pencil2:	| no probe	| motor 4 probe destination (pulses)
+	x	| :pencil2:	| no probe	| Cartesian X-axis probe destination (must be mapped to a motor)
+	y	| :pencil2:	| no probe	| Cartesian Y-axis probe destination (must be mapped to a motor)
+	z	| :pencil2:	| no probe	| Cartesian Z-axis probe destination (must be mapped to a motor)
 	a	| :pencil2:	| no probe	| A-axis probe destination (must be mapped to a motor)
 	b	| :pencil2:	| no probe	| B-axis probe destination (must be mapped to a motor)
 	c	| :pencil2:	| no probe	| C-axis probe destination (must be mapped to a motor)
@@ -578,11 +131,10 @@ Here is an example of a Z probe at the XY origin for FirePick Delta for a RAMPS1
 FireStep using pin 2 as the limit switch:
 
 ```JSON
-{"mov":{"1":8000,"2":8000,"3":8000}}
-{"prb":{"1":8200,"2":8200,"3":8200, "pn":2}}
+{"mov":{"x":0,"y":0,"z":0}}
+{"prb":{"z":"", "pn":2}}
 ```
 
 ### See Also
 * [[JSON-Query-by-Example]]
 * [[JSON-Reference]]
-* [[Delta-V-Stroke]]

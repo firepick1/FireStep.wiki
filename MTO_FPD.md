@@ -34,8 +34,8 @@ get/set machine dimensions. The default is for FirePick Delta:
  ha1 | :pencil2: | -52.33 | homing limit switch #1 angle (degrees)
  ha2 | :pencil2: | -52.33 | homing limit switch #2 angle (degrees)
  ha3 | :pencil2: | -52.33 | homing limit switch #3 angle (degrees)
+ mi | :pencil2: | 16 | number of microsteps in one stepper step 
  st | :pencil2: | 200 | number of stepper full steps in one revolution 
- us | :pencil2: | 16 | number of microsteps in one stepper step 
 
 ### General:`mpo` Motor Position
 The MPO_FPD machine topology extends the `mpo` motor position command
@@ -133,6 +133,18 @@ FireStep using pin 2 as the limit switch:
 ```JSON
 {"mov":{"x":0,"y":0,"z":0}}
 {"prb":{"z":"", "pn":2}}
+```
+
+Sometimes you want to probe the same place multiple times to get an average.
+Here we move to X55Y22 and probe three times using the short form of the command:
+
+```JSON
+{"mov":{"x":55,"y":22,"z":-55}}
+{"prb":""}
+{"movz":-55}
+{"prb":""}
+{"movz":-55}
+{"prb":""}
 ```
 
 ### See Also

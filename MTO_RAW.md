@@ -1,5 +1,5 @@
-### Machine Topology: Raw Stepper Microstep Pulses(MTO_RAW)
-This document is an extension of the [JSON-Reference]
+### Machine Topology: Raw Stepper Pulses (MTO_RAW)
+This document is an extension of the [[JSON-Reference]]
 that details the JSON commands for `systo:0`, which is a 
 barebones machine controlled directly by stepper pulses.
 

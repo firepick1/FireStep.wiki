@@ -331,25 +331,21 @@ step pin).
 	aNNN	| :pencil2:	| read/write analog pin NNN (UNTESTED)
 
 ### General:`mpo` Motor Position
-Stepper position is provided for each axis, but can
-also be accessed by motor/axis mapping using the
-`mpo` group to set/get the motor position. Motor position units are in
-microstep pulses. Example:
+The `mpo` command provides machine position. Example:
 
 ```JSON
 {"mpo":""}
 ```
 
- Attribute	| 	:pencil2:	| Default	| Description
- :---:	| :---:	| :---:	| :---
-	1	| :pencil2:	| 0	| motor 1 axis position
-	2	| :pencil2:	| 0	| motor 2 axis position
-	3	| :pencil2:	| 0	| motor 3 axis position
-	4	| :pencil2:	| 0	| motor 4 axis position
-
-You can set the motor position as well. Setting the motor position does
-not move any stepper, it just changes the coordinate space origin.
+Although rarely used, you can set the motor position as well. 
+Setting the motor position does
+not move any stepper, it just changes the coordinates.
 See `mov` for comparison.
+
+The `mpo` command is implemented differently for each machine topology:
+
+* [MTO_RAW](https://github.com/firepick1/FireStep/wiki/MTO_RAW#generalmpo-motor-position)
+* [MTO_FPD](https://github.com/firepick1/FireStep/wiki/MTO_FPD#generalmpo-motor-position)
 
 ### General:`sys` System Configuration
 The `sys` group provides general system information and some

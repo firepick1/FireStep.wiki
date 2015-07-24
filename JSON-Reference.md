@@ -573,8 +573,8 @@ coordinate. The `mov` request is not designed for
 continuous complex path traversal. However, it can
 be used to specify single moves easily.
 
-The `mov` command is implemented different according to
-the current machine topology:
+The `mov` command is implemented differently for each	
+machine topology (see `systo`):
 
 * [MTO_RAW](https://github.com/firepick1/FireStep/wiki/MTO_RAW#motionmov-move-to-position)
 * [MTO_FPD](https://github.com/firepick1/FireStep/wiki/MTO_FPD#motionmov-move-to-position)
@@ -594,11 +594,10 @@ For best results, choose a probe destination that is orthogonal
 to the probed surface. 
 
 The `prb` command is implemented differently for each 
-machine topology:
+machine topology (see `systo`):
 
 * [MTO_RAW](https://github.com/firepick1/FireStep/wiki/MTO_RAW#motionprb-probe-to-position)
 * [MTO_FPD](https://github.com/firepick1/FireStep/wiki/MTO_FPD#motionprb-probe-to-position)
-```
 
 ### See Also
 * [[JSON-Query-by-Example]]

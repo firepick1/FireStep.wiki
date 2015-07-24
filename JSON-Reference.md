@@ -188,7 +188,7 @@ Each axis supports the following configuration parameters:
 	sa	| :pencil2:	| 1.8&#x00b9;	| step angle
 	tm	| :pencil2:	| 32000	| step travel maximum limit (int16_t)
 	tn	| :pencil2:	| -32000	| step travel minimum limit (int16_t)
-	to	| :pencil2:	| 0 | machine topology (0:MTO_STEPPER, 1:[MTO_FPD](MTO_FPD))
+	to	| :pencil2:	| 0 | machine topology (0:[[MTO_RAW]], 1:[[MTO_FPD]])
 	ud	| :pencil2:	| 0	| pulse-to-pulse microsecond delay (suggest >80 if microsteps=1)
 
 * &#x00B9; *attributes are only used for* `tstrv`
@@ -573,35 +573,11 @@ coordinate. The `mov` request is not designed for
 continuous complex path traversal. However, it can
 be used to specify single moves easily.
 
- Attribute	| 	:pencil2:	| Default	| Description
- :---:	| :---:	| :---:	| :---
-	1	| :pencil2:	| 0	| motor 1 position
-	2	| :pencil2:	| 0	| motor 2 position
-	3	| :pencil2:	| 0	| motor 3 position
-	4	| :pencil2:	| 0	| motor 4 position
-	x	| :pencil2:	| 0	| X-axis position (must be mapped to a motor)
-	y	| :pencil2:	| 0	| Y-axis position (must be mapped to a motor)
-	z	| :pencil2:	| 0	| Z-axis position (must be mapped to a motor)
-	a	| :pencil2:	| 0	| A-axis position (must be mapped to a motor)
-	b	| :pencil2:	| 0	| B-axis position (must be mapped to a motor)
-	c	| :pencil2:	| 0	| C-axis position (must be mapped to a motor)
-	lp	| --	| :arrow_right:	| number of loop() calls (for calculating pulses/loop)
-	mv	| :pencil2:	| sysmv	| maximum velocity (pulses/second)
-	pp	| --	| :arrow_right:	| peak rate (pulses/second)
-	sg	| :pencil2:	| 0	| number of segments in path (0:auto)
-	ts	| --	| :arrow_right:	| actual stroke traversal time (seconds)
-	tp	| --	| :arrow_right:	| planned stroke traversal time (seconds)
-	tv	| :pencil2:	| systv	| seconds to reach maximum velocity
+The `mov` command is implemented different according to
+the current machine topology:
 
-* :arrow_right: *output value only*
-
-The short form of `mov` executes an immediate move on the specified axis
-and omits statistics (e.g., `ts`). The following command therefore moves
-the Y motor **after** it moves the X motor:
-
-```JSON
-{"movx":10000,"movy":5000}
-```
+* [MTO_RAW](https://github.com/firepick1/FireStep/wiki/MTO_RAW#motionmov-move-to-position)
+* [MTO_FPD](https://github.com/firepick1/FireStep/wiki/MTO_FPD#motionmov-move-to-position)
 
 ### Motion:`prb` Probe To Position
 FireStep can probe from the current position to a designated
@@ -617,33 +593,16 @@ to specify the exact probing movement.
 For best results, choose a probe destination that is orthogonal
 to the probed surface. 
 
- Attribute	| 	:pencil2:	| Default	| Description
- :---:	| :---:	| :---:	| :---
-	1	| :pencil2:	| no probe	| motor 1 probe destination
-	2	| :pencil2:	| no probe	| motor 2 probe destination
-	3	| :pencil2:	| no probe	| motor 3 probe destination
-	4	| :pencil2:	| no probe	| motor 4 probe destination
-	x	| :pencil2:	| no probe	| X-axis probe destination (must be mapped to a motor)
-	y	| :pencil2:	| no probe	| Y-axis probe destination (must be mapped to a motor)
-	z	| :pencil2:	| no probe	| Z-axis probe destination (must be mapped to a motor)
-	a	| :pencil2:	| no probe	| A-axis probe destination (must be mapped to a motor)
-	b	| :pencil2:	| no probe	| B-axis probe destination (must be mapped to a motor)
-	c	| :pencil2:	| no probe	| C-axis probe destination (must be mapped to a motor)
-	ip	| :pencil2:	| false	| invert probe limit logic
-	pn	| :pencil2:	| required	| probe limit switch pin
-	sd	| :pencil2:	| syssd	| probe search pulse period (microseconds)
+The `prb` command is implemented differently for each 
+machine topology:
 
-Typical probes will first move quickly to the probe starting position,
-then immediately follow with the actual probe, which is slow and careful. 
-Here is an example of a Z probe at the XY origin for FirePick Delta for a RAMPS1.4
-FireStep using pin 2 as the limit switch:
-
-```JSON
-{"mov":{"1":8000,"2":8000,"3":8000}}
-{"prb":{"1":8200,"2":8200,"3":8200, "pn":2}}
+* [MTO_RAW](https://github.com/firepick1/FireStep/wiki/MTO_RAW#motionprb-probe-to-position)
+* [MTO_FPD](https://github.com/firepick1/FireStep/wiki/MTO_FPD#motionprb-probe-to-position)
 ```
 
 ### See Also
 * [[JSON-Query-by-Example]]
 * [[JSON-Reference]]
 * [[Delta-V-Stroke]]
+* [[MTO_FPD]]
+* [[MTO_RAW]]

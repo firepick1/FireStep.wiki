@@ -122,6 +122,7 @@ to the probed surface.
 	b	| :pencil2:	| no probe	| B-axis probe destination (must be mapped to a motor)
 	c	| :pencil2:	| no probe	| C-axis probe destination (must be mapped to a motor)
 	ip	| :pencil2:	| false	| invert probe limit logic
+	pd	| --	| --	| JSON array z-probe data archive 
 	pn	| :pencil2:	| required	| probe limit switch pin
 	sd	| :pencil2:	| syssd	| probe search pulse period (microseconds)
 
@@ -146,6 +147,15 @@ Here we move to X55Y22 and probe three times using the short form of the command
 {"movz":-55}
 {"prb":""}
 ```
+
+### Probe Data Archive
+It's often useful to refer to prior probe data. For example, if we
+z-probe a 9-point rectangular grid, we typically want random access to
+the probe data. The `prbpd` attribute returns a JSON array of archived
+z-probes, listed from most recent to oldest. Z-probe data archival
+is automatic. In fact, FireStep calibration commands rely
+on the archived probe data, so you can decouple probe data acquisition 
+from probe data analysis.
 
 ### See Also
 * [[JSON-Query-by-Example]]

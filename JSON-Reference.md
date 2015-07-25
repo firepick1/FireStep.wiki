@@ -356,9 +356,10 @@ configuration capabilities:
 	eu	| --	| 2000 | end user EEPROM commands 
 	fr	| --	| -- | free ram in bytes
 	hp	| :pencil2:	| 3 | homing pulse group size (i.e., homing speed)
-	jp	| :pencil2:	| false | JSON pretty print
+	jp	| :pencil2:	| false | JSON pretty print (see below)
 	lb	| :pencil2:	| 200 | latch backoff from limit switch (pulses)
 	lh	| :pencil2:	| false | limit tripped when HIGH 
+	mo	| :pencil2:	| 0 | JSON output mode (see below)
 	mv	| :pencil2:	| 12800 | maximum velocity (pulses/second)
 	pc	| :pencil2:	| 1 | [dynamic pin configuration](https://github.com/firepick1/FireStep/blob/master/FireStep/pins.h) (0:NOPIN; 1:EMC02, 2:RAMPS-1.4)
 	pi	| :pencil2: | (see pc) | display information/status pin (e.g., NeoPixel)
@@ -366,6 +367,12 @@ configuration capabilities:
 	tc	| --	| -- | thread clock ticks (@64microseconds)
 	tv	| --	| 0.35 | time to maximum velocity (seconds)
 	v	| --	| JJJNN.PP | version (JJJ:major, NN:minor, PP:patch)
+
+#### JSON Output
+You can customize JSON output:
+
+* **"sysjp":true** will pretty print and indent the JSON response. This is useful when you type FireStep commands directly.
+* **"sysmo":1** will emit the JSON responses for each command in a JSON command array. Normally, only the last response is emitted for a JSON command array. This mode can be useful for debugging JSON command arrays. It might also be useful for certain clients, who can detect the final response by checking the "t" attribute.
 
 ### General:`tst` Testing and Diagnosis
 When setting up a new CNC system, it is helpful to have a way to

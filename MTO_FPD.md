@@ -148,7 +148,7 @@ Here we move to X55Y22 and probe three times using the short form of the command
 {"prb":""}
 ```
 
-### Probe Data Archive
+##### Probe Data Archive
 It's often useful to refer to prior probe data. For example, if we
 z-probe a 9-point rectangular grid, we typically want random access to
 the probe data. The `prbpd` attribute returns a JSON array of archived

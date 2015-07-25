@@ -67,19 +67,20 @@ be used to specify single moves easily.
 
  Attribute	| 	:pencil2:	| Default	| Description
  :---:	| :---:	| :---:	| :---
-	1	| :pencil2:	| current	| motor 1 position (pulses)
-	2	| :pencil2:	| current	| motor 2 position (pulses)
-	3	| :pencil2:	| current	| motor 3 position (pulses)
+	1	| :pencil2:	| current	| RESERVED
+	2	| :pencil2:	| current	| RESERVED
+	3	| :pencil2:	| current	| RESERVED
 	4	| :pencil2:	| current	| motor 4 position (pulses)
-	x	| :pencil2:	| current	| X-axis cartesian position (must be mapped to a motor)
-	y	| :pencil2:	| current	| Y-axis cartesian position (must be mapped to a motor)
-	z	| :pencil2:	| current	| Z-axis cartesian position (must be mapped to a motor)
+	x	| :pencil2:	| current	| X-axis absolute cartesian position 
+	y	| :pencil2:	| current	| Y-axis absolute cartesian position
+	z	| :pencil2:	| current	| Z-axis absolute cartesian position 
 	a	| :pencil2:	| current	| A-axis position (must be mapped to a motor)
 	b	| :pencil2:	| current	| B-axis position (must be mapped to a motor)
 	c	| :pencil2:	| current	| C-axis position (must be mapped to a motor)
 	lp	| --	| :arrow_right:	| number of loop() calls (for calculating pulses/loop)
 	mv	| :pencil2:	| sysmv	| maximum velocity (pulses/second)
 	pp	| --	| :arrow_right:	| peak rate (pulses/second)
+	rz	| :pencil2:	| --	| Z-axis relative cartesian position 
 	sg	| :pencil2:	| 0	| number of segments in path (0:auto)
 	ts	| --	| :arrow_right:	| actual stroke traversal time (seconds)
 	tp	| --	| :arrow_right:	| planned stroke traversal time (seconds)

@@ -372,7 +372,7 @@ configuration capabilities:
 You can customize JSON output:
 
 * `"sysjp":true` will pretty print and indent the JSON response. This is useful when you type FireStep commands directly.
-* `"sysmo":1` will emit the JSON responses for each command in a JSON command array. Normally, only the last response is emitted. This mode can be therefore be useful for debugging JSON command arrays. It might also be useful for certain clients, who can detect the final response by checking the "t" attribute.
+* `"sysmo":1` will emit the JSON responses for each command in a JSON command array. Normally, only the last array response is emitted. This mode can be therefore be useful for debugging JSON command arrays. It might also be useful for certain clients, who can detect the final response by checking the "t" attribute.
 
 ### General:`tst` Testing and Diagnosis
 When setting up a new CNC system, it is helpful to have a way to

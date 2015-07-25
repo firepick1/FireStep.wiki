@@ -368,7 +368,7 @@ configuration capabilities:
 	tv	| --	| 0.35 | time to maximum velocity (seconds)
 	v	| --	| JJJNN.PP | version (JJJ:major, NN:minor, PP:patch)
 
-#### JSON Output
+##### JSON Output
 You can customize JSON output:
 
 * **"sysjp":true** will pretty print and indent the JSON response. This is useful when you type FireStep commands directly.

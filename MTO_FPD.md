@@ -35,6 +35,7 @@ get/set machine dimensions. The default is for FirePick Delta:
  ha2 | :pencil2: | -52.33 | homing limit switch #2 angle (degrees)
  ha3 | :pencil2: | -52.33 | homing limit switch #3 angle (degrees)
  mi | :pencil2: | 16 | number of microsteps in one stepper step 
+ pd	| --	| --	| JSON array z-probe data archive 
  st | :pencil2: | 200 | number of stepper full steps in one revolution 
 
 ### General:`mpo` Motor Position
@@ -123,7 +124,6 @@ to the probed surface.
 	b	| :pencil2:	| no probe	| B-axis probe destination (must be mapped to a motor)
 	c	| :pencil2:	| no probe	| C-axis probe destination (must be mapped to a motor)
 	ip	| :pencil2:	| false	| invert probe limit logic
-	pd	| --	| --	| JSON array z-probe data archive 
 	pn	| :pencil2:	| required	| probe limit switch pin
 	sd	| :pencil2:	| syssd	| probe search pulse period (microseconds)
 

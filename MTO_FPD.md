@@ -81,6 +81,8 @@ be used to specify single moves easily.
 	lp	| --	| :arrow_right:	| number of loop() calls (for calculating pulses/loop)
 	mv	| :pencil2:	| sysmv	| maximum velocity (pulses/second)
 	pp	| --	| :arrow_right:	| peak rate (pulses/second)
+	rx	| :pencil2:	| --	| X-axis relative cartesian position 
+	ry	| :pencil2:	| --	| Y-axis relative cartesian position 
 	rz	| :pencil2:	| --	| Z-axis relative cartesian position 
 	sg	| :pencil2:	| 0	| number of segments in path (0:auto)
 	ts	| --	| :arrow_right:	| actual stroke traversal time (seconds)

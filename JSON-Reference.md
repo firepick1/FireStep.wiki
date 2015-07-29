@@ -353,6 +353,7 @@ configuration capabilities:
 
  Attribute	| 	:pencil2:	| Default | Description
  :---:	| :---:	| :---:	| :---
+	as	| :pencil2:	| false | auto-sync configuration to EEPROM
 	eu	| --	| 2000 | end user EEPROM commands 
 	fr	| --	| -- | free ram in bytes
 	hp	| :pencil2:	| 3 | homing pulse group size (i.e., homing speed)
@@ -367,6 +368,42 @@ configuration capabilities:
 	tc	| --	| -- | thread clock ticks (@64microseconds)
 	tv	| --	| 0.35 | time to maximum velocity (seconds)
 	v	| --	| JJJNN.PP | version (JJJ:major, NN:minor, PP:patch)
+
+##### Configuration Auto-sync 
+FireStep configuration is normally reset on startup. This provides
+consistent startup behavior and assumes that the FireStep client 
+(e.g., OpenPnP) wishes to have complete control over the configuration.
+
+You can also create and save your own custom configuration 
+by turning on *configuration auto-sync to EEPROM*: 
+
+```JSON
+{"sysas":true}
+```
+
+Auto-sync will save almost 1KB of JSON configuration information
+to EEPROM address 0. When FireStep restarts it will automatically restore 
+your custom configuration. In addition, with auto-sync enabled, FireStep
+will track machine configuration changes an update EEPROM 
+when the machine is idle. You can review your custom configuration:
+
+```JSON
+{"eep0":""}
+```
+
+To temporarily disable auto-sync, you can set `sysas:false`. This will
+turn off the auto-sync to EEPROM while FireStep is running, 
+but auto-sync will be restored on system startup because
+the EEPROM still has your custom configuration with `sysas:true`. 
+To permanently disable auto-sync,
+you will therefore need to clear EEPROM 0 by writing a space to that address.
+
+```JSON
+{"sysas":false, "eep0":" "}
+```
+
+Given all the individual machine differences, we do recommend turning on auto-sync.
+In fact, auto-sync is automatically enabled for auto-calibration.
 
 ##### JSON Output
 You can customize JSON output:

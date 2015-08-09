@@ -28,7 +28,7 @@ FireStep MTO_FPD provides several different ways of navigating Cartesian space:
 * **XY polar coordinates with respect to X0Y0** supports rotational commands that exploit FPD rotational symmetry (e.g., hex calibration probe). Polar coordinates are in millimeters from X0Y0 at a counter-clockwise angle measured in degrees from the x-axis.
 * **z-bed relative coordinates** simplify positioning with respect to a bed that isn't perfectly level (they never are). FPD auto-calibration can detect sub-millimeter deviations at 100mm from the origin, so z-bed positioning can simplify applications requiring accurate movement to workpieces on the bed.
 
-### Delta Dimensions
+### General: `dim` Delta Dimensions
 The rotational delta kinematic model uses the `dim` command to
 get/set machine dimensions. The default is for FirePick Delta:
 

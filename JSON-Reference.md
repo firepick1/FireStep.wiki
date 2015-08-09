@@ -117,6 +117,7 @@ secondary attribute groups. The top-level primary attributes are:
  Axis	| b	| B-axis
  Axis	| c	| C-axis
  General | cmt	| Comment
+ General | dim	| Machine Dimensions ([[MTO_FPD]] only)
  General | dpy	| Display Configuration
  General | eep	| read/write EEPROM
  General | io	| read/write pin

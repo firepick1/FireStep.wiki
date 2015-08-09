@@ -5,16 +5,28 @@ machine having default dimensions for FirePick Delta.
 
 ### Cartesian coordinates
 The MTO_FPD machine topology uses the Cartesian coordinate system for positioning.
-The MTO_FPD origin is in the X0Y0 center of the machine with Z0
-being the effector position when the pulley
-arms are horizontal. 
+Because FPD has rotational symmetry about its central vertical
+axis, it is natural and convenoient to use that central vertical
+axis as the origin for X and Y coordinates. In other words, at X0Y0,
+FPD will be centered, with all three arms at the same angle.
 
-The MTO_FPD primary motion area lies below the origin as Z decreases
-from Z0 to a minimum of about Z-111.6. 
-The XY range varies with Z and will shrink to zero with at the
-minimum Z. For this reason, we will often position the workbed
-above the minimum Z to increase the XY range to accommodate
-large workpieces.
+FPD movement is mechanically constrained by its arms and those movement 
+constraints are quite complex. But essentially, XY movement is most
+free in the middle of the Z range. At both the top and bottom of the
+Z-range, FPD cannot move in the XY direction. For this reason, it is
+convenient to have the Z-origin be somewhere in the middle of the
+movement range, where XY movement is relatively free. 
+Specificalliy, when FPD arms are horizontal, Z is zero. Z increases
+as the arms go up and goes negative as the effector descends to the
+bed.
+
+### Navigation
+FireStep MTO_FPD provides several different ways of navigating Cartesian space:
+
+* **absolute Cartesian xyz positioning with respect to X0Y0Z0** is the most general and frequently used navigation.
+* **relative Cartesian xyz positioning with respect to current position** supports the creation of command sequences that can be executed at any position in Cartesian space.
+* **XY polar coordinates with respect to X0Y0** supports rotational commands that exploit FPD rotational symmetry (e.g., hex calibration probe). Polar coordinates are in millimeters from X0Y0 at a counter-clockwise angle measured in degrees from the x-axis.
+* **z-bed relative coordinates** simplify positioning with respect to a bed that isn't perfectly level (they never are). FPD auto-calibration can detect sub-millimeter deviations at 100mm from the origin, so z-bed positioning can simplify applications requiring accurate movement to workpieces on the bed.
 
 ### Delta Dimensions
 The rotational delta kinematic model uses the `dim` command to
@@ -26,16 +38,16 @@ get/set machine dimensions. The default is for FirePick Delta:
 
  Attribute	| 	:pencil2:	| Default	| Description
  :---:	| :---:	| :---:	| :---
- re | :pencil2: | 270 | length of effector arms (mm)
- rf | :pencil2: | 90 | length of base pulley arms (mm)
+ bx | :pencil2: | 0 | bed Z-plane x scale (i.e., z = bx*x + by*y + bz)
+ by | :pencil2: | 0 | bed Z-plane y scale (i.e., z = bx*x + by*y + bz)
+ bz | :pencil2: | 0 | bed Z-plane z offset (i.e., z = bx*x + by*y + bz)
  e | :pencil2: | 131.636 | effector equilateral triangle side (mm)
  f | :pencil2: | 190.526 | base equilateral triangle side (mm)
  gr | :pencil2: | 150/16 | gear ratio of delta pulley to drive pulley 
- ha1 | :pencil2: | -52.33 | homing limit switch #1 angle (degrees)
- ha2 | :pencil2: | -52.33 | homing limit switch #2 angle (degrees)
- ha3 | :pencil2: | -52.33 | homing limit switch #3 angle (degrees)
+ ha | :pencil2: | -67.2 | homing angle to limit switch (clockwise degrees from horizontal)
  mi | :pencil2: | 16 | number of microsteps in one stepper step 
- pd	| --	| --	| JSON array z-probe data archive 
+ re | :pencil2: | 270 | length of effector arms (mm)
+ rf | :pencil2: | 90 | length of base pulley arms (mm)
  st | :pencil2: | 200 | number of stepper full steps in one revolution 
 
 ### General:`mpo` Motor Position
@@ -99,6 +111,44 @@ to Z-10 (i.e., 10mm below origin) at the current XY.
 {"movz":-10}
 ```
 
+### Motion:`mrk` Mark Position 
+FireStep has 9 marking registers (m1-m9) for storing coordinate data.
+The `mrk` command lets you read/edit marking registers.
+For example, you can save the current Cartesian position in
+marking registers m1, m2, m3:
+
+```JSON
+{"mrkwp":1}
+```
+
+Later, you can return to the saved waypoint:
+
+```JSON
+{"movwp":1}
+```
+
+You can also refer to a single marked coordinate. Here we move
+to the marked z-coordinate of waypoint #1:
+
+```JSON
+{"mov":{"x":100, "y":200, "zm":3}
+
+ Attribute	| 	:pencil2:	| Default	| Description
+ :---:	| :---:	| :---:	| :---
+	m1	| :pencil2:	| 0	| get/set marking register 1
+	m2	| :pencil2:	| 0	| get/set marking register 2
+	m3	| :pencil2:	| 0	| get/set marking register 3
+	m4	| :pencil2:	| 0	| get/set marking register 4
+	m5	| :pencil2:	| 0	| get/set marking register 5
+	m6	| :pencil2:	| 0	| get/set marking register 6
+	m7	| :pencil2:	| 0	| get/set marking register 7
+	m9	| :pencil2:	| 0	| get/set marking register 8
+	m9	| :pencil2:	| 0	| get/set marking register 9
+	ax	| :pencil2:	| --	| save Cartesian axis x in specified marking register
+	ay	| :pencil2:	| --	| save Cartesian axis y in specified marking register
+	az	| :pencil2:	| --	| save Cartesian axis z in specified marking register
+	wp	| :pencil2:	| --	| save Cartesian xyz starting with specified marking register
+
 ### Motion:`prb` Probe To Position
 FireStep can probe from the current position to a designated
 position, stopping when the limit switch on the specified
@@ -154,7 +204,7 @@ Here we move to X55Y22 and probe three times using the short form of the command
 ##### Probe Data Archive
 It's often useful to refer to prior probe data. For example, if we
 z-probe a 9-point rectangular grid, we typically want random access to
-the probe data. The `prbpd` attribute returns a JSON array of archived
+the probe data. The `prbd` command returns a JSON array of archived
 z-probes, listed from most recent to oldest. Z-probe data archival
 is automatic. In fact, FireStep calibration commands rely
 on the archived probe data, so you can decouple probe data acquisition 

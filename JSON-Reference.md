@@ -116,16 +116,22 @@ secondary attribute groups. The top-level primary attributes are:
  Axis	| a	| A-axis
  Axis	| b	| B-axis
  Axis	| c	| C-axis
+ General | cmt	| Comment
  General | dpy	| Display Configuration
- General	| eep	| read/write EEPROM
- General	| io	| read/write pin
- General	| mpo	| Motor Position
- General	| sys	| System Configuration
- General	| tst	| Test and Calibrate
+ General | eep	| read/write EEPROM
+ General | io	| read/write pin
+ General | idl	| delay milliseconds
+ General | mpo	| Motor Position
+ General | msg	| Serial.println(text) 
+ General | sys	| System Configuration
+ General | tst	| Test and Calibrate
+ Motion	| cal	| Calibrate ([[MTO_FPD]] only)
  Motion	| dvs	| Delta-V Stroke
  Motion	| hom	| Home
  Motion	| mov	| Move To Position
+ Motion	| mrk	| Mark Position ([[MTO_FPD]] only)
  Motion	| prb	| Probe To Position
+ Motion	| prbd	| Return Probe Data ([[MTO_FPD]] only)
 
 For example, the `sys` primary attribute can be used to show system configuration:
 

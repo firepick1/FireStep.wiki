@@ -52,7 +52,7 @@ get/set machine dimensions. The default is for FirePick Delta:
 
 ### General:`mpo` Motor Position
 The MPO_FPD machine topology extends the `mpo` motor position command
-with attributes for cartesian coordinates:
+with attributes for Cartesian coordinates:
 
 ```JSON
 {"mpo":""}
@@ -84,18 +84,22 @@ be used to specify single moves easily.
 	2	| :pencil2:	| current	| RESERVED
 	3	| :pencil2:	| current	| RESERVED
 	4	| :pencil2:	| current	| motor 4 position (pulses)
-	x	| :pencil2:	| current	| X-axis absolute cartesian position 
-	y	| :pencil2:	| current	| Y-axis absolute cartesian position
-	z	| :pencil2:	| current	| Z-axis absolute cartesian position 
+	x	| :pencil2:	| current	| X-axis absolute Cartesian position 
+	y	| :pencil2:	| current	| Y-axis absolute Cartesian position
+	z	| :pencil2:	| current	| Z-axis absolute Cartesian position 
 	a	| :pencil2:	| current	| A-axis position (must be mapped to a motor)
 	b	| :pencil2:	| current	| B-axis position (must be mapped to a motor)
 	c	| :pencil2:	| current	| C-axis position (must be mapped to a motor)
 	lp	| --	| :arrow_right:	| number of loop() calls (for calculating pulses/loop)
 	mv	| :pencil2:	| sysmv	| maximum velocity (pulses/second)
 	pp	| --	| :arrow_right:	| peak rate (pulses/second)
-	rx	| :pencil2:	| --	| X-axis relative cartesian position 
-	ry	| :pencil2:	| --	| Y-axis relative cartesian position 
-	rz	| :pencil2:	| --	| Z-axis relative cartesian position 
+	zb	| :pencil2: | --	| Move to z-axis relative to bed plane 
+	xm	| :pencil2:	| --	| X-axis move to given marking register
+	ym	| :pencil2:	| --	| Y-axis move to given marking register
+	zm	| :pencil2:	| --	| Z-axis move to given marking register
+	xr	| :pencil2:	| --	| X-axis relative Cartesian position 
+	yr	| :pencil2:	| --	| Y-axis relative Cartesian position 
+	zr	| :pencil2:	| --	| Z-axis relative Cartesian position 
 	sg	| :pencil2:	| 0	| number of segments in path (0:auto)
 	ts	| --	| :arrow_right:	| actual stroke traversal time (seconds)
 	tp	| --	| :arrow_right:	| planned stroke traversal time (seconds)
@@ -201,7 +205,7 @@ Here we move to X55Y22 and probe three times using the short form of the command
 {"prb":""}
 ```
 
-##### Probe Data Archive
+##### Motion: `prbd` Probe Data Archive
 It's often useful to refer to prior probe data. For example, if we
 z-probe a 9-point rectangular grid, we typically want random access to
 the probe data. The `prbd` command returns a JSON array of archived

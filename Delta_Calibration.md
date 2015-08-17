@@ -100,12 +100,12 @@ the ZBE at 50 mm from the X0Y0 origin for different types of dimensional error.
 We use the Z-probe to measure ZBE by gathering data from a "hex-probe" data set of 8 data points:
 
  1. X0Y0 center z-probe 
- 1. z-probe at 50 mm, 0degrees from x-axis
- 1. z-probe at 50 mm, 60degrees from x-axis
- 1. z-probe at 50 mm, 120degrees from x-axis
- 1. z-probe at 50 mm, 180degrees from x-axis
- 1. z-probe at 50 mm, 240degrees from x-axis
- 1. z-probe at 50 mm, 300degrees from x-axis
+ 1. z-probe at 50 mm, 0-degrees from x-axis
+ 1. z-probe at 50 mm, 60-degrees from x-axis
+ 1. z-probe at 50 mm, 120-degrees from x-axis
+ 1. z-probe at 50 mm, 180-degrees from x-axis
+ 1. z-probe at 50 mm, 240-degrees from x-axis
+ 1. z-probe at 50 mm, 300-degrees from x-axis
  1. X0Y0 center z-probe 
 
 Typical Z-probes can easily measure 0.050 mm of ZBE.

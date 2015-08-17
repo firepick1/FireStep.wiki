@@ -71,6 +71,21 @@ with attributes for Cartesian coordinates:
 As with the standard `mpo` command, setting a value does not
 actually move
 
+### Motion:`cal` Calibrate Delta Dimension
+This is a calibration command summary. For more detailed information, 
+see [[Delta Calibration]]
+
+ Attribute	| 	:pencil2:	| Default	| Description
+ :---:	| :---:	| :---:	| :---
+	bx | :pencil2: | :arrow_right: | Use Z-probe to calibrate bed Z-plane and return x scale 
+	by | :pencil2: | :arrow_right: | Use Z-probe to calibrate bed Z-plane and return y scale
+	bz | :pencil2: | :arrow_right: | Use Z-probe to calibrate bed Z-plane and return z offset
+	gr1	| :pencil2:	| 90	| Calibrate arm 1 gear ratio from given angle in degrees
+	gr2	| :pencil2:	| 90	| Calibrate arm 2 gear ratio from given angle in degrees
+	gr3	| :pencil2:	| 90	| Calibrate arm 3 gear ratio from given angle in degrees
+
+* :arrow_right: *output value only*
+
 ### Motion:`mov` Move To Position
 FireStep supports simple direct motion via the `mov`
 request, which can be used for positioning to a specified

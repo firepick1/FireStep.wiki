@@ -148,6 +148,9 @@ to the marked z-coordinate of waypoint #1:
 	m7	| :pencil2:	| 0	| get/set marking register 7
 	m9	| :pencil2:	| 0	| get/set marking register 8
 	m9	| :pencil2:	| 0	| get/set marking register 9
+	a1	| :pencil2:	| --	| save axis 1 stepper coordinate in specified marking register
+	a2	| :pencil2:	| --	| save axis 2 stepper coordinate in specified marking register
+	a3	| :pencil2:	| --	| save axis 3 stepper coordinate in specified marking register
 	ax	| :pencil2:	| --	| save Cartesian axis x in specified marking register
 	ay	| :pencil2:	| --	| save Cartesian axis y in specified marking register
 	az	| :pencil2:	| --	| save Cartesian axis z in specified marking register

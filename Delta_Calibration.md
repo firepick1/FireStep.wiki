@@ -7,6 +7,14 @@ from nominal design dimensions. It is therefore critical that
 you calibrate your machine for highest accuracy to account for
 these manufacturing variances.
 
+NOTE: FPD has rotational symmetry about the central X0Y0 axis, with
+arms positioned at even angles of 120-degrees from each other.
+It is tempting to assume that similar parts for the three axes are 
+identical. 
+However, ignoring inter-axis differences will definitely decrease
+the accuracy of your FPD. 3D-printed parts tend to vary in practice
+even when printed on the same printer from a common design.
+
 ### Definitions
 We define key terms and dimensions needed for calibration:
 
@@ -15,6 +23,10 @@ We define key terms and dimensions needed for calibration:
 * **arms level** refers to the arms in the 0-degree position with arm "elbows" in the base plane
 * **ball stud axis** the rotational axis common to a pair of ball studs
 * **base plane** refers to the horizontal plane defined by the three pulley axes
+* **bed plane** refers to horizontal Z-plane of the FPD work surface
+* **bx** bed plane X scale
+* **by** bed plane Y scale
+* **bz** bed plane Z offset
 * **delta dimension** refers to any of: f, e, rf, re, gear ratio, home angle, latch backoff
 * **effector plane** refers to the horizontal plane defined by the effector ball stud axes
 * **effector** refers to the triangular head attached to the bottom of the effector arms
@@ -24,11 +36,14 @@ We define key terms and dimensions needed for calibration:
 * **gear ratio** is the ratio of the pulley arm pitch length circumference to the stepper gear pitch length circumference.
 * **home angle** the negative angle above the base plane at which arm motion stops at the limit switch
 * **latch backoff** is the microstep distance to "back off" after tripping the optical limit switch. Latch backoff is used to comopensate for individual differences in arm home angle and is used to equalize the three arm home angles.
+* **microsteps** pulses per stepper step (typically power of 2)
 * **pulley** refers to the sliced drive pulley driven by the GT2 belt
 * **pulley arm** refers to the upper arm attached to the drive pulley
 * **pulley arm axis** refers to the pulley arm rotation axis, which is always in the base plane
 * **re** effector arm length in mm between top and bottom ball stud axes
 * **rf** pulley arm length in mm between ball stud axis and pulley arm axis
+* **steps360** stepper steps per revolution
+* **Z-plane** a horizontal plane parallel to the base plane or the bed plane (note that the base/bed planes are ideally parallel but almost never parallel in reality)
 
 ### Nominal Dimensions
 The standard FPD dimensions are:
@@ -59,8 +74,10 @@ curved Z movement on the actual machine. ZBE vanishes at the X0Y0 origin and inc
 from the X0Y0 origin, resulting in "bowl-shaped error". ZBE can be upwards or downwards facing
 according to the type of error.
 
-Since all delta dimensions contribute to ZBE, it is not possible to eliminate ZBE with a single
-measurement. However, ZBE is most sensitive home angle errors. Here is a table that compares
+We can eliminate a great part of ZBE by adjusting the home angle. However,
+since all delta dimensions contribute to ZBE, it is not possible to eliminate ZBE with a single
+measurement. 
+Here is a table that compares
 the ZBE at 50 mm from the X0Y0 origin for different types of dimensional error.
 
 ##### ZBE at 50mm from X0Y0
@@ -87,3 +104,96 @@ the ZBE at 50 mm from the X0Y0 origin for different types of dimensional error.
  1. X0Y0 center z-probe 
 
 Typical Z-probes can easily measure 0.050mm of ZBE.
+
+### Calibration: Home Angle Auto-Calibration (HAAC)
+PREREQUISITES: an FPD with completed [[Stepper Calibration]]
+
+The quickest (and sloppiest) way to calibrate your machine is to rely entirely 
+on the Z-probe Home Angle Auto-Calibration (HAAC):
+
+```JSON
+{"pgmx":"cal-home"}
+```
+
+Z-probe home angle auto-calibration assumes a mostly perfect FPD and
+will only measure and calibrate the following with a set of z-probes.
+
+* home angle
+* bx
+* by
+* bz
+
+HAAC is useful if you're in a hurry and don't need XY accuracy.
+A HAAC calibrated machine is typically accurate only in the Z
+direction but will have low ZBE. It basically gives you a robot
+micrometer.
+
+For greater accuracy, we'll need to calibrate each of the three
+individual delta axes.  
+
+### Calibration: Delta Axis Calibration (DAC)
+PREREQUISITE: HAAC or manually specified home angle (i.e., **dimha**)
+
+Perform Delta Axis Calibration (DAC) on each of the three delta axes
+to determine:
+
+* delta axis latch backoff
+* delta axis gear ratio
+
+##### Step 1. Remove effector arms and home FPD
+Remove the effector arms so that the pulley arms can move freely
+for calibration. DAC does not use the effector or Z-probe.
+With effector arms removed, home the pulley arms so that they are roughly level:
+
+```JSON
+{"hom":""}
+```
+
+#####
+Jog the pulley arm up/down till the pulley arm is perfectly level.
+For example, the following command jogs the delta axis to 0.5
+degrees below the base plane.
+
+ Delta Axis 1	| Delta Axis 2 | Delta Axis 3
+ :---:	| :---:	| :---:	
+ `{"mova1":0.5}` | `{"mova2":0.5}` | `{"mova3":0.5}`
+
+Measuring arm levelness can be as sophisticated as you want. You can
+also just use a piece of 
+[dental floss](https://github.com/firepick1/FireStep/wiki/dental-floss.jpg)
+
+Now calibrate the first delta axis latch backoff:
+
+```JSON
+{"cala1":0}
+```
+
+Now move the pulley arm to its lowest position at 90 degrees from 
+the base plane:
+
+```JSON
+{"mova1":90}
+```
+
+Jog the pulley arm till the arm is perfectly vertical. For example,
+the following command jogs the first delta axis to 0.5 degrees
+shy of 90 degrees:
+
+```JSON
+{"mova1":89.5}
+```
+
+Measure the arm vertical alignment with your method of choice. 
+Or you can use a dental floss plumb bob.
+
+When you are satisfied with arm verticality,
+calibrate the first delta axis gear ratio:
+
+```JSON
+{"cala1":90}
+```
+
+Repeat with the other two delta pulley arms and you're done with DAC.
+A DAC-calibrated FPD is generally useful but may require additional
+calibration using the FPD effector camera, which is out-of-scope
+for this FireStep document.

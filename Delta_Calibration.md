@@ -64,11 +64,16 @@ Digitization error is caused by using a digital specification for an analog coor
 Stepper motors can only have discrete positions measured in microstep pulses.
 Given any stepper position, we can compute a precise machine position;
 however, we cannot make the machine move to arbitrary positions. FPD digitization error
-is typically on the order of ~0.005mm for a 16-microstep FPD using
+is typically on the order of ~0.005 mm for a 16-microstep FPD using
 200-steps/revolution steppers.
 
+You cannot eliminate digitization error, but you should expect it
+as you analyze calibration results. In particular, if a number seems
+off by 0.005, perhaps it's just digitization error and therefore
+ignorable.
+
 ### Z-Bowl Error (ZBE)
-Z-Bowl Error (ZBE) happens when the delta model dimensions do not reflect actual machine dimensions.
+Z-Bowl Error (ZBE) happens when the delta model dimensions do not match actual machine dimensions.
 When delta model/machine dimensions differ, a planned linear movement in a Z-plane will result in a
 curved Z movement on the actual machine. ZBE vanishes at the X0Y0 origin and increases with distance away
 from the X0Y0 origin, resulting in "bowl-shaped error". ZBE can be upwards or downwards facing
@@ -91,8 +96,8 @@ the ZBE at 50 mm from the X0Y0 origin for different types of dimensional error.
  e | -0.042 | 0.032 | effector triangle side
  rf | 0.021 | -0.033 | pulley arm length
 
- ##### Measuring ZBE
- We use the Z-probe to measure ZBE by gathering data from a "hex-probe" data set of 8 data points:
+##### Measuring ZBE
+We use the Z-probe to measure ZBE by gathering data from a "hex-probe" data set of 8 data points:
 
  1. X0Y0 center z-probe 
  1. z-probe at 50 mm, 0degrees from x-axis
@@ -103,7 +108,7 @@ the ZBE at 50 mm from the X0Y0 origin for different types of dimensional error.
  1. z-probe at 50 mm, 300degrees from x-axis
  1. X0Y0 center z-probe 
 
-Typical Z-probes can easily measure 0.050mm of ZBE.
+Typical Z-probes can easily measure 0.050 mm of ZBE.
 
 ### Calibration: Home Angle Auto-Calibration (HAAC)
 PREREQUISITES: an FPD with completed [[Stepper Calibration]]
@@ -149,7 +154,10 @@ With effector arms removed, home the pulley arms so that they are roughly level:
 {"hom":""}
 ```
 
-#####
+Complete all the following steps for each delta axis before proceeding
+to the next delta axis.
+
+##### Step 2. Calibrate latch backoff
 Jog the pulley arm up/down till the pulley arm is perfectly level.
 For example, the following command jogs the delta axis to 0.5
 degrees below the base plane.
@@ -162,26 +170,28 @@ Measuring arm levelness can be as sophisticated as you want. You can
 also just use a piece of 
 [dental floss](https://github.com/firepick1/FireStep/wiki/dental-floss.jpg)
 
-Now calibrate the first delta axis latch backoff:
+Now calibrate the delta axis latch backoff:
 
-```JSON
-{"cala1":0}
-```
+ Delta Axis 1	| Delta Axis 2 | Delta Axis 3
+ :---:	| :---:	| :---:	
+ `{"cala1":0}` | `{"cala2":0}` | `{"cala3":0}`
 
-Now move the pulley arm to its lowest position at 90 degrees from 
+##### Step 3. Calibrate axis gear ratio
+Move the pulley arm to its lowest position at 90 degrees from 
 the base plane:
 
-```JSON
-{"mova1":90}
-```
+ Delta Axis 1	| Delta Axis 2 | Delta Axis 3
+ :---:	| :---:	| :---:	
+ `{"mova1":90}` | `{"mova2":90}` | `{"mova3":90}`
+
 
 Jog the pulley arm till the arm is perfectly vertical. For example,
-the following command jogs the first delta axis to 0.5 degrees
+the following command jogs the delta axis to 0.5 degrees
 shy of 90 degrees:
 
-```JSON
-{"mova1":89.5}
-```
+ Delta Axis 1	| Delta Axis 2 | Delta Axis 3
+ :---:	| :---:	| :---:	
+ `{"mova1":89.5}` | `{"mova2":89.5}` | `{"mova3":89.5}`
 
 Measure the arm vertical alignment with your method of choice. 
 Or you can use a dental floss plumb bob.
@@ -189,11 +199,12 @@ Or you can use a dental floss plumb bob.
 When you are satisfied with arm verticality,
 calibrate the first delta axis gear ratio:
 
-```JSON
-{"cala1":90}
-```
+ Delta Axis 1	| Delta Axis 2 | Delta Axis 3
+ :---:	| :---:	| :---:	
+ `{"cala1":90}` | `{"cala2":90}` | `{"cala3":90}`
 
-Repeat with the other two delta pulley arms and you're done with DAC.
+Repeat with the other two delta pulley arms and you're done with DAC!
+
 A DAC-calibrated FPD is generally useful but may require additional
 calibration using the FPD effector camera, which is out-of-scope
 for this FireStep document.

@@ -159,7 +159,7 @@ to the next delta axis.
 
 ##### Step 2. Calibrate latch backoff
 Jog the pulley arm up/down till the pulley arm is perfectly level.
-For example, the following command jogs the delta axis to 0.5
+For example, the following command jogs the current delta axis to 0.5
 degrees below the base plane.
 
  Delta Axis 1	| Delta Axis 2 | Delta Axis 3
@@ -170,7 +170,7 @@ Measuring arm levelness can be as sophisticated as you want. You can
 also just use a piece of 
 [dental floss](https://github.com/firepick1/FireStep/wiki/dental-floss.jpg)
 
-Now calibrate the delta axis latch backoff:
+Now calibrate the current delta axis latch backoff:
 
  Delta Axis 1	| Delta Axis 2 | Delta Axis 3
  :---:	| :---:	| :---:	
@@ -184,9 +184,8 @@ the base plane:
  :---:	| :---:	| :---:	
  `{"mova1":90}` | `{"mova2":90}` | `{"mova3":90}`
 
-
 Jog the pulley arm till the arm is perfectly vertical. For example,
-the following command jogs the delta axis to 0.5 degrees
+the following command jogs the current delta axis to 0.5 degrees
 shy of 90 degrees:
 
  Delta Axis 1	| Delta Axis 2 | Delta Axis 3
@@ -197,7 +196,7 @@ Measure the arm vertical alignment with your method of choice.
 Or you can use a dental floss plumb bob.
 
 When you are satisfied with arm verticality,
-calibrate the first delta axis gear ratio:
+calibrate the current delta axis gear ratio:
 
  Delta Axis 1	| Delta Axis 2 | Delta Axis 3
  :---:	| :---:	| :---:	

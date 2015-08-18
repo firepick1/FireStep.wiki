@@ -108,6 +108,9 @@ be used to specify single moves easily.
 	lp	| --	| :arrow_right:	| number of loop() calls (for calculating pulses/loop)
 	mv	| :pencil2:	| sysmv	| maximum velocity (pulses/second)
 	pp	| --	| :arrow_right:	| peak rate (pulses/second)
+	a1	| :pencil2: | --	| Move delta axis 1 to given angle from base plane
+	a2	| :pencil2: | --	| Move delta axis 2 to given angle from base plane
+	a3	| :pencil2: | --	| Move delta axis 3 to given angle from base plane
 	zb	| :pencil2: | --	| Move to z-axis relative to bed plane 
 	xm	| :pencil2:	| --	| X-axis move to given marking register
 	ym	| :pencil2:	| --	| Y-axis move to given marking register

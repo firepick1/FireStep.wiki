@@ -200,7 +200,7 @@ calibrate the current delta axis gear ratio:
 
  Delta Axis 1	| Delta Axis 2 | Delta Axis 3
  :---:	| :---:	| :---:	
- `{"cala1":90}` | `{"cala2":90}` | `{"cala3":90}`
+ `{"calgr1":90}` | `{"calgr2":90}` | `{"calgr3":90}`
 
 Repeat with the other two delta pulley arms and you're done with DAC!
 

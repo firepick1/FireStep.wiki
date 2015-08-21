@@ -1,0 +1,87 @@
+### Latch Backoff Calibration
+*Latch Backoff* refers to the reversed movement executed after a limit switch (i.e., "latch")
+is tripped. Latch backoff provides a safety margin to prevent unwanted limit switch triggering
+on high speed moves or loss of steps during jerky motion. In FirePick Delta (FPD), the latch backoff
+is also used to equalize the manufacturing or assembly variances that would cause the
+axis limit switches to trip at different angles.
+
+If your machine is perfectly proportioned, you can set the latch backoff for all axes with 
+a single command. Here we set the latch backoff to the default value:
+
+```JSON
+{"syslb":200}
+```
+
+It is likely that you will need to set the latch backoff for an individual axis. Here we
+set the x-stepper latch backoff. On FirePick Delta, this would lower the first stepper
+by 40 steps when homed:
+
+```JSON
+{"xlb":240}
+```
+
+### MTO_FPD Calibration
+Latch backoff calibration evens out the three FPD primary axes so that they are at the
+same angle when positioned to the same stepper coordinate.
+
+##### Step 1. Level your FPD and disconnect the effector arms
+Level your FPD by adjusting its feet (paper shims or modeling clay both work)
+in both X and Y directions.
+
+Disconnect the effector arms to get them out of the way.
+
+##### Step 2. Position each FPD primary axis to the same angle
+There are various ways to position an FPD primary axis to a known angle. 
+For example, it's really easy to point the arms straight down (i.e., 90 degrees)
+and use a plumb bob to measure the angle. 
+First move the stepper axis to about 90 degrees:
+
+```JSON
+{"mova1":90}
+```
+
+If the FPD arm isn't pointing directly down at 90 degrees, just move it to a different
+angle till it is pointing exactly down. The actual angle is irrelevant, all that matters
+is that all arms are pointing exacdtly down.
+
+Repeat with the next two axes:
+
+```JSON
+{"mova2":90}
+{"mova3":90}
+```
+##### Step 3. Set individual axis latch backoff
+With the arms now at the same angle, print out their stepper coordinates:
+
+```JSON
+{"xpo":"", "ypo":"", "zpo":""}
+```
+
+You will get something like this:
+
+```JSON
+{"s":0, "r":{"xpo":7491,"ypo":7583,"zpo":7491},"t":0.000}
+```
+
+Here we see that the x-arm and z-arm are already at the same position, but the
+y-arm is positioned 42 steps more than the other two. To address this,
+we simply take the excess and add it to the latch backoff for that axis.
+Since the default latch backoff is 200, we need to set the y-arm latch
+backoff to 242:
+
+```JSON
+{"ylb":242}
+```
+
+##### Step 4. Save your configuration
+Toggle the auto-sync flag to save your configuration.
+
+```JSON
+{"sysas":true}
+{"sysas":false}
+```
+
+Your machine should now have its arms pointing at the same angle for any
+position along the Z-axis.
+
+

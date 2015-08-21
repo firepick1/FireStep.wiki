@@ -33,14 +33,16 @@ Disconnect the effector arms to get them out of the way.
 ##### Step 2. Position each FPD primary axis to the same angle
 There are various ways to position an FPD primary axis to a known angle. 
 For example, it's really easy to point the arms straight down (i.e., 90 degrees)
-and use a plumb bob to measure the angle. 
+and use a plumb bob to measure the angle. You can also use 
+[3DLC1043 angle calibration tool](https://github.com/firepick1/FPD-LooseCanon/wiki/3DLC1043)
+
 First move the stepper axis to about 90 degrees:
 
 ```JSON
 {"mova1":90}
 ```
 
-If the FPD arm isn't pointing directly down at 90 degrees, just move it to a different
+If the FPD arm isn't pointing directly down at 90 degrees, just move the arm to a different
 angle till it is pointing exactly down. The actual angle is irrelevant, all that matters
 is that all arms are pointing exacdtly down.
 
@@ -50,6 +52,7 @@ Repeat with the next two axes:
 {"mova2":90}
 {"mova3":90}
 ```
+
 ##### Step 3. Set individual axis latch backoff
 With the arms now at the same angle, print out their stepper coordinates:
 
@@ -84,4 +87,6 @@ Toggle the auto-sync flag to save your configuration.
 Your machine should now have its arms pointing at the same angle for any
 position along the Z-axis.
 
+### See Also
 
+* [[Delta Calibration]]

@@ -88,30 +88,7 @@ vision-based calibration.
 
 ##### Step 1. [Calibrate steppers](Stepper Calibration)
 
-##### Step 2. Initialize machine dimensions
-Configure FireStep to run with a FirePick Delta topology:
-
-```JSON
-{"systo":1}
-```
-
-Initialize all dimensions to FPD defaults:
-
-```JSON
-{"pgmx":"dim-fpd"}
-```
-
-If your machine has custom dimensions, configure them in FireStep now.
-See [[MTO_FPD]] for information on setting the particular dimension
-that differes. For example, if your pulley arms are longer, you
-would use "dimrf".
-
-Save your configuration to EEPROM:
-
-```JSON
-{"sysas":true}
-{"sysas":false}
-```
+##### Step 2. [Configure MTO-FPD](Configure MTO-FPD)
 
 ##### Step 3. [Calibrate latch backoff](Latch Backoff)
 

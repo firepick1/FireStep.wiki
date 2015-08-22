@@ -4,6 +4,10 @@ introduces non-linearity. Consider the following diagram
 showing the critical point C at which the non-linearity begins.
 The distance CP is the linear distance a full-circle delta pulley
 would need to turn to position the arm at angle MP.
+Notice that DP and DQ have different lengths. We define the
+Sliced Pulley Error (SPE) as the difference, DQ-DP, between
+the sliced pulley delta and cicular pulley delta traversals
+for the angle MP.
 
 
 <a href=SPE.png><img src=SPE.png></a>
@@ -15,4 +19,5 @@ would need to turn to position the arm at angle MP.
  CP | Vector | Full-circle delta travel distance
  DC-DQ | Vector | Sliced pully travel distance
  MS | Vector | Distance between drive gear and arm pulley
+ DQ-DP | Distance | Sliced Pulley Error (SPE)
 

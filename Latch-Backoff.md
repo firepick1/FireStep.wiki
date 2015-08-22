@@ -76,7 +76,22 @@ backoff to 242:
 {"ylb":242}
 ```
 
-##### Step 4. Save your configuration
+Test your latch backoff settings by homing the machine:
+
+```JSON
+{"hom":""}
+```
+
+##### Step 4. Set autoHome and save your configuration
+Enabling *autoHome on startup* is an important safety step that ensures
+your machine knows its own position on startup. Sometimes you will want
+to disable autoHome especially when debugging a startup problem. However
+we have just tested homing, so this should be safe:
+
+```JSON
+{"sysah":true}
+```
+
 Toggle the auto-sync flag to save your configuration.
 
 ```JSON

@@ -21,3 +21,16 @@ for the angle MP.
  MS | Vector | Distance between drive gear and arm pulley
  DQ-DP | Distance | Sliced Pulley Error (SPE)
 
+ ### Critical angle MC
+ The critical angle is related to the 
+ [pulley angle](https://en.wikipedia.org/wiki/Belt_problem).
+
+ ```Text
+ CriticalAngle = 90 degrees - PulleyAngle/2
+ ```
+
+The *PulleyAngle* is computed as:
+
+ ```Text
+ PulleyAngle = 2 * arccos( (norm(MC)-norm(SD))/norm(MS) )
+ ```

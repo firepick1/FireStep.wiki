@@ -3,7 +3,7 @@ FirePick Delta has a sliced drive pulley that reduces arm/pulley
 collisions. The slice interrupts the pulley circumference and
 introduces non-linearity.
 
-<a href=PSE.png><img src=PSE.png></a>
+<a href=SPE.png><img src=SPE.png></a>
 
  Dimension | Type | Description
  :---: | :---: | :---:

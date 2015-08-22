@@ -1,7 +1,10 @@
-### Sliced Pulley Error
 FirePick Delta has a sliced drive pulley that reduces arm/pulley
 collisions. The slice interrupts the pulley circumference and
-introduces non-linearity.
+introduces non-linearity. Consider the following diagram
+showing the critical point C at which the non-linearity begins.
+The distance CP is the linear distance a full-circle delta pulley
+would need to turn to position the arm at angle MP.
+
 
 <a href=SPE.png><img src=SPE.png></a>
 
@@ -9,7 +12,7 @@ introduces non-linearity.
  :---: | :---: | :---:
  MC | Angle | Critical angle at which non-linearity starts
  DC | Vector | Distance between drive tangent and critical point
- CP | Vector | Standard delta travel distance
+ CP | Vector | Full-circle delta travel distance
  DC-DQ | Vector | Sliced pully travel distance
  MS | Vector | Distance between drive gear and arm pulley
 

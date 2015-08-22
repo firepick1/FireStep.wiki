@@ -86,8 +86,33 @@ FireStep calibration is based on automated Z-probing as well as
 manual measurement. FireStep calibration is a prerequisite to
 vision-based calibration.
 
-Follow these steps in order:
+##### Step 1. [Calibrate steppers](Stepper Calibration)
 
-1. [Calibrate steppers](Stepper Calibration)
-1. [Calibrate latch backoff](Latch Backoff)
-1. [Calibrate home/bed angle](Z Bowl Error)
+##### Step 2. Initialize machine dimensions
+Configure FireStep to run with a FirePick Delta topology:
+
+```JSON
+{"systo":1}
+```
+
+Initialize all dimensions to FPD defaults:
+
+```JSON
+{"pgmx":"dim-fpd"}
+```
+
+If your machine has custom dimensions, configure them in FireStep now.
+See [[MTO_FPD]] for information on setting the particular dimension
+that differes. For example, if your pulley arms are longer, you
+would use "dimrf".
+
+Save your configuration to EEPROM:
+
+```JSON
+{"sysas":true}
+{"sysas":false}
+```
+
+##### Step 3. [Calibrate latch backoff](Latch Backoff)
+
+##### Step 4. [Calibrate home/bed angle](Z Bowl Error)

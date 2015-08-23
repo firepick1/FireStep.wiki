@@ -30,7 +30,7 @@ for the angle MP.
  D | Point | Drive belt tangent point at critical angle
  P | Point | Circular pulley point corresponding to Q
  Q | Point | Sliced pulley point corresponding to P
- DQ-DP | Distance | Sliced Pulley Error (SPE)
+ SPE | Distance | norm(DQ) - norm(DP)
 
 ### Critical angle MC
 The critical angle is related to the 

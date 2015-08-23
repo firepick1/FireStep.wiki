@@ -16,7 +16,7 @@ If we travel a distance CP above the critical point, the belt
 will be at position P for circular pulley delta machines; 
 however, for sliced pulley arms, the belt will be at point Q.
 We therefore define the
-Sliced Pulley Error (SPE) as the difference, DQ-DP, between
+Sliced Pulley Error (SPE) as the difference, norm(DQ)-norm(DP), between
 the sliced pulley delta and circular pulley delta traversals
 for the angle MP.
 

@@ -45,3 +45,8 @@ The *PulleyAngle* is computed as:
 ```Text
 PulleyAngle = 2 * arccos( (norm(MC)-norm(SD))/norm(MS) )
 ```
+
+### FirePick Delta SPE
+For FirePick Delta, SPE becomes a factor when any arm rises above -13 degrees:
+
+<a href=SPE-vs-Arm-Degree.png><img src=SPE-vs-Arm-Degree.png></a>

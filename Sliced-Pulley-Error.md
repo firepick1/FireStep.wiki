@@ -25,13 +25,11 @@ for the angle MP.
  Dimension | Type | Description
  :---: | :---: | :---:
  MS | Vector | Distance between drive gear and arm pulley
- P | Point | Circular pulley point corresponding to Q
- C | Point | Sliced pulley point correspondig to P
- D | Point | Drive belt tangent point at critical angle
+ C | Point | Pulley arm critical point above which SPE is non-zero
  MC | Angle | Critical angle at which non-linearity starts
- CP | Vector | Full-circle delta travel distance into critical zone
- CQ | Arc | arc(CQ) = norm(CP)
- MP-MC | Angle | The travel angle into the critical zone
+ D | Point | Drive belt tangent point at critical angle
+ P | Point | Circular pulley point corresponding to Q
+ Q | Point | Sliced pulley point corresponding to P
  DQ-DP | Distance | Sliced Pulley Error (SPE)
 
 ### Critical angle MC

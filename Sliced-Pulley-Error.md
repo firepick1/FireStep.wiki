@@ -23,7 +23,7 @@ for the angle MP.
 <a href=SPE.png><img src=SPE.png></a>
 
  Dimension | Type | Description
- :---: | :---: | :---:
+ :---: | :---: | :---
  MS | Vector | Distance between drive gear and arm pulley
  C | Point | Pulley arm critical point above which SPE is non-zero
  MC | Angle | Critical angle at which non-linearity starts

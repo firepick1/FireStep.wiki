@@ -1,21 +1,31 @@
 FirePick Delta has a sliced drive pulley that reduces arm/pulley
 collisions. The slice interrupts the pulley circumference and
 introduces non-linearity. Consider the following diagram
-showing the critical point C at which the non-linearity begins.
-The distance CP is the linear distance a full-circle delta pulley
-would need to turn to position the arm at angle MP.
-Notice that DP and DQ have different lengths. We define the
+depicting the delta drive pulley and gear. The dotted circular
+outline represents a circular pulley arm. The sliced pulley
+is shown shaded red.
+
+The motion of a circular pulley arm and a sliced pulley arm
+are identical until the arm rises up to the *Critical Angle*,
+shown as the vector MC.
+The point C is the *critical point* at which we start noticing
+Sliced Pulley Error (SPE).
+
+SPE increases as the pulley arm continues up past the critical angle.
+If we travel a distance CP above the critical point, the belt
+will be at position P for circular pulley delta machines; 
+however, for sliced pulley arms, the belt will be at point Q.
+We therefore define the
 Sliced Pulley Error (SPE) as the difference, DQ-DP, between
 the sliced pulley delta and circular pulley delta traversals
 for the angle MP.
-
 
 <a href=SPE.png><img src=SPE.png></a>
 
  Dimension | Type | Description
  :---: | :---: | :---:
- P | Point | Belt position when point Q was at critical angle
- C | Point | Pulley arm belt tangent point at critical angle
+ P | Point | Circular pulley point corresponding to Q
+ C | Point | Sliced pulley point correspondig to P
  D | Point | Drive belt tangent point at critical angle
  MC | Angle | Critical angle at which non-linearity starts
  CP | Vector | Full-circle delta travel distance into critical zone

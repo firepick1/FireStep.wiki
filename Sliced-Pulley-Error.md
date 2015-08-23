@@ -24,6 +24,7 @@ for the angle MP.
 
  Dimension | Type | Description
  :---: | :---: | :---:
+ MS | Vector | Distance between drive gear and arm pulley
  P | Point | Circular pulley point corresponding to Q
  C | Point | Sliced pulley point correspondig to P
  D | Point | Drive belt tangent point at critical angle
@@ -32,12 +33,6 @@ for the angle MP.
  CQ | Arc | arc(CQ) = norm(CP)
  MP-MC | Angle | The travel angle into the critical zone
  DQ-DP | Distance | Sliced Pulley Error (SPE)
- DC | Vector | Distance between drive tangent and critical point
- DQ | Vector | Free belt remaining (sliced pulley delta)
- DP | Vector | Free belt remaining (circular pulley delta)
- DC-DQ | Vector | Sliced pully travel distance
- MS | Vector | Distance between drive gear and arm pulley
- SD | Vector | Drive pulley belt contact point (at critical angle)
 
 ### Critical angle MC
 The critical angle is related to the 

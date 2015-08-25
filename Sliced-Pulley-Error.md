@@ -49,10 +49,20 @@ PulleyAngle = 2 * arccos( (norm(MC)-norm(SD))/norm(MS) )
 ```
 
 ### FirePick Delta SPE
-For FirePick Delta, SPE becomes a factor when any arm rises above -13 degrees:
+For FirePick Delta, SPE becomes a factor when any arm rises above -51.6 degrees.
+This is a fairly extreme angle and is unlikely to affect normal FPD motion other
+than homing:
 
 <a href=SPE-vs-Arm-Degree.png><img src=SPE-vs-Arm-Degree.png></a>
 
-The chart also displays a good linear model for SPE as having a fixed slope
-of -0.144 mm/degree with a max SPE of 5 for FPD.
+The chart also displays a 
+[good linear model](https://docs.google.com/spreadsheets/d/1ywCKoTFZS-YHn5zQY-tF8E1h8OTNnAQ7H14ryTvfiF0/edit#gid=1688815350)
+for SPE as having a fixed slope
+of -0.165 mm/degree with a max SPE of 5.5 for FPD. Notice that the linear model
+works well up to an arm angle of 75 degrees for the default FPD dimensions.
+
+### See Also
+The following information will be especially useful to those of you customizing FPD.
+
+* [SPE calculation spreadsheet](https://docs.google.com/spreadsheets/d/1ywCKoTFZS-YHn5zQY-tF8E1h8OTNnAQ7H14ryTvfiF0/edit#gid=1688815350)
 

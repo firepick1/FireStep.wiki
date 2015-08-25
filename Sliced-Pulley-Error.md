@@ -3,13 +3,15 @@ collisions. The slice interrupts the pulley circumference and
 introduces non-linearity. Consider the following diagram
 depicting the delta drive pulley and gear. The dotted circular
 outline represents a circular pulley arm. The sliced pulley
-is shown shaded red.
+is shown shaded light orange.
 
 The motion of a circular pulley arm and a sliced pulley arm
 are identical until the arm rises up to the *Critical Angle*,
 shown as the vector MC.
 The point C is the *critical point* at which we start noticing
-Sliced Pulley Error (SPE).
+Sliced Pulley Error (SPE). Notice that the angle of the slice
+itself is irrelevant and that C is at the intersection of the
+slice chord and the pulley circle.
 
 SPE increases as the pulley arm continues up past the critical angle.
 If we travel a distance CP above the critical point, the belt

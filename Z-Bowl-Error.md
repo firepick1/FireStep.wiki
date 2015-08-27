@@ -93,13 +93,13 @@ ZBE home calibration starts out with the assumption that it is calibrating
 a Tin Whiskers beta kit and deduces the LooseCanon home angle from 
 the six calibration steps. In the chart below, *Home#1* refers to
 the initial calibration sequence that deduces the LooseCanon homing angle.
-The *Home#2" dataset refers to a second pass that simply repeats
-the calibration sequence. The two calibration passes converge to within
-2 microsteps of each other after the sixth calibration step.
+Dataset *Home#2* refers to a second pass that simply repeats
+the calibration sequence. It should converge to the same value
+as *Home#1*. The chart shows this convergence, and by the
+sixth calibration step, the two passes are within 2 microsteps of each
+other.
 
 <a href=auto-home.png><img src=auto-home.png></a>
-
-
 
 ### See Also
 

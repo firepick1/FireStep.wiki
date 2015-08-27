@@ -61,6 +61,64 @@ for SPE as having a fixed slope
 of -0.165 mm/degree with a max SPE of 5.5 for FPD. Notice that the linear model
 works well up to an arm angle of 75 degrees for the default FPD dimensions.
 
+##### `dimspa`: Arm Critical Angle
+The *Arm Critical Angle* is the arm angle at the critical point C.
+For [3DLC0002S](https://github.com/firepick1/FPD-LooseCanon/wiki/3DLC0002S),
+the Arm Critical Angle is:
+
+```JSON
+{"dimspa":-51.58135}
+```
+
+If you use a different pulley, you may need to use the 
+[SPE calculation spreadsheet](https://docs.google.com/spreadsheets/d/1ywCKoTFZS-YHn5zQY-tF8E1h8OTNnAQ7H14ryTvfiF0/edit#gid=1688815350)
+to recalculate this angle so that
+FireStep can model your machine accurately.  As far as I know, the Tin Whiskers 
+beta kit arms have the same critical angle.
+
+##### `dimspr`: SPE Ratio
+The *SPE Ratio* is dimensionless. FireStep uses SPE Ratio to calculate the change
+in pulse count or arm angle caused by SPE:
+
+```JSON
+{"dimspr":-0.16478}
+```
+
+The SPE Ratio is a function of:
+
+* **drive gear diameter** GT2 16-mm drive gear is default
+* **pulley radius to bearing surface** 47.5mm is the default. [See 3DLC0002S](https://github.com/firepick1/FPD-LooseCanon/wiki/3DLC0002S),
+* **arm position w/r to critical point (MC:Arm angle)** -24.17 degrees is the default. [See 3DLC0002S](https://github.com/firepick1/FPD-LooseCanon/wiki/3DLC0002S),
+* **stepper/pulley distance** 92.114mm is the default 
+* **drive plate thickness** affects stepper/pulley distance (6mm is assumed)
+* **belt type** drive belt dimensions are for [GT2 6mm belt](http://www.adafruit.com/products/1184) 
+
+If you customize any of the above components, you will need to recompute 
+or measure your new SPE Ratio.
+The 
+[SPE calculation spreadsheet](https://docs.google.com/spreadsheets/d/1ywCKoTFZS-YHn5zQY-tF8E1h8OTNnAQ7H14ryTvfiF0/edit#gid=1688815350)
+may help you recalculate the ratio. 
+
+You can also measure the new SPE Ratio. FireStep [auto-calibration](Z-bowl-error) requires an SPE Ratio,
+so you can use auto-calibration to measure the SPE Ratio. Simply adjust the SPE ratio
+until FPD arms are exactly level after auto calibration. The [dental floss method](dental-floss.jpg)
+can determine levelness with great accuracy. Once you have measured your own SPE Ratio,
+you can use [auto-calibration](Z-bowl-error) any time you want.
+
+You can also just set the SPE Ratio to zero and
+calibrate FPD manually.
+
+### See Also
+The following information will be especially useful to those of you customizing FPD.
+
+* [SPE calculation spreadsheet](https://docs.google.com/spreadsheets/d/1ywCKoTFZS-YHn5zQY-tF8E1h8OTNnAQ7H14ryTvfiF0/edit#gid=1688815350)
+
+* stepper/pulley distance
+* belt pitch
+
+If you customize your FPD drive components 
+[SPE calculation spreadsheet](https://docs.google.com/spreadsheets/d/1ywCKoTFZS-YHn5zQY-tF8E1h8OTNnAQ7H14ryTvfiF0/edit#gid=1688815350)
+
 ### See Also
 The following information will be especially useful to those of you customizing FPD.
 

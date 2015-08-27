@@ -57,10 +57,10 @@ and acceleration time. Each step performs a hex probe and the results
 are aggregated with exponential averaging:
 
 ```JSON
-{"pgmx":"cal-fpd-home-coarse"}
-{"pgmx":"cal-fpd-home-coarse"}
 {"pgmx":"cal-fpd-home-medium"}
 {"pgmx":"cal-fpd-home-medium"}
+{"pgmx":"cal-fpd-home-medium"}
+{"pgmx":"cal-fpd-home-fine"}
 {"pgmx":"cal-fpd-home-fine"}
 {"pgmx":"cal-fpd-home-fine"}
 ```
@@ -82,6 +82,24 @@ Once you're satisified with the HAAC values, save them to EEPROM:
 {"sysas":true}
 {"sysas":false}
 ```
+
+### Sample Results
+The ZBE home calibration sequence consists of six steps that
+collectively rely on exponential averaging to converge to stable value.
+The sequence is fairly robust and will handle large as well as small
+errors in a stable and repeatable manner. For example, the LooseCanon
+home angle is over 5 degrees different than the Tin Whiskers beta kit.
+ZBE home calibration starts out with the assumption that it is calibrating
+a Tin Whiskers beta kit and deduces the LooseCanon home angle from 
+the six calibration steps. In the chart below, *Home#1* refers to
+the initial calibration sequence that deduces the LooseCanon homing angle.
+The *Home#2" dataset refers to a second pass that simply repeats
+the calibration sequence. The two calibration passes converge to within
+2 microsteps of each other after the sixth calibration step.
+
+<a href=auto-home.png><img src=auto-home.png></a>
+
+
 
 ### See Also
 

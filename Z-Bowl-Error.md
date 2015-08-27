@@ -57,12 +57,12 @@ and acceleration time. Each step performs a hex probe and the results
 are aggregated with exponential averaging:
 
 ```JSON
-{"pgmx":"cal-home-coarse"}
-{"pgmx":"cal-home-coarse"}
-{"pgmx":"cal-home-medium"}
-{"pgmx":"cal-home-medium"}
-{"pgmx":"cal-home-fine"}
-{"pgmx":"cal-home-fine"}
+{"pgmx":"cal-fpd-home-coarse"}
+{"pgmx":"cal-fpd-home-coarse"}
+{"pgmx":"cal-fpd-home-medium"}
+{"pgmx":"cal-fpd-home-medium"}
+{"pgmx":"cal-fpd-home-fine"}
+{"pgmx":"cal-fpd-home-fine"}
 ```
 
 Since the results are adaptive, you can change the number of commands

@@ -49,10 +49,10 @@ get/set machine dimensions. The default is for FirePick Delta:
  re | :pencil2: | 270 | length of effector arms (mm)
  rf | :pencil2: | 90 | length of base pulley arms (mm)
  spa | :pencil2: | -51.581 | [SPE MC:Arm critical angle](https://github.com/firepick1/FireStep/wiki/Sliced-Pulley-Error)
- spr | :pencil2: | 0:one: | [SPE Ratio](https://github.com/firepick1/FireStep/wiki/Sliced-Pulley-Error)
+ spr | :pencil2: | 0 :one: | [SPE Ratio](https://github.com/firepick1/FireStep/wiki/Sliced-Pulley-Error)
  st | :pencil2: | 200 | number of stepper full steps in one revolution 
 
-##### :one:`dimspr` default value
+##### :one: `dimspr` default value
 There are potentially two default values for the SPE Ratio:
 
 * `0` disables SPE kinematics and incorrectly assumes a circular, unsliced pulley

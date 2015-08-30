@@ -43,8 +43,8 @@ motor axes to match the *dimha* home angle.
 
 ### Step 2. Custom dimensions
 If your machine has custom dimensions, configure them in FireStep now.
-See [[MTO_FPD]] for information on setting the particular dimension
-that differes. For example, if you are using 400 steps/revolution 
+See [[MTO_FPD]] for information on setting particular dimensions. 
+For example, if you are using 400 steps/revolution 
 stepper motors, you would do this:
 
 ```JSON

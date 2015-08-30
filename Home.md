@@ -22,7 +22,7 @@ machine, but it can also be used for cheap, smooth and fast
 4-axis CNC control. 
 
 NOTE: FireStep is optimized for low-accelaration, high-speed
-curvilinear PnP motion and is therefore 
+curvilinear PnP motion and is 
 currently *not* suited to 3D printer control.
 
 ### JSON Command structure

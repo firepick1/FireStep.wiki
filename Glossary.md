@@ -2,7 +2,7 @@ Here are key terms and dimensions used in the FireStep wiki:
 
  Term | Definition
  :---: | :---
- *arm* | refers to one of the two arms for a delta machine axis: pulley arm or effector arm.
+ *arm* | refers to one of the two arms for a delta machine axis: pulley arm or effector arm. Most commonly refers to the *pulley arm*.
  *arm angle* | refers to the pulley arm angle in degrees from the base plane down to the ball stud axis
  *arms level* | refers to the arms in the 0-degree position with arm "elbows" in the base plane
  *ball stud axis* | the rotational axis common to a pair of ball studs

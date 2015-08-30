@@ -76,8 +76,8 @@ The response will have the same structure as the request:
 ```JSON
 {"s":0,"r":{"sysli":true, "sysv":1.0}}
 ```
-Many FireStep values are updateable. Some, such as the
-system version, cannot be changed.
+Most FireStep values are updateable. Some, such as the
+system version, cannot be changed. 
 
 ### See Also
 * [[JSON-Query-by-Example]]

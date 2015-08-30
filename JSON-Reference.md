@@ -1,5 +1,5 @@
 ### JSON Commands
-FireStep relies on [JSON](http://json.org) requests to control stepper motion. 
+FireStep requests and responses use [JSON syntax](http://json.org).
 JSON provides tremendous flexibility of expression using an
 industry standard syntax. The JSON requests can be used to control
 up to six axes (i.e., x,y,z,a,b,c) that can be individually mapped to one of four
@@ -14,8 +14,9 @@ Individual FireStep commands are JSON objects. In this example, we disable the *
 FireStep also supports arrays of JSON commands, which are executed in sequence. 
 In the following, FireStep executes two separate commands, which are combined
 into a single JSON array for host computer convenience. 
-First, FireStep will home three motors and set the homed stepper coordinates to
-(-9000,-9000,-9000). Second, FireStep will move to stepper coordinate (0,0,0):
+The first command in the JSON array will home three motors and set the homed stepper coordinates to
+(-9000,-9000,-9000). The second command in the JSON array will move the first 
+three motors to stepper coordinate (0,0,0):
 
 ```JSON
 [ {"hom":{"1":-9000,"2":-9000,"3":-9000}}, {"mov":{"1":0,"2":0,"3":0}} ]
@@ -26,7 +27,11 @@ Unlike other stepper drivers that automatically convert real-world
 Cartesian coordinates to stepper pulse coordinates, 
 FireStep works primarily with raw stepper coordinates. 
 For example, position '1' is one microstep pulse away from position '2'.
+Raw stepper coordinates provide great application flexibility.
+Raw stepper coordinates are enabled by default 
+as machine topology (0:MTO_FPD).
 
+### Delta Machines
 Delta coordinate conversion has traditionally been treated
 as an afterthought tacked onto existing Cartesian
 drivers (e.g., Marlin). For Cartesian drivers,
@@ -60,6 +65,9 @@ current embedded MCUs.
 FireStep movement requests therefore specify strokes 
 in raw stepper coordinates, not real-world coordinates.
 
+FireStep has dedicated support for the FPD machine topology (1:MTO_FPD).
+It even has a kinematic model for [[Sliced Pulley Error]].
+
 ### Flow Control
 FireStep uses a simple line protocol for flow conrol. 
 A JSON request occupies a single line.
@@ -89,6 +97,14 @@ that rely on the flexibility of JSON to specify extensible parameters.
 This design frees the MCU from the need for complex path planning
 and serial input buffering, allowing it to focus on its
 primary job of sending stepper pulses quickly and steadily.
+
+To illustrate how FireStep eliminates command chattiness, 
+here is the FireStep command to auto-calibrate
+FirePick Delta with a six hexagonal Z-probes:
+
+```JSON
+{"pgmx":"cal-fpd-home-medium"}
+```
 
 ### GCODE
 For the reasons given above, FireStep does not implement GCODE. 
@@ -182,7 +198,7 @@ Each axis supports the following configuration parameters:
 	en	| :pencil2:	| true	| enable/disable stepper. Disabled steppers are unpowered and free to rotate 
 	ho	| :pencil2:	| 0	| homing position
 	is	| :pencil2:	| 0	| idle snooze "cat nap" power-off delay (microseconds)
-	lb	| :pencil2:	| **DEPRECATED**	| (see "syslb")
+	lb	| :pencil2:	| 200 | latch backoff in microstep pulses
 	lm	| :pencil2:	| false	| *pinMax* limit switch tripped
 	ln	| :pencil2:	| false	| *pinMin* limit switch tripped
 	mi	| :pencil2:	| 16&#x00b9;	| microsteps 
@@ -195,7 +211,6 @@ Each axis supports the following configuration parameters:
 	sa	| :pencil2:	| 1.8&#x00b9;	| step angle
 	tm	| :pencil2:	| 32000	| step travel maximum limit (int16_t)
 	tn	| :pencil2:	| -32000	| step travel minimum limit (int16_t)
-	to	| :pencil2:	| 0 | machine topology (0:[[MTO_RAW]], 1:[[MTO_FPD]])
 	ud	| :pencil2:	| 0	| pulse-to-pulse microsecond delay (suggest >80 if microsteps=1)
 
 * &#x00B9; *attributes are only used for* `tstrv`
@@ -214,24 +229,39 @@ All display drivers must support the following display configuration attributes:
 	ds	| :pencil2:	| [displayed status](Display)
 
 ### General:`eep` Read/Write EEPROM
-FireStep values reset on startup. If you made configuration changes, they
-will be lost.
-
-The Arduino Mega2560 has 4096 bytes of EEPROM that will persist
-through power-off cycles.  To save configuration values more permanently,
-you will need to write them to the EEPROM. The `eep` command lets you
-read/write EEPROM. 
-
-Here we write "hello" to EEPROM address 1000:
+FireStep normally resets configuration values on startup. If you made configuration changes, they
+will be lost. However, you can save your configuration changes using *auto-sync*:
 
 ```JSON
-{"eep1000":"hello"}
+{"sysas":true}
 ```
 
-Using the standard FireStep JSON query syntax, we read two EEPROM addresses:
+Auto sync will remain enabled until you turn it off (or reset your Arduino):
 
 ```JSON
-{"eep":{"1000":"","2000":""}}
+{"sysas":false}
+```
+
+Given the general utility of auto-sync (which uses EEPROM), EEPROM
+commands are rarely used on their own. However, if you need to 
+read/write EEPROM, you can do so with FireStep.
+
+The Arduino Mega2560 has 4096 bytes of EEPROM that will persist
+through power-off cycles.  The `eep` command lets you
+read/write EEPROM. 
+
+Here we write "hello" to EEPROM address 3000:
+
+```JSON
+{"eep3000":"hello"}
+```
+
+Using the standard FireStep JSON query syntax, we read our saved EEPROM 
+value with either of the following commands:
+
+```JSON
+{"eep3000":""}
+{"eep":{"3000":""}}
 ```
 
 ##### EEPROM boot addresses
@@ -246,72 +276,37 @@ calibration commands and persistent system configurations.
 **EEPROM address 2000 is special by default.**
 If you write a JSON string to EEPROM address 2000, it will be executed when
 FireStep starts up AFTER the EEPROM address 0 commands. This is the **user EEPROM**
-area. The user EEPROM area is ideal for homing on startup, etc. 
-The default value for the user EEPROM address is 2000, but you can reconfigure
-it by setting `syseu` if you need more than 2048 end user EEPROM bytes.
+area. The user EEPROM area is ideal for power up demo scripts, etc. 
 
-Let's create an EEPROM boot startup command to set the pin
-configuration for RAMPS and return
-the FireStep version--notice that JSON strings have quotes,
-which need to be escaped with backslash:
+Let's create a user EEPROM command to say, "hello", on startup:
 
 ```JSON
-{"eep":{"0":"{\"syspc\":2,\"sysv\":\"\"}}"}
+{"eep":{"2000":"{\"msg\":\"hello\"}}"}
 ```
 
+The backslashes are required to escape the double quotes.
 More conveniently, you can avoid those backslashes and just type in the JSON object or
 array of your startup command. FireStep will convert your JSON
 to an EEPROM string automatically:
 
 ```JSON
-{"eep0":{"syspc":2,"sysv":""}}
+{"eep2000":{"msg":"hello"}}
 ```
 
-FireStep startup commands are quite useful for putting your machine into 
-a known configuration. Often, you will want multiple setup commands.
-Use a JSON array to combine multiple setup commands into a single command.
-Here we set the pin configuration for EMC02, home the effector and move it
-to the origin. These commands will be executed on every system restart,
-even after FireStep itself is updated:
+To enable your user EEPROM:
 
 ```JSON
-{"eep0":[{"syspc":1},{"hom":{"1":-1000,"2":-1000,"3":-1000}},{"mov":{"1":0,"2":0,"3":0}}]}
+{"sysas":true,"syseu":true}
 ```
+
+Here are the `eep` JSON attributes:
 
  Attribute	| 	:pencil2:	| Description
  :---:	| :---:	| :---
-	AAA	| :pencil2:	| read/write EEPROM address AAA
-	!AAA	| :pencil2:	| execute value as JSON command and read/write EEPROM address AAA
+ AAA	| :pencil2:	| read/write EEPROM address AAA
 
 Although the EEPROM is large, the FireStep JSON RAM buffer is not. Limit your
 EEPROM strings to less than 512 bytes each and you'll be fine.
-
-##### !Evaluate and store
-To save configurations to EEPROM, we can use the `eep!` command, which
-executes the JSON value as a command and saves the result. For example,
-suppose that we want to query and save 
-the current value of maximum velocity to eeprom
-so that it will be the only configuration value restored on startup:
-
-```JSON
-{"eep!0":{"sysmv":""}}
-```
-
-If "sysmv" is currently 16000, then the above command is equivalent to:
-
-```JSON
-{"eep!0":{"sysmv":16000}}
-```
-
-The *evaluate and store* form of the `eep` command should only be used
-for configuration commands. It should NOT be used for movement commands
-such as `mov` and `prb`.
-For example, the following example is fine because it 
-consists entirely of configurations commands: 
-
-```JSON
-{"eep!0":[{"sys":""},{"x":""},{"y":""},{"z":""}]}
-```
 
 ### General:`io` Read/Write Pin
 You can read or write the value of a digital pin.
@@ -329,8 +324,9 @@ Here we clear digital pin 22 and read digital pin 23:
 {"io":{"d22":0, "d23":""}}
 ```
 
-You cannot read/write any of the core pins (e.g., axis
-step pin).
+IMPORTANT: You should not use `io` to read/write any of the core pins 
+(e.g., axis direction pin). Doing so would potentially turn an input pin into an
+output pin or vice versa, which could damage your machine.
 
  Attribute	| 	:pencil2:	| Description
  :---:	| :---:	| :---
@@ -360,19 +356,23 @@ configuration capabilities:
 
  Attribute	| 	:pencil2:	| Default | Description
  :---:	| :---:	| :---:	| :---
+	ah	| :pencil2:	| false | auto-home on startup 
 	as	| :pencil2:	| false | auto-sync configuration to EEPROM
+	ch	| :pencil2:	| (varies) | configuration hash 
 	eu	| --	| 2000 | end user EEPROM commands 
 	fr	| --	| -- | free ram in bytes
 	hp	| :pencil2:	| 3 | homing pulse group size (i.e., homing speed)
 	jp	| :pencil2:	| false | JSON pretty print (see below)
-	lb	| :pencil2:	| 200 | latch backoff from limit switch (pulses)
 	lh	| :pencil2:	| false | limit tripped when HIGH 
-	mo	| :pencil2:	| 0 | JSON output mode (see below)
+	lp	| :pencil2:	| reserved | reserved
 	mv	| :pencil2:	| 12800 | maximum velocity (pulses/second)
+	om	| :pencil2:	| 0 | JSON output mode (see below)
+	pb	| :pencil2:	| (see pc) | z-probe pin (pin-configuration dependent)
 	pc	| :pencil2:	| 1 | [dynamic pin configuration](https://github.com/firepick1/FireStep/blob/master/FireStep/pins.h) (0:NOPIN; 1:EMC02, 2:RAMPS-1.4)
 	pi	| :pencil2: | (see pc) | display information/status pin (e.g., NeoPixel)
 	sd	| :pencil2:	| 800 | minimum search pulse period for homing/probing (microseconds)
 	tc	| --	| -- | thread clock ticks (@64microseconds)
+	to	| :pencil2:	| 0 | machine topology (0:[[MTO_RAW]], 1:[[MTO_FPD]])
 	tv	| --	| 0.35 | time to maximum velocity (seconds)
 	v	| --	| JJJNN.PP | version (JJJ:major, NN:minor, PP:patch)
 
@@ -398,25 +398,17 @@ when the machine is idle. You can review your custom configuration:
 {"eep0":""}
 ```
 
-To temporarily disable auto-sync, you can set `sysas:false`. This will
-turn off the auto-sync to EEPROM while FireStep is running, 
-but auto-sync will be restored on system startup because
-the EEPROM still has your custom configuration with `sysas:true`. 
-To permanently disable auto-sync,
-you will therefore need to clear EEPROM 0 by writing a space to that address.
-
-```JSON
-{"sysas":false, "eep0":" "}
-```
-
-Given all the individual machine differences, we do recommend turning on auto-sync.
-In fact, auto-sync is automatically enabled for auto-calibration.
+Auto-sync itself is a configuration parameter, but is NOT saved
+to EEPROM. On startup, auto-sync will therefore be off even though
+you may have enabled it before resetting your machine. The
+clearing of auto-sync on startup is actually by design to prevent
+unintentional saving of bad configurations. 
 
 ##### JSON Output
 You can customize JSON output:
 
 * `"sysjp":true` will pretty print and indent the JSON response. This is useful when you type FireStep commands directly.
-* `"sysmo":1` will emit the JSON responses for each command in a JSON command array. Normally, only the last array response is emitted. This mode can be therefore be useful for debugging JSON command arrays. It might also be useful for certain clients, who can detect the final response by checking the "t" attribute.
+* `"sysom":1` will emit the JSON responses for each command in a JSON command array. Normally, only the last array response is emitted. This mode can be therefore be useful for debugging JSON command arrays. It might also be useful for certain clients, who can detect the final response by checking the "t" attribute.
 
 ### General:`tst` Testing and Diagnosis
 When setting up a new CNC system, it is helpful to have a way to

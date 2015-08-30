@@ -5,7 +5,7 @@ FireStep is an Arduino stepper library for FirePick Delta.
 FireStep is tested with
 Arduino Mega2560 (with RAMPS1.4 or Tin Whiskers FPD EMC02 
 breakout boards). It has also been ported to 
-faster CPUs such as MotionBoard. FireStep relies on
+faster CPUs such as [MotionBoard](https://github.com/PeeJay/MotionBoard). FireStep relies on
 analytic Pythagorean Hodographic Quintic curves (PH5Curves)
 for precise and smooth motion.
 

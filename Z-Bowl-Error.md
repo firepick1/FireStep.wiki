@@ -71,10 +71,8 @@ commands listed above will converge to a precise home angle +/- 0.3 degrees.
 Although precise, the home angle may not be accurate given that
 other dimensions may need calibration.
 
-HAAC is useful if you're in a hurry and don't need XY accuracy.
-A HAAC calibrated machine is typically accurate only in the Z
-direction but will have low ZBE. It basically gives you a robot
-micrometer.
+With SPE correction, HAAC is fairly accurate and provides a good
+basis for additional, camera-assisted calibration.
 
 Once you're satisified with the HAAC values, save them to EEPROM:
 

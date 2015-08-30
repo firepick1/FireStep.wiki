@@ -5,16 +5,13 @@ on high speed moves or loss of steps during jerky motion. In FirePick Delta (FPD
 is also used to equalize the manufacturing or assembly variances that would cause the
 axis limit switches to trip at different angles.
 
-If your machine is perfectly proportioned, you can set the latch backoff for all axes with 
-a single command. Here we set the latch backoff to the default value:
+If your machine is symmetrically proportioned and all arms trip at the same angle, 
+you won't need to change the default latch backoff of `200` microsteps.
 
-```JSON
-{"syslb":200}
-```
-
-It is likely that you will need to set the latch backoff for an individual axis. Here we
-set the x-stepper latch backoff. On FirePick Delta, this would lower the first stepper
-by 40 steps when homed:
+However, if you suspect that one arm is higher or lower than the others when tripped,
+you should measure and equalize the arm angles by adjusting the latch backoff for
+each affected axis.  Here we set the x-stepper latch backoff. 
+On FirePick Delta, this would lower the first stepper by 40 steps when homed:
 
 ```JSON
 {"xlb":240}
@@ -26,7 +23,9 @@ same angle when positioned to the same stepper coordinate.
 
 ##### Step 1. Level your FPD and disconnect the effector arms
 Level your FPD by adjusting its feet (paper shims or modeling clay both work)
-in both X and Y directions.
+in both X and Y directions. FPD leveling is important because we'll be
+measuring the plumbness of each arm, which should point directly down at 90
+degrees below horizontal. 
 
 Disconnect the effector arms to get them out of the way.
 
@@ -43,10 +42,11 @@ First move the stepper axis to about 90 degrees:
 ```
 
 If the FPD arm isn't pointing directly down at 90 degrees, just move the arm to a different
-angle till it is pointing exactly down. The actual angle is irrelevant, all that matters
-is that all arms are pointing exacdtly down.
+angle till it is pointing exactly down. The actual FireStep positioning angle is irrelevant, 
+all that matters is that all three physical arms are pointing exactly down at the same angle
+on the real machine.
 
-Repeat with the next two axes:
+Repeat with the next two axes, entering the appropriate position for plumbness:
 
 ```JSON
 {"mova2":90}

@@ -45,6 +45,7 @@ get/set machine dimensions. The default is for FirePick Delta:
  f | :pencil2: | 190.526 | base equilateral triangle side (mm)
  gr | :pencil2: | 150/16 | gear ratio of delta pulley to drive pulley 
  ha | :pencil2: | -67.2 | homing angle to limit switch (clockwise degrees from horizontal)
+ hp | :pencil2: | 3 | fast home pulse group size (higher is faster)
  mi | :pencil2: | 16 | number of microsteps in one stepper step 
  re | :pencil2: | 270 | length of effector arms (mm)
  rf | :pencil2: | 90 | length of base pulley arms (mm)

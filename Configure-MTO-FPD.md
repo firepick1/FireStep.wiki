@@ -63,7 +63,7 @@ Homing is a good, quick test:
 {"hom":""}
 ```
 
-After homing your FPD arms should be horizontal.
+After [homing](https://youtu.be/ZK6qvrMnR88), your FPD arms should be horizontal.
 
 ### Step 4. Save configuration
 Save the tested configuration to EEPROM:

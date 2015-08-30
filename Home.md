@@ -2,21 +2,34 @@
 *Stepper motion control with Pythogorean Hodograph Curves*
 
 FireStep is an Arduino stepper library for FirePick Delta.
-It requires an Atmega2560 or better.
-
-* [[JSON Query by Example]]
-* [[Stepper Calibration]]
-* [[JSON Reference]]
-* [[Delta-V-Stroke]]
-* [[Display]]
+It requires an Atmega2560 or better. FireStep works with
+RAMPS1.4 or Tin Whiskers FPD EMC02 boards. It relies on
+analytic Pythagorean Hodographic Quintic curves (PH5Curves)
+for precise and smooth motion.
 
 Here are some videos of FireStep that demonstrate how smoothly,
-gently and quickly it moves:
+gently and quickly it moves without any special motion board
+hardware, using open-loop steppers with no feedback:
 
 * [FireStep pong](https://www.youtube.com/watch?v=8J1oGlf6AdE)
 * [FireStep flags](https://www.youtube.com/watch?v=iFprR51CGqE)
 
-### Why not GCODE?
+FireStep is targeted at *pick and place (PnP)* operations
+on a FirePick Delta CNC
+machine, but it can also be used for cheap, smooth and fast
+4-axis CNC control. 
+
+NOTE: FireStep is optimized for low-accelaration, high-speed
+curvilinear PnP motion and is therefore 
+currently *not* suited to 3D printer control.
+
+### JSON Command structure
+FireStep requests and responses use [JSON syntax](http:://www.json.org):
+
+* [[JSON Query by Example]]
+* [[JSON Reference]]
+
+##### Why not GCODE?
 FireStep devotes precious memory for smooth path traversal
 of complicated paths. Unfortunately, no memory is left for
 GCODE interpretation. Instead of GCODE, FireStep relies entirely

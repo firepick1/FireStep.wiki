@@ -1,4 +1,5 @@
-### FireStep Stepper Library for Pythogorean Hodograph Curves
+### FireStep Stepper Library 
+*Stepper motion control with Pythogorean Hodograph Curves*
 
 FireStep is an Arduino stepper library for FirePick Delta.
 It requires an Atmega2560 or better.

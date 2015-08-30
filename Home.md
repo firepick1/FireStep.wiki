@@ -2,10 +2,10 @@
 *Stepper motion control with Pythogorean Hodograph Curves*
 
 FireStep is an Arduino stepper library for FirePick Delta.
-FireStep requires and is tested with
+FireStep is tested with
 Arduino Mega2560 (with RAMPS1.4 or Tin Whiskers FPD EMC02 
-breakout boards), and it has been
-ported to faster CPUs such as MotionBoard. FireStep relies on
+breakout boards). It has also been ported to 
+faster CPUs such as MotionBoard. FireStep relies on
 analytic Pythagorean Hodographic Quintic curves (PH5Curves)
 for precise and smooth motion.
 

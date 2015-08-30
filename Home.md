@@ -32,10 +32,12 @@ may support GCODE and/or 3D printing.
 
 ### Installation
 
+1. Download and install the [AdaFruit NeoPixel library](https://github.com/adafruit/Adafruit_NeoPixel/releases). Since NeoPixel is GPL, it must be listed separately for installation. 
 1. Download the latest [FireStep release](https://github.com/firepick1/FireStep/releases)
 1. Unzip release into your Arduino workspace folder. The zip file contains the Arduino sketch as well as required libraries.
-1. Connect to your Arduino Mega2560 board via USB
-1. Launch Arduino IDE and open `FireStep/FireStep.ino`
+1. Connect to your Arduino Mega2560 board via USB (shorter is better, but 16-foot can work)
+1. Launch Arduino IDE 1.6.5  and open `FireStep/FireStep.ino`
 1. Compile and run your sketch
-1. Use the Serial Monitor at `19200` baud. Faster baud rates are not supported at this time, although you will get faster rates with shorter USB cables.
+1. Use the Serial Monitor at `19200` baud. Faster baud rates are not supported at this time, although you can get faster rates with shorter USB cables.
 1. [Calibrate your steppers](Stepper Calibration)
+1. If your are using FireStep with FirePick Delta, proceed to [[Delta-Calibration]]

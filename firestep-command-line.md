@@ -1,7 +1,7 @@
 ### Overview
 The FireStep command line client provides higher level FireStep commands
-and manages the serial connection with FireStep. The firstep command line
-client is currently supported on:
+and manages the serial connection with FireStep.  
+The firestep command line client is currently supported on:
 
 * Linux (tested on Linux 3.14.0)
 
@@ -66,3 +66,27 @@ Logging is disabled by default. You can enable logging to any of 5 message thres
 * `--logtrace` show all messages
 
 When logging is enabled, the output is sent to `firestep.log`.
+
+### Interactive Session
+You can launch a logged, prompted interactive session with FireStep
+that acts much like the Arduino serial console:
+
+```JSON
+firestep -p --loginfo
+```
+
+You will see something like this:
+
+```JSON
+STATUS	: firestep command line client v0.2.5
+CMD	: _
+```
+
+Just enter a JSON command and press *ENTER*:
+
+```JSON
+STATUS	: firestep command line client v0.2.5
+CMD	: {"hom":""}
+{"s":0,"r":{"hom":{"1":-10231,"2":-10231,"3":-10231,"4":0}},"t":2.973}
+```
+

@@ -106,6 +106,8 @@ Note that, for `bash`, you must single-quote the JSON command to escape the
 JSON double-quotes.
 
 ### Building `firestep`
+The `firestep` client is provided is source form and you will need
+to build it to run on your machine.
 To build the `firestep` command line client on Linux (Debian):
 
 1. `git clone https://github.com/firepick1/FireStep.git`

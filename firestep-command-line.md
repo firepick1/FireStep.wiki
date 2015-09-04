@@ -111,11 +111,11 @@ To build the `firestep` command line client on Linux (Debian):
 1. `git clone https://github.com/firepick1/FireStep.git`
 1. `cd FireStep`
 
-Now invoke CMAKE to set up your makefiles and build `firestep`:
+Perform a complete build by invoking CMAKE to set up your makefiles:
 
 * `./build clean all`
 
-As you make simple changes to existing files, you can now just:
+Perform an incremental build on existing files:
 
 * `make`
 

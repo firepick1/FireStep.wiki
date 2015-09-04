@@ -69,6 +69,7 @@ Logging is disabled by default. You can enable logging to any of 5 message thres
 * `--logtrace` show all messages
 
 When logging is enabled, the output is sent to `firestep.log`.
+See [firestep-example.log](https://github.com/firepick1/FireStep/blob/dev/test/firestep-example.log)
 
 ### Interactive Session
 You can launch a logged, prompted interactive session with FireStep
@@ -103,3 +104,19 @@ firestep -e '{"hom":""}'
 
 Note that, for `bash`, you must single-quote the JSON command to escape the 
 JSON double-quotes.
+
+### Building `firestep`
+To build the `firestep` command line client on Linux (Debian):
+
+1. `git clone https://github.com/firepick1/FireStep.git`
+1. `cd FireStep`
+
+Now invoke CMAKE to set up your makefiles and build `firestep`:
+
+* `./build clean all`
+
+As you make simple changes to existing files, you can now just:
+
+* `make`
+
+

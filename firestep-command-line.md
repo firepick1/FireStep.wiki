@@ -50,11 +50,14 @@ HELP	:   https://github.com/firepick1/FireStep/wiki/firestep-command-line
 The [standard home auto-calibration sequence]
 (https://github.com/firepick1/FireStep/wiki/Z-Bowl%20Error#calibration-home-angle-auto-calibration-haac)
 takes six FireStep JSON commands. You can send them all using a single
-firestep command line:
+`firestep` command line:
 
 ```JSON
-firestep < scripts/cal-fpd-home.json
+firestep --loginfo < scripts/cal-fpd-home.json
 ```
+
+This example also illustrates how you can set up multi-line FireStep JSON 
+command files and execute them using `firestep`.
 
 ### Logging
 Logging is disabled by default. You can enable logging to any of 5 message thresholds:
@@ -90,3 +93,13 @@ CMD	: {"hom":""}
 {"s":0,"r":{"hom":{"1":-10231,"2":-10231,"3":-10231,"4":0}},"t":2.973}
 ```
 
+### Scripting
+You can also use the `firestep` command line for scripting with the `-e`
+parameter, which sends a single command:
+
+```JSON
+firestep -e '{"hom":""}'
+```
+
+Note that, for `bash`, you must single-quote the JSON command to escape the 
+JSON double-quotes.

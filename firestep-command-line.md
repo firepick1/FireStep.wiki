@@ -94,6 +94,16 @@ CMD	: {"hom":""}
 {"s":0,"r":{"hom":{"1":-10231,"2":-10231,"3":-10231,"4":0}},"t":2.973}
 ```
 
+### Resetting the Arduino
+The Arduino resets on DTR low (i.e., hang up on close or `hup`). 
+To support scripting, `firestep` does
+not reset the Arduino unless you tell it do so:
+
+```JSON
+firestep --loginfo -r
+```
+
+
 ### Scripting
 You can also use the `firestep` command line for scripting with the `-e`
 parameter, which sends a single command:

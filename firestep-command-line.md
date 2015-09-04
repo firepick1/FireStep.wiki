@@ -23,7 +23,7 @@ HELP	:     firestep < test/multiline.json
 HELP	:   Show concise version, ignore all commands and return -EAGAIN
 HELP	:     firestep -v
 HELP	:     firestep --version
-HELP	:   Enable logging at given message threshold to firestep.log (--loginfo is standard)
+HELP	:   Enable logging at given message threshold to firestep.log 
 HELP	:     firestep --logerror
 HELP	:     firestep --logwarn
 HELP	:     firestep --loginfo
@@ -41,10 +41,22 @@ HELP	:   or from an optionally prompted interactive session.
 ```
 
 ### Example: auto-calibrate home
-The [standard home auto-calibration sequence](Z-Bowl Error) takes
-six FireStep JSON commands. You can send them all using a single
+The [standard home auto-calibration sequence]
+(https://github.com/firepick1/FireStep/wiki/Z-Bowl%20Error#calibration-home-angle-auto-calibration-haac)
+takes six FireStep JSON commands. You can send them all using a single
 firestep command line:
 
 ```JSON
 firestep < scripts/cal-fpd-home.json
 ```
+
+### Logging
+Logging is disabled by default. You can enable logging to any of 5 message thresholds:
+
+* `--logerror` only show errors
+* `--logwarn` only show errors and warnings
+* `--loginfo` only show errors, warnings and generally useful information
+* `--logdebug` show all messages except trace messages
+* `--logtrace` show all messages
+
+When logging is enabled, the output is sent to `firestep.log`.

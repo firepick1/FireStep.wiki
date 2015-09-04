@@ -1,6 +1,9 @@
 ### Overview
 The FireStep command line client provides higher level FireStep commands
-and manages the serial connection with FireStep.
+and manages the serial connection with FireStep. The firstep command line
+client is currently supported on:
+
+* Linux (tested on Linux 3.14.0)
 
 ```Text
 HELP	: firestep command line client v0.2.5
@@ -23,7 +26,7 @@ HELP	:     firestep < test/multiline.json
 HELP	:   Show concise version, ignore all commands and return -EAGAIN
 HELP	:     firestep -v
 HELP	:     firestep --version
-HELP	:   Enable logging at given message threshold to firestep.log 
+HELP	:   Enable logging at given message threshold to firestep.log
 HELP	:     firestep --logerror
 HELP	:     firestep --logwarn
 HELP	:     firestep --loginfo
@@ -32,12 +35,15 @@ HELP	:     firestep --logtrace
 HELP	:   Show this help text
 HELP	:     firestep -h
 HELP	:     firestep --help
-HELP	:
+HELP	: 
 HELP	: DESCRIPTION
 HELP	:   Establish serial connection to FireStep and provide
 HELP	:   extended Firestep commands via command line interface.
 HELP	:   Commands can be executed individually, from a file, 
 HELP	:   or from an optionally prompted interactive session.
+HELP	: 
+HELP	: SEE ALSO
+HELP	:   https://github.com/firepick1/FireStep/wiki/firestep-command-line
 ```
 
 ### Example: auto-calibrate home

@@ -6,7 +6,7 @@ The firestep command line client is currently supported on:
 * Linux (tested on Linux 3.14.0)
 
 ```Text
-HELP	: firestep command line client v0.2.5
+HELP	: firestep command line client v0.0205
 HELP	:
 HELP	: EXAMPLES
 HELP	:   Launch interactive console with prompt
@@ -82,14 +82,14 @@ firestep -p --loginfo
 You will see something like this:
 
 ```JSON
-STATUS	: firestep command line client v0.2.5
+STATUS	: firestep command line client v0.0205
 CMD	: _
 ```
 
 Just enter a JSON command and press *ENTER*:
 
 ```JSON
-STATUS	: firestep command line client v0.2.5
+STATUS	: firestep command line client v0.0205
 CMD	: {"hom":""}
 {"s":0,"r":{"hom":{"1":-10231,"2":-10231,"3":-10231,"4":0}},"t":2.973}
 ```
@@ -130,5 +130,9 @@ Perform a complete build by invoking CMAKE to set up your makefiles:
 Perform an incremental build on existing files:
 
 * `make`
+
+Install `firestep`:
+
+* `sudo make install`
 
 

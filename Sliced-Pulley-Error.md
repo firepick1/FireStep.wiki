@@ -20,7 +20,8 @@ however, for sliced pulley arms, the belt will be at point Q.
 We therefore define the
 Sliced Pulley Error (SPE) as the difference, norm(DP)-norm(DQ), between
 the circular pulley delta and sliced pulley delta traversals
-for the angle MP. SPE will be positive, meaning that we need to move
+for the angle MP. SPE will be positive, meaning that for an arm
+angle in the SPE zone, we need to move
 the stepper LESS for a sliced pulley than a circular pulley.
 
 <a href=SPE.png><img src=SPE.png></a>

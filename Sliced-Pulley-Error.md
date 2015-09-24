@@ -18,9 +18,10 @@ If we travel a distance CP above the critical point, the belt
 will be at position P for circular pulley delta machines; 
 however, for sliced pulley arms, the belt will be at point Q.
 We therefore define the
-Sliced Pulley Error (SPE) as the difference, norm(DQ)-norm(DP), between
-the sliced pulley delta and circular pulley delta traversals
-for the angle MP.
+Sliced Pulley Error (SPE) as the difference, norm(DP)-norm(DQ), between
+the circular pulley delta and sliced pulley delta traversals
+for the angle MP. SPE will be positive, meaning that we need to move
+the stepper LESS for a sliced pulley than a circular pulley.
 
 <a href=SPE.png><img src=SPE.png></a>
 
@@ -32,7 +33,7 @@ for the angle MP.
  D | Point | Drive belt tangent point at critical angle
  P | Point | Circular pulley point corresponding to Q
  Q | Point | Sliced pulley point corresponding to P
- SPE | Distance | norm(DQ) - norm(DP)
+ SPE | Distance | norm(DP) - norm(DQ)
 
 ### Critical angle MC
 The critical angle is related to the 

@@ -118,7 +118,7 @@ The
 may help you recalculate the ratio. 
 
 ### Auto-calibration
-The SPE Ratio is required for [auto-calibration](Delta Calibration)
+The SPE Ratio is required for [auto-calibration](Delta Calibration).
 You can also just set the SPE Ratio to zero, ignore SPE and
 calibrate FPD manually.
 

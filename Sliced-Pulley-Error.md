@@ -86,8 +86,7 @@ the SPE linear model Arm Critical Angle is:
 If you use a different pulley, you may need to use a copy of the 
 [SPE calculation spreadsheet](https://docs.google.com/spreadsheets/d/1ywCKoTFZS-YHn5zQY-tF8E1h8OTNnAQ7H14ryTvfiF0/edit#gid=1498829777)
 to recalculate this angle so that
-FireStep can model your machine accurately.  As far as I know, the Tin Whiskers 
-beta kit arms have the same critical angle.
+FireStep can model your machine accurately.  
 
 ##### `dimspr`: SPE Ratio
 The *SPE Ratio* is used to calculate the angular error from the SPE belt travel error.
@@ -118,7 +117,8 @@ The
 [SPE calculation spreadsheet](https://docs.google.com/spreadsheets/d/1ywCKoTFZS-YHn5zQY-tF8E1h8OTNnAQ7H14ryTvfiF0/edit#gid=1498829777)
 may help you recalculate the ratio. 
 
-The SPE Ratio is required for auto-calibration.
+### Auto-calibration
+The SPE Ratio is required for [auto-calibration](Delta Calibration)
 You can also just set the SPE Ratio to zero, ignore SPE and
 calibrate FPD manually.
 

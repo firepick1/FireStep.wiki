@@ -117,10 +117,22 @@ The
 [SPE calculation spreadsheet](https://docs.google.com/spreadsheets/d/1ywCKoTFZS-YHn5zQY-tF8E1h8OTNnAQ7H14ryTvfiF0/edit#gid=1498829777)
 may help you recalculate the ratio. 
 
-### Auto-calibration
 The SPE Ratio is required for [auto-calibration](Delta Calibration).
 You can also just set the SPE Ratio to zero, ignore SPE and
-calibrate FPD manually.
+calibrate FPD manually. 
+
+### Z-probe Auto-calibration
+FPD Z-probe auto-calibration is accurate and stable to within about 0.5mm.
+The following chart shows the individual hex probes from 
+15 successive auto-calibrations, where each 
+auto calibration consists of [6 hex probes](https://github.com/firepick1/FireStep/wiki/Z%20Bowl%20Error):
+
+<a href=cal-fpd-home-series.png><img src=cal-fpd-home-series.png></a>
+
+Notice that:
+
+1) It takes about 3 hex probes to converge into the +/- 0.25mm zone.
+2) There is a slight drift in the calibration over many iterations, which may be caused by inaccuracies in the kinematic model or the dimensions used for calculation.
 
 ### See Also
 * [SPE calculation spreadsheet](https://docs.google.com/spreadsheets/d/1ywCKoTFZS-YHn5zQY-tF8E1h8OTNnAQ7H14ryTvfiF0/edit#gid=1498829777)

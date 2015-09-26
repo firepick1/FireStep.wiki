@@ -14,13 +14,15 @@ itself is irrelevant and that C is at the intersection of the
 slice chord and the pulley circle.
 
 SPE increases as the pulley arm continues up past the critical angle.
-If we travel a distance CP above the critical point, the belt
-will be at position P for circular pulley delta machines; 
-however, for sliced pulley arms, the belt will be at point Q.
+For circular pulley delta machine, if we move the arm an angle of CMQ
+above the critical point, our belt (blue line) will travel a distance 
+`||PC||`, which is the circular arc length from C to Q.
+For sliced pulley delta machines, the belt travels less to arrive
+at the angle CMQ (red line).
 We therefore define the
-Sliced Pulley Error (SPE) as the difference, norm(DP)-norm(DQ), between
+Sliced Pulley Error (SPE) as the difference, `||DQ|| - ||DP||`, between
 the circular pulley delta and sliced pulley delta traversals
-for the angle MP. SPE will be positive, meaning that for an arm
+for the angle CMQ. SPE will be negative, meaning that for an arm
 angle in the SPE zone, we need to move
 the stepper LESS for a sliced pulley than a circular pulley.
 
@@ -32,58 +34,73 @@ the stepper LESS for a sliced pulley than a circular pulley.
  C | Point | Pulley arm critical point above which SPE is non-zero
  MC | Angle | Critical angle at which non-linearity starts
  D | Point | Drive belt tangent point at critical angle
- P | Point | Circular pulley point corresponding to Q
- Q | Point | Sliced pulley point corresponding to P
- SPE | Distance | norm(DP) - norm(DQ)
+ P | Point | Circular pulley belt travel for angle CMQ 
+ Q | Point | Sliced pulley location for angle CMQ
+ SPE | Distance | ||DQ|| - ||DP||
 
 ### Critical angle MC
 The critical angle is related to the 
-[pulley angle](https://en.wikipedia.org/wiki/Belt_problem).
+[belt wrap angle](https://en.wikipedia.org/wiki/Belt_problem),
+which is defined in [several different ways](http://www.roymech.co.uk/Useful_Tables/Drive/Vee_belts.html).
+The critical angle formula is:
 
 ```Text
-CriticalAngleMC = 90 degrees - PulleyAngle/2
+criticalAngle MC  = arcsin( (||MC|| - ||SD||) / ||MS|| )
 ```
 
-The *PulleyAngle* is computed as:
-
-```Text
-PulleyAngle = 2 * arccos( (norm(MC)-norm(SD))/norm(MS) )
-```
+SPE kinematics are actually quite complicated, since the belt wrap angle at SD
+changes as the sliced pulley moves above the critical point. This change affects
+the calculation of `||DQ||`, but we will assume a constant belt wrap angle at SD
+for simplicity given that FPD doesn't go to far into the SPE zone.
 
 ### FirePick Delta SPE
-For FirePick Delta, SPE becomes a factor when any arm rises above -51.6 degrees.
+For FirePick Delta, SPE becomes a factor when any arm rises above -52.3 degrees.
 This is a fairly extreme angle and is unlikely to affect normal FPD motion other
-than homing:
+than homing, which typically happens at 67.2 degrees:
 
 <a href=SPE-vs-Arm-Degree.png><img src=SPE-vs-Arm-Degree.png></a>
 
 The chart also displays a 
-[good linear model](https://docs.google.com/spreadsheets/d/1ywCKoTFZS-YHn5zQY-tF8E1h8OTNnAQ7H14ryTvfiF0/edit#gid=1688815350)
+[good linear model](https://docs.google.com/spreadsheets/d/1ywCKoTFZS-YHn5zQY-tF8E1h8OTNnAQ7H14ryTvfiF0/edit#gid=1498829777)
 for SPE as having a fixed slope
-of -0.165 mm/degree with a max SPE of 5.5 for FPD. Notice that the linear model
-works well up to an arm angle of 75 degrees for the default FPD dimensions.
+of -0.383 mm/degree with a max SPE of -5 for FPD.
+The x-intercept of the SPE linear model is the SPE linear model critical point
+(-54.6 degrees),  
+which is different than the actual critical point 
+critical point of the SPE curve (-52.3 degrees).
+The slope of the SPE linear model is heuristically derived from 
+a least-squares fit of the SPE curve between
+-54 and -72 degrees. Since the SPE curve itself is approximate (and neglects the changing SD belt wrap
+angle), we choose the linear model to coincide with the SPE curve in the range of interest
+for auto-calibration (i.e., near the typical 67.2 homing angle). 
 
 ##### `dimspa`: Arm Critical Angle
 The *Arm Critical Angle* is the arm angle at the critical point C.
 For [3DLC0002S](https://github.com/firepick1/FPD-LooseCanon/wiki/3DLC0002S),
-the Arm Critical Angle is:
+the SPE linear model Arm Critical Angle is:
 
 ```JSON
-{"dimspa":-51.58135}
+{"dimspa":-54.617}
 ```
 
-If you use a different pulley, you may need to use the 
-[SPE calculation spreadsheet](https://docs.google.com/spreadsheets/d/1ywCKoTFZS-YHn5zQY-tF8E1h8OTNnAQ7H14ryTvfiF0/edit#gid=1688815350)
+If you use a different pulley, you may need to use a copy of the 
+[SPE calculation spreadsheet](https://docs.google.com/spreadsheets/d/1ywCKoTFZS-YHn5zQY-tF8E1h8OTNnAQ7H14ryTvfiF0/edit#gid=1498829777)
 to recalculate this angle so that
 FireStep can model your machine accurately.  As far as I know, the Tin Whiskers 
 beta kit arms have the same critical angle.
 
 ##### `dimspr`: SPE Ratio
-The *SPE Ratio* is dimensionless. FireStep uses SPE Ratio to calculate the change
+The *SPE Ratio* is used to calculate the angular error from the SPE belt travel error.
+
+```Text
+SPERatio = SPESlope * beltTravelPerDegree 
+```
+
+FireStep uses SPE Ratio to calculate the change
 in pulse count or arm angle caused by SPE:
 
 ```JSON
-{"dimspr":-0.16478}
+{"dimspr":-0.38296}
 ```
 
 The SPE Ratio is a function of:
@@ -98,31 +115,13 @@ The SPE Ratio is a function of:
 If you customize any of the above components, you will need to recompute 
 or measure your new SPE Ratio.
 The 
-[SPE calculation spreadsheet](https://docs.google.com/spreadsheets/d/1ywCKoTFZS-YHn5zQY-tF8E1h8OTNnAQ7H14ryTvfiF0/edit#gid=1688815350)
+[SPE calculation spreadsheet](https://docs.google.com/spreadsheets/d/1ywCKoTFZS-YHn5zQY-tF8E1h8OTNnAQ7H14ryTvfiF0/edit#gid=1498829777)
 may help you recalculate the ratio. 
 
-You can also measure the new SPE Ratio. FireStep [auto-calibration](Z-bowl-error) requires an SPE Ratio,
-so you can use auto-calibration to measure the SPE Ratio. Simply adjust the SPE ratio
-until FPD arms are exactly level after auto calibration. The [dental floss method](dental-floss.jpg)
-can determine levelness with great accuracy. Once you have measured your own SPE Ratio,
-you can use [auto-calibration](Z-bowl-error) any time you want.
-
-You can also just set the SPE Ratio to zero and
+The SPE Ratio is required for auto-calibration.
+You can also just set the SPE Ratio to zero, ignore SPE and
 calibrate FPD manually.
 
 ### See Also
-The following information will be especially useful to those of you customizing FPD.
-
-* [SPE calculation spreadsheet](https://docs.google.com/spreadsheets/d/1ywCKoTFZS-YHn5zQY-tF8E1h8OTNnAQ7H14ryTvfiF0/edit#gid=1688815350)
-
-* stepper/pulley distance
-* belt pitch
-
-If you customize your FPD drive components 
-[SPE calculation spreadsheet](https://docs.google.com/spreadsheets/d/1ywCKoTFZS-YHn5zQY-tF8E1h8OTNnAQ7H14ryTvfiF0/edit#gid=1688815350)
-
-### See Also
-The following information will be especially useful to those of you customizing FPD.
-
-* [SPE calculation spreadsheet](https://docs.google.com/spreadsheets/d/1ywCKoTFZS-YHn5zQY-tF8E1h8OTNnAQ7H14ryTvfiF0/edit#gid=1688815350)
+* [SPE calculation spreadsheet](https://docs.google.com/spreadsheets/d/1ywCKoTFZS-YHn5zQY-tF8E1h8OTNnAQ7H14ryTvfiF0/edit#gid=1498829777)
 

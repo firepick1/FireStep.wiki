@@ -131,8 +131,8 @@ auto calibration consists of [6 hex probes](https://github.com/firepick1/FireSte
 
 Notice that:
 
-1. It takes about 3 hex probes to converge into the +/- 0.25mm zone.
-2. There is a slight drift in the calibration over many iterations, which may be caused by inaccuracies in the kinematic model or the dimensions used for calculation.
+1. It takes about 3 hex probes to converge into the +/- 0.25mm stable zone.
+2. There is a slight upwards drift in the calibration over many iterations, which may be caused by inaccuracies in the kinematic model or the dimensions used for calculation.
 
 ### See Also
 * [SPE calculation spreadsheet](https://docs.google.com/spreadsheets/d/1ywCKoTFZS-YHn5zQY-tF8E1h8OTNnAQ7H14ryTvfiF0/edit#gid=1498829777)

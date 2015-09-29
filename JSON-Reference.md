@@ -75,36 +75,7 @@ The corresponding JSON response is also a single line by default
 (except when pretty-printed) and is sent when FireStep
 is ready for the next request.
 
-Each FireStep JSON request is terminated by a line feed (i.e., "\n" or "\r\n").
-JSON request are executed immediately upon receipt of the line feed
-and will execute till done or cancelled by serial input.
-Note that JSON request are not buffered--they are actually
-terminated by new serial input. 
-Upon request completion or cancellation, FireStep
-will send a JSON response patterned after the JSON request.
-For normal operation, host computers should therefore 
-wait for the JSON response from FireStep
-before sending the following request. 
-Since empty request are ignored, this means that a
-request can be cancelled at any time by sending a line feed.
-
-FireStep is much less "chatty" than other stepper drivers, which
-require a multitude of tiny requests (e.g., G0X1)
-to laboriously specify movement in vast detail.
-In contrast, FireStep supports
-complex motion with single requests (e.g., `dvs`)
-that rely on the flexibility of JSON to specify extensible parameters.
-This design frees the MCU from the need for complex path planning
-and serial input buffering, allowing it to focus on its
-primary job of sending stepper pulses quickly and steadily.
-
-To illustrate how FireStep eliminates command chattiness, 
-here is the FireStep command to auto-calibrate
-FirePick Delta with a six hexagonal Z-probes:
-
-```JSON
-{"pgmx":"cal-fpd-home-medium"}
-```
+See [[Flow Control]]
 
 ### GCODE
 For the reasons given above, FireStep does not implement GCODE. 

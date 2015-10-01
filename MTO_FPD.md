@@ -168,6 +168,7 @@ to the marked z-coordinate of waypoint #1:
 
 ```JSON
 {"mov":{"x":100, "y":200, "zm":3}
+```
 
  Attribute	| 	:pencil2:	| Default	| Description
  :---:	| :---:	| :---:	| :---

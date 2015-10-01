@@ -37,7 +37,7 @@ The Z-probe test is a single FireStep command:
 ```
 
 The test will take about a minute. Good data will be uniform
-as in this actual data taken from three invocationf os `{"pgmx":"fpd-axis-probe"}`:
+as in this actual data taken from three invocations of `{"pgmx":"fpd-axis-probe"}`:
 
 ```JSON
 {"s":0,"r":{"prbd":[-42.524,-42.524,-42.524,-42.524,-42.524,-42.524,-42.524,-42.524,-42.524]},"t":45.793} 

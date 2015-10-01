@@ -47,7 +47,7 @@ as in this actual data taken from three invocations of `{"pgmx":"fpd-axis-probe"
 
 ### Analyze data
 If your machine provides repeatable data as shown above, your Z-probe functions properly and
-you should proceed to the next step in [Delta Calibration].
+you should proceed to the next step in [[Delta Calibration]].
 
 ### Troubleshooting
 If your data varies a lot, consider the following:

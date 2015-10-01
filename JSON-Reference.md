@@ -107,6 +107,7 @@ secondary attribute groups. The top-level primary attributes are:
  General | dim	| Machine Dimensions ([[MTO_FPD]] only)
  General | dpy	| Display Configuration
  General | eep	| read/write EEPROM
+ General | id	| system identification
  General | io	| read/write pin
  General | idl	| delay milliseconds
  General | mpo	| Motor Position
@@ -279,6 +280,16 @@ Here are the `eep` JSON attributes:
 Although the EEPROM is large, the FireStep JSON RAM buffer is not. Limit your
 EEPROM strings to less than 512 bytes each and you'll be fine.
 
+### General:`id` Identification 
+The `id` group provides general identification information:
+
+ Attribute	| 	:pencil2:	| Default | Description
+ :---:	| :---:	| :---:	| :---
+	app | | FireStep | name of application
+	ch	| | (varies) | configuration hash 
+	git	| | (varies) | 40 character git hash of FireStep build source
+	ver | | (varies) | M.NNP  M:major, N:minor, P:patch version
+
 ### General:`io` Read/Write Pin
 You can read or write the value of a digital pin.
 Here we set the value of digital pin 22 using
@@ -329,7 +340,6 @@ configuration capabilities:
  :---:	| :---:	| :---:	| :---
 	ah	| :pencil2:	| false | auto-home on startup 
 	as	| :pencil2:	| false | auto-sync configuration to EEPROM
-	ch	| :pencil2:	| (varies) | configuration hash 
 	eu	| --	| 2000 | end user EEPROM commands 
 	fr	| --	| -- | free ram in bytes
 	hp	| :pencil2:	| 3 | homing pulse group size (i.e., homing speed)

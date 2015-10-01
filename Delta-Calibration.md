@@ -63,4 +63,6 @@ Calibrate FireStep as follows:
 
 ##### Step 3. [Calibrate latch backoff](Latch Backoff)
 
-##### Step 4. [Calibrate home/bed angle](Z Bowl Error)
+##### Step 4. [Calibrate Z probe](Z Probe)
+
+##### Step 5. [Calibrate home/bed angle](Z Bowl Error)

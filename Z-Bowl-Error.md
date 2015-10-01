@@ -42,6 +42,7 @@ PREREQUISITES:
 * [[Stepper Calibration]]
 * [Latch Backoff Calibration](Latch Backoff)
 * [Z-probe](https://github.com/firepick1/FPD-LooseCanon/wiki/3DLC1043) operational and configured on pin specified by "syspb"
+* [Z-probe calibration](Z-Probe)
 
 Home Angle Auto-Calibration (HAAC) takes about 5 minutes
 and will calibrate:

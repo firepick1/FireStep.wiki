@@ -9,7 +9,7 @@ PREREQUISITES:
 * [Latch Backoff Calibration](Latch Backoff)
 * [Z-probe](https://github.com/firepick1/FPD-LooseCanon/wiki/3DLC1043) operational and configured on pin specified by "syspb"
 
-The Z-Probe Calibration process will Z-probe 9 times. Ideally, the
+The [Z-Probe Calibration process](https://youtu.be/yssw4uLM1eE) will Z-probe 9 times. Ideally, the
 z-probe values should all be within +/-10 microns of each other.
 The test will perform probes in the following order:
 

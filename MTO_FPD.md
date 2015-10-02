@@ -85,16 +85,6 @@ with attributes for Cartesian coordinates:
 As with the standard `mpo` command, setting a value does not
 actually move
 
-### General:`pgmd` List pre-defined program
-To see the instructions for a pre-defined program such as "help", 
-use `pgmd`:
-
-```JSON
-{"pgmd":"help"}
-```
-
-The output will be the JSON for that program.
-
 ### General:`pgmx` Execute pre-defined program
 To execute a program, enter its name as the value of the `pgmx` attribute:
 
@@ -104,18 +94,28 @@ To execute a program, enter its name as the value of the `pgmx` attribute:
 
  PROGRAM              | DESCRIPTION
  :-----               | :--
- cal-fpd-home-coarse  | Use hex probe to calibrate FPD home angle and Z-bed plane (adaptive coarse)
- cal-fpd-home-medium  | Use hex probe to calibrate FPD home angle and Z-bed plane (adaptive medium)
- cal-fpd-home-fine    | Use hex probe to calibrate FPD home angle and Z-bed plane (adaptive fine)
+ cal-fpd-home-coarse  | Use hex probe to [calibrate FPD home angle](Z Bowl Error) and Z-bed plane (adaptive coarse)
+ cal-fpd-home-medium  | Use hex probe to [calibrate FPD home angle](Z Bowl Error) and Z-bed plane (adaptive medium)
+ cal-fpd-home-fine    | Use hex probe to [calibrate FPD home angle](Z Bowl Error) and Z-bed plane (adaptive fine)
  cal-fpd-bed-coarse   | Use hex probe to calibrate FPD Z-bed plane (adaptive coarse)
  cal-fpd-bed-medium   | Use hex probe to calibrate FPD Z-bed plane (adaptive medium)
  cal-fpd-bed-fine     | Use hex probe to calibrate FPD Z-bed plane (adaptive fine)
  dim-fpd              | Set default dimensions for FirePick Delta with 200-step stepper motorss
  dim-fpd-400          | Set default dimensions for FirePick Delta with 400-step stepper motorss
  fpd-hex-probe        | Perform hex probe and return probe Z-data
- fpd-axis-probe       | Perform axis probe and return probe Z-data
- help                 | List pre-defined programs
+ fpd-axis-probe       | Perform [axis probe](Z-Probe) and return probe Z-data
+ help                 | Return link to this documentation
  test                 | print test message
+
+##### `pgmd`
+To see the instructions for a pre-defined program such as "help", 
+use `pgmd`:
+
+```JSON
+{"pgmd":"help"}
+```
+
+The output will be the JSON for that program.
 
 ### Motion:`cal` Calibrate Delta Dimension
 This is a calibration command summary. For more detailed information, 

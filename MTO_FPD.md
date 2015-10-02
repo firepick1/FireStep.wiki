@@ -107,7 +107,6 @@ To execute a program, enter its name as the value of the `pgmx` attribute:
  help                 | Return link to this documentation
  test                 | print test message
 
-##### `pgmd`
 To see the instructions for a pre-defined program such as "help", 
 use `pgmd`:
 

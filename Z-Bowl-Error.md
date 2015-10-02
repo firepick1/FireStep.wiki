@@ -100,6 +100,13 @@ other.
 
 <a href=auto-home.png><img src=auto-home.png></a>
 
+### Troubleshooting
+Auto-calibration may not work for you. We have seen cases where the Z-probe
+data varies by +/- 0.1mm, which confuses the algorithm, since it's looking
+for Z-bowl error variances at or below that magnitude.
+
+If all else fails, [calibrate home angle manually](Delta-Home)
+
 ### See Also
 
 * [[Delta-Calibration]]

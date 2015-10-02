@@ -103,7 +103,7 @@ To execute a program, enter its name as the value of the `pgmx` attribute:
 ```
 
  PROGRAM              | DESCRIPTION
- :---                 | :---
+ :-----               | :--
  cal-fpd-home-coarse  | Use hex probe to calibrate FPD home angle and Z-bed plane (adaptive coarse)
  cal-fpd-home-medium  | Use hex probe to calibrate FPD home angle and Z-bed plane (adaptive medium)
  cal-fpd-home-fine    | Use hex probe to calibrate FPD home angle and Z-bed plane (adaptive fine)

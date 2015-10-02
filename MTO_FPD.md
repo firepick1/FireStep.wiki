@@ -85,6 +85,22 @@ with attributes for Cartesian coordinates:
 As with the standard `mpo` command, setting a value does not
 actually move
 
+### General:`pgmd` List pre-defined program
+To see a list of pre-defined programs:
+
+```JSON
+{"pgmx":"help"}
+```
+
+To see the instructions for a pre-defined program such as "help", 
+use `pgmd`:
+
+```JSON
+{"pgmd":"help"}
+```
+
+The output will be the JSON for that program.
+
 ### Motion:`cal` Calibrate Delta Dimension
 This is a calibration command summary. For more detailed information, 
 see [[Delta Calibration]]

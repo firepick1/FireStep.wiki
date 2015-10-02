@@ -10,11 +10,13 @@ Configure FireStep to run with a FirePick Delta topology
 {"systo":1}
 ```
 
-Just to be safe, re-initialize all dimensions to FPD defaults:
+Just to be safe, re-initialize all dimensions to FPD defaults. Select
+the following initialization according to your stepper motor resolution:
 
-```JSON
-{"pgmx":"dim-fpd"}
-```
+ Stepper | JSON
+ :---: | :----
+ 200 | `{"pgmx":"dim-fpd"}`
+ 400 | `{"pgmx":"dim-fpd-400"}`
 
 The output of this command will reset most of the changed parameters:
 

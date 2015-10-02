@@ -112,6 +112,8 @@ secondary attribute groups. The top-level primary attributes are:
  General | idl	| delay milliseconds
  General | mpo	| Motor Position
  General | msg	| Serial.println(text) 
+ General | pgmd	| List pre-defined program ([[MTO_FPD]] only)
+ General | pgmx	| Run pre-defined program ([[MTO_FPD]] only)
  General | sys	| System Configuration
  General | tst	| Test and Calibrate
  Motion	| cal	| Calibrate ([[MTO_FPD]] only)

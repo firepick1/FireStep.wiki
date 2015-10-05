@@ -315,6 +315,10 @@ output pin or vice versa, which could damage your machine.
  :---:	| :---:	| :---
 	dNNN	| :pencil2:	| read/write digital pin NNN
 	aNNN	| :pencil2:	| read/write analog pin NNN (UNTESTED)
+	pu		| :pencil2: | true implies INPUT_PULLUP (default is false)
+
+**WARNING** The use of **pu** may not be supported by all MCUs. Arduino has internal
+pullup resistors. Using this parameter may make your application non-portable.
 
 ### General:`mpo` Motor Position
 The `mpo` command provides machine position. Example:

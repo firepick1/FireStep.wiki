@@ -46,6 +46,7 @@ get/set machine dimensions. The default is for FirePick Delta:
  gr | :pencil2: | 150/16 | gear ratio of delta pulley to drive pulley 
  ha | :pencil2: | -67.2 | homing angle to limit switch (clockwise degrees from horizontal)
  hp | :pencil2: | 3 | fast home pulse group size (higher is faster)
+ hz | :pencil2: | 0 | Z coordinate after homing
  mi | :pencil2: | 16 | number of microsteps in one stepper step 
  re | :pencil2: | 270 | length of effector arms (mm)
  rf | :pencil2: | 90 | length of base pulley arms (mm)
@@ -102,6 +103,10 @@ To execute a program, enter its name as the value of the `pgmx` attribute:
  cal-fpd-bed-fine     | Use hex probe to calibrate FPD Z-bed plane (adaptive fine)
  dim-fpd              | Set default dimensions for FirePick Delta with 200-step stepper motorss
  dim-fpd-400          | Set default dimensions for FirePick Delta with 400-step stepper motorss
+ dim-lc-200           | Set default dimensions for LooseCanon FirePick Delta with 200-step stepper motorss
+ dim-lc-400           | Set default dimensions for LooseCanon FirePick Delta with 400-step stepper motorss
+ dim-tw-200           | Set default dimensions for Tin Whiskers FirePick Delta with 200-step stepper motorss
+ dim-tw-400           | Set default dimensions for Tin Whiskers FirePick Delta with 400-step stepper motorss
  fpd-hex-probe        | Perform hex probe and return probe Z-data
  fpd-axis-probe       | Perform [axis probe](Z-Probe) and return probe Z-data
  help                 | Return link to this documentation
@@ -125,6 +130,8 @@ see [[Delta Calibration]]
 	bx | :pencil2: | :arrow_right: | Use Z-probe to calibrate bed Z-plane and return x scale 
 	by | :pencil2: | :arrow_right: | Use Z-probe to calibrate bed Z-plane and return y scale
 	bz | :pencil2: | :arrow_right: | Use Z-probe to calibrate bed Z-plane and return z offset
+	gr | :pencil: | REQUIRED | See [[Gear Ratio]]
+	ho | :pencil: | REQUIRED | See [[Delta Home]]
 	gr1	| :pencil2:	| 90	| Calibrate arm 1 gear ratio from given angle in degrees
 	gr2	| :pencil2:	| 90	| Calibrate arm 2 gear ratio from given angle in degrees
 	gr3	| :pencil2:	| 90	| Calibrate arm 3 gear ratio from given angle in degrees
@@ -153,6 +160,7 @@ be used to specify single moves easily.
 	lp	| --	| :arrow_right:	| number of loop() calls (for calculating pulses/loop)
 	mv	| :pencil2:	| sysmv	| maximum velocity (pulses/second)
 	pp	| --	| :arrow_right:	| peak rate (pulses/second)
+	aa	| :pencil2: | --	| Move all delta axes to given angle from base plane
 	a1	| :pencil2: | --	| Move delta axis 1 to given angle from base plane
 	a2	| :pencil2: | --	| Move delta axis 2 to given angle from base plane
 	a3	| :pencil2: | --	| Move delta axis 3 to given angle from base plane

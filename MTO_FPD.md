@@ -130,8 +130,8 @@ see [[Delta Calibration]]
 	bx | :pencil2: | :arrow_right: | Use Z-probe to calibrate bed Z-plane and return x scale 
 	by | :pencil2: | :arrow_right: | Use Z-probe to calibrate bed Z-plane and return y scale
 	bz | :pencil2: | :arrow_right: | Use Z-probe to calibrate bed Z-plane and return z offset
-	gr | :pencil: | REQUIRED | See [[Gear Ratio]]
-	ho | :pencil: | REQUIRED | See [[Delta Home]]
+	gr | :pencil2: | REQUIRED | See [[Gear Ratio]]
+	ho | :pencil2: | REQUIRED | See [[Delta Home]]
 	gr1	| :pencil2:	| 90	| Calibrate arm 1 gear ratio from given angle in degrees
 	gr2	| :pencil2:	| 90	| Calibrate arm 2 gear ratio from given angle in degrees
 	gr3	| :pencil2:	| 90	| Calibrate arm 3 gear ratio from given angle in degrees

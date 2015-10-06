@@ -356,6 +356,7 @@ configuration capabilities:
 	pb	| :pencil2:	| (see pc) | z-probe pin (pin-configuration dependent)
 	pc	| :pencil2:	| 1 | [dynamic pin configuration](https://github.com/firepick1/FireStep/blob/master/FireStep/pins.h) (0:NOPIN; 1:EMC02, 2:RAMPS-1.4)
 	pi	| :pencil2: | (see pc) | display information/status pin (e.g., NeoPixel)
+	pu	| :pencil2:	| 0 | pullup bit mask (0x1:probe, 0x2:limitMin, 0x4:limitMax)
 	sd	| :pencil2:	| 800 | minimum search pulse period for homing/probing (microseconds)
 	tc	| --	| -- | thread clock ticks (@64microseconds)
 	to	| :pencil2:	| 0 | machine topology (0:[[MTO_RAW]], 1:[[MTO_FPD]])

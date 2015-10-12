@@ -56,4 +56,7 @@ may support GCODE and/or 3D printing.
 1. Compile and run your sketch
 1. Use the Serial Monitor at `19200` baud. Faster baud rates are not supported at this time, although you can get faster rates with shorter USB cables.
 1. [Calibrate your steppers](Stepper Calibration)
-1. If your are using FireStep with FirePick Delta, proceed to [[Delta-Calibration]]
+1. If your are using FireStep with FirePick Delta, proceed to [[Delta-Calibration]]o
+
+##### Troubleshooting: It doesn't build on Arduino 1.6.5
+* Verify that you are using [firepick1 fork of ArduinoJson](https://github.com/firepick1/ArduinoJson), which is *not compatible with latest ArduinoJson*

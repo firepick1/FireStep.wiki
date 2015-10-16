@@ -47,7 +47,7 @@ raspistill -w 400 -h 400 -ex snow -awb fluorescent -ev 12 -t 0 -s -o /img/camaut
  -o ...		| RAM disk image output file (i.e., `/img/camauto.jpg`)
 
  Once `raspistill` is running in the background, we can take a picture 
- using the following simple script that sends a signal and waits 300ms
+ using the following simple `bash` script that sends a signal and waits 300ms
  for capturing the image, which it renames as `/img/img01.jpg`:
 
 ```bash

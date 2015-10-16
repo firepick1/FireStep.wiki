@@ -1,6 +1,6 @@
 ### Pick-and-Place Vision
 The 5MP resolution of the Raspberry Pi Camera provides a wealth of information
-for pick-and-place (PnP) operation. Although humans love video, we will focus
+for pick-and-place (PnP) operation. Although humans love video, we will rely
 on still pictures for pick-and-place. Still pictures provide greater control
 over the entire imaging process. There is also no need for the motion-tracking
 capability of video. For this reason we will use:
@@ -40,12 +40,12 @@ The `raspistill` program is versatile and we will launch it using the following
  -awb fluorescent	| Average white balance for NeoPixel LEDs.
  -ev 12		| Increase exposure for brighter image over auto exposure
  -t 0		| Continuous picture capture
- -s			| Take a picture with `kill -SIGUSR1 $PID` where $PID is raspistill PID.
- -o /img/camauto.jpg	| RAM disk image output available after ~300ms from SIGUSR1.
+ -s			| Wait for SIGUSR1 to take a picture 
+ -o /img/camauto.jpg	| RAM disk image output available 
 
  Once `raspistill` is running in the background, we can take a picture 
- using the following simple script that sends a signal, waits
- for the image and renames it as `/imgimg01.jpg`:
+ using the following simple script that sends a signal and waits 300ms
+ for capturing the image, which it renames as `/imgimg01.jpg`:
 
 ```bash
 PID=`ps -C raspistill -o pid=`
@@ -54,3 +54,8 @@ sleep 0.3
 mv /img/camauto.jpg /img/img01.jpg
 ```
 
+The 300ms capture interval accounts for the shutter speed (1-100ms) as well as the JPG compression
+time. Faster times can be achieved by specifying `-ISO 800` and using the Pi camera as a 
+light meter (`-set`) to determine shutter speed (`-ss`) for a series of captures. However,
+300ms is certainly fast enough for many applications. The method described here is
+simple to use and works for different camera heights from the bed.

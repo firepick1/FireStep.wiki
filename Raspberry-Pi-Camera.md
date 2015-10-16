@@ -41,7 +41,7 @@ The `raspistill` program is versatile and we will launch it using the following
  -ev 12		| Increase exposure for brighter image over auto exposure
  -t 0		| Continuous picture capture
  -s			| Wait for SIGUSR1 to take a picture 
- -o&nbps;/img/camauto.jpg	| RAM disk image output available 
+ -o&nbsp;/img/camauto.jpg	| RAM disk image output available 
 
  Once `raspistill` is running in the background, we can take a picture 
  using the following simple script that sends a signal and waits 300ms

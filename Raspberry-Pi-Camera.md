@@ -37,11 +37,11 @@ The `raspistill` program is versatile and we will launch it using the following
  -w 400		| Image width ensures small file size for fast OpenCV processing
  -h 400		| Image height ensures small file size for fast OpenCV processing
  -ex snow	| Exposure for a predominantly white background (e.g., paper)
- -awb 		| Fixed white balance for capturing image series (auto is too variable)
+ -awb ...	| Fixed white balance for capturing image series (auto is too variable)
  -ev 12		| Increase exposure for brighter image over auto exposure
  -t 0		| Continuous picture capture
  -s			| Wait for SIGUSR1 to take a picture 
- -o			| RAM disk image output file (i.e., `/img/camauto.jpg`)
+ -o ...		| RAM disk image output file (i.e., `/img/camauto.jpg`)
 
  Once `raspistill` is running in the background, we can take a picture 
  using the following simple script that sends a signal and waits 300ms

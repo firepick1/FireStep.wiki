@@ -29,7 +29,7 @@ sudo mount -t tmpfs -o 64mb tmpfs /img
 ### Parameters
 The `raspistill` program is versatile and we will launch it in continuous, triggered
 image capture mode using the following
-[parameters](https://www.raspberrypi.org/documentation/raspbian/applications/camera.md):
+[command line](https://www.raspberrypi.org/documentation/raspbian/applications/camera.md):
 
 ```bash
 raspistill -w 400 -h 400 -ex snow -awb fluorescent -ev 12 -t 0 -s -o /img/camauto.jpg &

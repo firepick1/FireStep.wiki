@@ -37,7 +37,7 @@ The `raspistill` program is versatile and we will launch it using the following
  -w 400		| Image width ensures small file size for fast OpenCV processing
  -h 400		| Image height ensures small file size for fast OpenCV processing
  -ex snow	| Exposure for a predominantly white background (e.g., paper)
- -awb fluorescent	| Average white balance for NeoPixel LEDs.
+ -awb 		| Average white balance for NeoPixel LEDs (~fluorescent).
  -ev 12		| Increase exposure for brighter image over auto exposure
  -t 0		| Continuous picture capture
  -s			| Wait for SIGUSR1 to take a picture 

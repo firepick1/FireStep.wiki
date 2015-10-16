@@ -45,7 +45,7 @@ The `raspistill` program is versatile and we will launch it using the following
 
  Once `raspistill` is running in the background, we can take a picture 
  using the following simple script that sends a signal and waits 300ms
- for capturing the image, which it renames as `/imgimg01.jpg`:
+ for capturing the image, which it renames as `/img/img01.jpg`:
 
 ```bash
 PID=`ps -C raspistill -o pid=`

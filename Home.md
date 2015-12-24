@@ -59,4 +59,4 @@ may support GCODE and/or 3D printing.
 1. If your are using FireStep with FirePick Delta, proceed to [[Delta-Calibration]]
 
 ##### Troubleshooting: It doesn't build on Arduino 1.6.5
-* Verify that you are using [firepick1 fork of ArduinoJson](https://github.com/firepick1/ArduinoJson), which is *not compatible with latest ArduinoJson*
+* Arduino 1.6.5 is no longer supported for FireStep. It was too difficult to maintain backwards compatibility.

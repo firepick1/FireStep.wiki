@@ -52,7 +52,8 @@ may support GCODE and/or 3D printing.
 1. Download the latest [FireStep release](https://github.com/firepick1/FireStep/releases)
 1. Unzip release into your Arduino workspace folder. The zip file contains the FireStep Arduino sketch.
 1. Connect to your Arduino Mega2560 or Due board via USB (shorter is better, but 16-foot can work)
-1. Launch **Arduino IDE 1.6.7** (please note the EXACT version number) and open FireStep/FireStep.ino`
+1. Install **Arduino IDE 1.6.7** (please note the EXACT version number) as a normal user (DO NOT USE `sudo`!)
+1. Launch **Arduino IDE 1.6.7** and open FireStep/FireStep.ino`
 1. Compile and run your sketch
 1. Use the Serial Monitor at `19200` baud with `Newline`. Faster baud rates are not supported at this time, although you can get faster rates with shorter USB cables. The `Newline` is required for handshakes.
 1. [Calibrate your steppers](Stepper Calibration)

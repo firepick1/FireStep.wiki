@@ -61,3 +61,17 @@ may support GCODE and/or 3D printing.
 
 ##### Troubleshooting: It doesn't build on Arduino 1.6.5
 * Arduino 1.6.5 is no longer supported for FireStep. It was too difficult to maintain backwards compatibility.
+
+##### Troubleshooting: cannot access Linux serial port
+Linux serial ports typically show up as:
+
+* /dev/ttyACM0
+* /dev/ttyUSB0
+* etc.
+
+If you have trouble accessing those ports, you may need to give your user permission
+to access the serial ports by putting them in the `dialout` group. For example:
+
+```bash
+sudo usermod -a -G dialout $USER
+```

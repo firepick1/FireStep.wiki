@@ -1,11 +1,13 @@
 ### Z-Probe Calibration
+-------
 <i>
-The Z-probe is currently optional. We are using the effector
+NOTE: The Z-probe is currently optional. We are using the effector
 camera for calibration. 
 IMPORTANT: If you skip this calibration (recommended), you 
 must ground your probe pin. See [pins.h](https://github.com/firepick1/FireStep/blob/master/FireStep/pins.h)
 for your probe pin or use **syspb** to determine the probe pin.
 </i>
+--------
 
 We calibrate the Z-probe to verify repeatable accuracy.
 Your Z-probe should be accurate to one microstep, which

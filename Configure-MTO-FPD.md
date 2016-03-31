@@ -68,12 +68,14 @@ Homing is a good, quick test:
 After [homing](https://youtu.be/ZK6qvrMnR88), your FPD arms should be horizontal.
 
 ### Step 4. Save configuration
-Save the tested configuration to EEPROM:
+If you have EEPROM (Arduino Due has no EEPROM), save the tested configuration to EEPROM:
 
 ```JSON
 {"sysas":true}
 {"sysas":false}
 ```
+If you don't have EEPROM, your external application (e.g. **firenodejs**) will need
+to send all the configuration parameters to initialize FireStep.
 
 ### Step 5. Continue
 Proceed to the [next step in calibration.](Latch-Backoff)

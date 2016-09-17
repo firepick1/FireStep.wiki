@@ -66,7 +66,7 @@ Arduino IDE's are very idiosyncratic. Version numbers matter!
 | :---: | :---: |
 | 1.6.11 | YES |
 | 1.6.7 | YES |
-| --1.6.5-- | NO |
+| -1.6.5- | NO |
 
 ##### Troubleshooting: cannot access Linux serial port
 Linux serial ports typically show up as:

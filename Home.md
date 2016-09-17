@@ -64,9 +64,9 @@ Arduino IDE's are very idiosyncratic. Version numbers matter!
 
 | Arduino IDE | FireStep compatible |
 | :---: | :---: |
-| 1.6.11 | YES |
-| 1.6.7 | YES |
-| -1.6.5- | NO |
+| 1.6.11 | :white_check_mark: |
+| 1.6.7 | :white_check_mark: |
+| 1.6.5 | :x: |
 
 ##### Troubleshooting: cannot access Linux serial port
 Linux serial ports typically show up as:

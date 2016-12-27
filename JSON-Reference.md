@@ -175,6 +175,7 @@ Each axis supports the following configuration parameters:
 	lm	| :pencil2:	| false	| *pinMax* limit switch tripped
 	ln	| :pencil2:	| false	| *pinMin* limit switch tripped
 	mi	| :pencil2:	| 16&#x00b9;	| microsteps 
+	mp	| :pencil2:	| 1	| microstep pulse multiplier for stepper drivers such as TM2100 that can't change microstep count easily 
 	pd	| :pencil2:	| [pins.h](https://github.com/firepick1/FireStep/blob/master/FireStep/pins.h)	| direction pin
 	pe	| :pencil2:	| [pins.h](https://github.com/firepick1/FireStep/blob/master/FireStep/pins.h)	| enable pin (see *syslh*)
 	pm	| :pencil2:	| NOPIN	| maximum limit pin
